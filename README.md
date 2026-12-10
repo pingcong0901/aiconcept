@@ -1,55 +1,55 @@
 # AIConcept · iOS
 
-A native SwiftUI app for buying, selling, keeping and auctioning Malaysian car plates. It is one app with three roles: **Customer**, **Agent** and **Admin**.
+马来西亚车牌买卖、寄卖、保管与竞标的原生 iOS App（SwiftUI）。一个 App，三种角色：**客户**、**代理**、**管理员**。
 
-## Requirements
-- Xcode 16 or later
-- iOS 17 or later (iPhone and iPad)
-- No third-party dependencies: SwiftUI, Observation, Charts, PhotosUI and Core Image only
+## 环境要求
+- Xcode 16 或以上
+- iOS 17 或以上（iPhone / iPad）
+- 不使用任何第三方库，只用 SwiftUI、Observation、Charts、PhotosUI、Core Image
 
-Open `AIConcept.xcodeproj` and run it. To install on a real device, pick your Team under Signing & Capabilities.
+打开 `AIConcept.xcodeproj` 直接运行。要装到真机，在 Signing & Capabilities 里选择你的 Team。
 
-## Demo accounts
-| Role | Username | Password |
+## 演示账号
+| 角色 | 用户名 | 密码 |
 |---|---|---|
-| Customer | `customer` | `customer` |
-| Agent | `agent` | `agent` |
-| Admin | `admin` | `admin` |
+| 客户 | `customer` | `customer` |
+| 代理 | `agent` | `agent` |
+| 管理员 | `admin` | `admin` |
 
-The sign-in screen also has one-tap buttons for each role. You can browse as a guest without signing in. Bidding and Records need an account.
+登录页也有三个角色的一键登录按钮。不登录可以用访客身份浏览；出价和查看记录需要登录。
 
-## Five tabs × three roles
-| Tab | Customer | Agent | Admin |
+## 五大页面 × 三种角色
+| 页面 | 客户 | 代理 | 管理员 |
 |---|---|---|---|
-| Home | Hero banner, Sell/Keep/Buy/Agent shortcuts, live auctions, featured plates | Agent ID card, commission stats, client shortcuts, recent leads | KPIs, 7-day application chart, quick actions, review queue |
-| Market | Search, digit/prefix/price/status filters, sorting, "I want this plate" | Same, plus share to client (with agent ID) | Same, plus add, edit, change status and delete plates |
-| Bidding | Live, upcoming and ended auctions with countdowns; place bids | Same | Create auctions, end early, contact the winner |
-| Records | My applications, my bids (leading/outbid/won) | Leads, commission, referrals | Applications by type and status, swipe to approve/reject, publish to market, create agent accounts |
-| Me | Profile, services, language, support | Referral QR code, agent tools | User and agent management (change roles, disable accounts) |
+| 首页 | 品牌横幅、出售/保管/购买/成为代理快捷入口、进行中的竞标、精选车牌 | 代理 ID 卡、佣金统计、帮客户办理的快捷入口、最新客户线索 | 数据概览、近 7 天申请图表、快捷操作、待审核列表 |
+| 商城 | 搜索；按位数、字母前缀、价格、状态筛选；排序；"我要这个车牌" | 同上，另可带代理 ID 分享给客户 | 同上，另可添加、编辑、改状态、删除车牌 |
+| 竞标 | 进行中 / 即将开始 / 已结束，倒计时，出价 | 同客户 | 创建竞标、提前结束、联系得标者 |
+| 记录 | 我的申请、我的出价（领先 / 被超越 / 得标） | 客户线索、佣金、推荐 | 按类型和状态查看所有申请，左滑批准/拒绝，上架到商城，创建代理账号 |
+| 我 | 个人资料、服务、语言、帮助与支持 | 推荐二维码、代理工具 | 用户与代理管理（改角色、停用账号） |
 
-## Design
-- Light mode is white and dark mode is black. The app follows the system setting automatically (`systemBackground`, with `secondarySystemBackground` for cards).
-- The accent is black/white only, so the look stays minimal. Status colours appear only on small capsule tags.
-- Buttons are capsules (`.capsulePrimary`, `.capsule(.secondary)`) and circles (`.circle()`). Both live in `DesignSystem/Buttons.swift`.
+## 设计
+- 浅色模式为白色，深色模式为黑色，自动跟随系统（背景用 `systemBackground`，卡片用 `secondarySystemBackground`）。
+- 主色只有黑和白，走 iOS 高级简约风格；状态颜色只用在小的胶囊标签上。
+- 按钮统一用胶囊（`.capsulePrimary`、`.capsule(.secondary)`）和圆形（`.circle()`），定义在 `DesignSystem/Buttons.swift`。
 
-## Languages
-`Localizable.xcstrings` contains English, Simplified Chinese and Malay. The app follows the system language by default. You can also switch language in **Me → Language**, which takes effect immediately.
+## 语言
+`Localizable.xcstrings` 包含英文、简体中文、马来文。默认跟随手机系统语言；也可以在 **我 → 语言** 里手动切换，立即生效。
 
-## Structure
+## 目录结构
 ```
 AIConcept/
-  App/            entry point (with demo launch arguments)
-  Core/           models, AppStore (data and business logic), sample data, language, config
-  DesignSystem/   buttons, cards, plate view and other shared components
-  Features/       Main, Auth, Home, Market, Auction, Records, Forms, Me
+  App/            入口（含演示用启动参数）
+  Core/           数据模型、AppStore（数据与业务逻辑）、示例数据、语言、配置
+  DesignSystem/   按钮、卡片、车牌样式等通用组件
+  Features/       Main、Auth、Home、Market、Auction、Records、Forms、Me
 ```
 
-## Data
-`AppStore` currently runs on in-memory sample data (`SampleData.swift`), and changes are lost when the app restarts. To connect a backend, replace the bodies of the `AppStore` methods with API calls. The views do not need to change.
+## 数据
+目前 `AppStore` 使用内存里的示例数据（`SampleData.swift`），重启 App 后修改会丢失。接后端时，把 `AppStore` 里各方法的内容换成 API 调用即可，界面代码不用改。
 
-Before release, change these values in `Core/AppConfig.swift`: the WhatsApp number, the support email and the brand name.
+上线前要修改 `Core/AppConfig.swift` 里的 WhatsApp 号码和客服邮箱。
 
 ## CI
-`.github/workflows/carplate-ios.yml` builds on macOS. It then uses `scripts/screenshots.sh` to capture every tab for each role in the simulator (light, dark, Chinese and Malay), and uploads the screenshots as an artifact.
+`.github/workflows/ios.yml` 在 macOS 上编译，然后用 `scripts/screenshots.sh` 在模拟器里截取每个角色的每个页面（浅色、深色、中文、马来文），截图作为 artifact 上传。
 
-Launch arguments: `-demoUser admin|agent|customer`, `-demoTab home|market|bidding|records|me`, `-demoForm sell|keep|buy|agent`, `-appLanguage en|zh-Hans|ms`.
+启动参数：`-demoUser admin|agent|customer`、`-demoTab home|market|bidding|records|me`、`-demoForm sell|keep|buy|agent`、`-appLanguage en|zh-Hans|ms`。

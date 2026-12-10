@@ -1,0 +1,178 @@
+import SwiftUI
+
+struct ApplicationDetailView: View {
+    let applicationID: UUID
+
+    @Environment(AppStore.self) private var store
+    @Environment(\.openURL) private var openURL
+    @State private var createdAgent: AppUser?
+
+    var body: some View {
+        if let app = store.application(applicationID) {
+            content(app)
+        } else {
+            ContentUnavailableView("Not Found", systemImage: "doc")
+        }
+    }
+
+    private func content(_ app: PlateApplication) -> some View {
+        let isAdmin = store.role == .admin
+
+        return ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                VStack(spacing: 16) {
+                    if app.kind.needsPlate, !app.plateNumber.isEmpty {
+                        PlateView(number: app.plateNumber, size: .large)
+                    } else {
+                        AvatarView(name: app.name, size: 72)
+                    }
+                    VStack(spacing: 6) {
+                        Text(app.kind.title).font(.title3.weight(.bold))
+                        StatusPill(title: app.status.title, tint: app.status.tint)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 28)
+                .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+
+                if isAdmin || store.role == .agent {
+                    HStack(spacing: 20) {
+                        contactButton("message.fill", "WhatsApp", AppConfig.whatsappURL(phone: app.phone))
+                        contactButton("phone.fill", "Call", AppConfig.phoneURL(app.phone))
+                        contactButton("envelope.fill", "Email", app.email.isEmpty ? nil : AppConfig.mailURL(app.email))
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+
+                VStack(spacing: 14) {
+                    InfoRow(title: "Name", value: app.name)
+                    Divider()
+                    InfoRow(title: "Phone", value: app.phone)
+                    if !app.email.isEmpty {
+                        Divider()
+                        InfoRow(title: "Email", value: app.email)
+                    }
+                    if let amount = app.amount {
+                        Divider()
+                        InfoRow(title: app.kind.amountLabel, value: amount.ringgit)
+                    }
+                    if !app.state.isEmpty {
+                        Divider()
+                        InfoRow(title: "State", value: app.state)
+                    }
+                    if !app.social.isEmpty {
+                        Divider()
+                        InfoRow(title: "TikTok / Facebook", value: app.social)
+                    }
+                    if !app.referrerCode.isEmpty {
+                        Divider()
+                        InfoRow(title: "Referral Code", value: app.referrerCode)
+                    }
+                    Divider()
+                    InfoRow(title: "Submitted", value: app.createdAt.formatted(date: .abbreviated, time: .shortened))
+                }
+                .card()
+
+                if !app.remark.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Remarks").font(.headline)
+                        Text(verbatim: app.remark).font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    .card()
+                }
+
+                if !app.imageData.isEmpty {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Photos").font(.headline)
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 8)], spacing: 8) {
+                            ForEach(app.imageData.indices, id: \.self) { index in
+                                if let image = UIImage(data: app.imageData[index]) {
+                                    Image(uiImage: image)
+                                        .resizable()
+                                        .scaledToFill()
+                                        .frame(height: 96)
+                                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if !isAdmin {
+                    Text("Our team will contact you on WhatsApp. Your details are never shown on the app.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .padding(20)
+        }
+        .screenBackground()
+        .navigationBarTitleDisplayMode(.inline)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if isAdmin {
+                adminActions(app)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 12)
+                    .padding(.bottom, 8)
+                    .background(.bar)
+            }
+        }
+        .alert("Agent Account Created", isPresented: Binding(get: { createdAgent != nil }, set: { if !$0 { createdAgent = nil } })) {
+            Button("OK") {}
+        } message: {
+            if let agent = createdAgent {
+                Text("Agent ID \(agent.agentCode ?? ""). Username \(agent.username), password \(agent.password).")
+            }
+        }
+    }
+
+    private func contactButton(_ symbol: String, _ title: LocalizedStringKey, _ url: URL?) -> some View {
+        Button {
+            if let url { openURL(url) }
+        } label: {
+            VStack(spacing: 6) {
+                Image(systemName: symbol)
+                    .font(.system(size: 18, weight: .semibold))
+                    .frame(width: 54, height: 54)
+                    .background(Color(.secondarySystemBackground), in: Circle())
+                Text(title).font(.caption)
+            }
+        }
+        .buttonStyle(PressableStyle())
+        .foregroundStyle(.primary)
+        .disabled(url == nil)
+        .opacity(url == nil ? 0.35 : 1)
+    }
+
+    @ViewBuilder
+    private func adminActions(_ app: PlateApplication) -> some View {
+        switch app.status {
+        case .pending, .contacted:
+            HStack(spacing: 12) {
+                Button("Reject") { withAnimation { store.setStatus(.rejected, for: app.id) } }
+                    .buttonStyle(.capsule(.destructive))
+                if app.status == .pending {
+                    Button("Contacted") { withAnimation { store.setStatus(.contacted, for: app.id) } }
+                        .buttonStyle(.capsuleSecondary)
+                }
+                Button("Approve") { withAnimation { store.setStatus(.approved, for: app.id) } }
+                    .buttonStyle(.capsulePrimary)
+            }
+        case .approved:
+            switch app.kind {
+            case .sell:
+                Button("Publish to Market") { withAnimation { store.publishToMarket(app.id) } }
+                    .buttonStyle(.capsulePrimary)
+            case .agent:
+                Button("Create Agent Account") { createdAgent = store.createAgent(from: app.id) }
+                    .buttonStyle(.capsulePrimary)
+            case .keep, .buy:
+                Button("Mark Completed") { withAnimation { store.setStatus(.completed, for: app.id) } }
+                    .buttonStyle(.capsulePrimary)
+            }
+        case .rejected, .completed:
+            Button("Reopen") { withAnimation { store.setStatus(.pending, for: app.id) } }
+                .buttonStyle(.capsuleSecondary)
+        }
+    }
+}

@@ -1,0 +1,61 @@
+name: iOS
+
+on:
+  push:
+    paths:
+      - "AIConcept/**"
+      - "AIConcept.xcodeproj/**"
+      - "scripts/**"
+      - ".github/workflows/ios.yml"
+  pull_request:
+    paths:
+      - "AIConcept/**"
+      - "AIConcept.xcodeproj/**"
+      - "scripts/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode version
+        run: xcodebuild -version
+
+      - name: Build for simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project AIConcept.xcodeproj \
+            -scheme AIConcept \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee build.log | xcbeautify --renderer github-actions
+
+      - name: Screenshots
+        run: scripts/screenshots.sh build/Build/Products/Debug-iphonesimulator/AIConcept.app screenshots
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots
+          if-no-files-found: ignore
+
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log

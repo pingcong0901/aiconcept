@@ -34,17 +34,17 @@ shot() { # name appearance language user tab [form]
 
 for user in customer agent admin; do
   for tab in home market bidding records me; do
-    shot "${user}-${tab}" light en "$user" "$tab"
+    shot "${user}-${tab}" light zh-Hans "$user" "$tab"
   done
 done
 
-shot "customer-home-dark" dark en customer home
-shot "agent-home-dark" dark en agent home
-shot "admin-home-dark" dark en admin home
-shot "customer-bidding-dark" dark en customer bidding
-shot "customer-home-zh" light zh-Hans customer home
+shot "customer-home-dark" dark zh-Hans customer home
+shot "agent-home-dark" dark zh-Hans agent home
+shot "admin-home-dark" dark zh-Hans admin home
+shot "customer-bidding-dark" dark zh-Hans customer bidding
+shot "customer-home-en" light en customer home
 shot "admin-records-zh" light zh-Hans admin records
 shot "customer-market-ms" light ms customer market
-shot "guest-me" light en guest me
+shot "guest-me" light zh-Hans guest me
 shot "form-sell" light zh-Hans customer home sell
-shot "form-agent-dark" dark en guest home agent
+shot "form-agent-dark" dark zh-Hans guest home agent

@@ -3,7 +3,7 @@ import SwiftUI
 struct MeView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.openURL) private var openURL
-    @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .system
+    @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .chinese
     @State private var isConfirmingSignOut = false
     @State private var isAddingPlate = false
     @State private var isCreatingAuction = false

@@ -33,7 +33,7 @@
 - 按钮统一用胶囊（`.capsulePrimary`、`.capsule(.secondary)`）和圆形（`.circle()`），定义在 `DesignSystem/Buttons.swift`。
 
 ## 语言
-`Localizable.xcstrings` 包含英文、简体中文、马来文。默认跟随手机系统语言；也可以在 **我 → 语言** 里手动切换，立即生效。
+`Localizable.xcstrings` 包含英文、简体中文、马来文。**默认中文**（不管手机系统语言是什么）；可以在 **我 → 语言** 里切换成 English、Bahasa Melayu 或「跟随系统」，立即生效。
 
 ## 目录结构
 ```

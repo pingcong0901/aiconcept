@@ -3,7 +3,7 @@ import SwiftUI
 @main
 struct AIConceptApp: App {
     @State private var store: AppStore
-    @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .system
+    @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .chinese
 
     init() {
         // Launch arguments for demos & screenshots, e.g. `-demoUser admin -demoTab market`.

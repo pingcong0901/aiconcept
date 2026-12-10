@@ -113,7 +113,7 @@ struct WalletCard: View {
             )
             .scaleEffect(touch == nil ? 1 : 0.965)
             // Tilt so the pressed point sinks away from the viewer.
-            .rotation3DEffect(.degrees(touch == nil ? 0 : 7 * hypot(normalized.x, normalized.y)),
+            .rotation3DEffect(.degrees(touch == nil ? 0 : 7 * Double(hypot(normalized.x, normalized.y))),
                               axis: (x: normalized.y, y: -normalized.x, z: 0),
                               perspective: 0.55)
             .shadow(color: .black.opacity(touch == nil ? 0.18 : 0.10), radius: touch == nil ? 24 : 14, y: touch == nil ? 14 : 8)

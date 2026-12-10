@@ -108,6 +108,7 @@ struct MarketView: View {
         }
         .screenBackground()
         .navigationTitle("Market")
+        .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $query, prompt: Text("Search plate number, e.g. 8888"))
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {

@@ -114,6 +114,7 @@ struct AdminHomeView: View {
         }
         .screenBackground()
         .navigationTitle("Dashboard")
+        .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $isAddingPlate) { PlateEditorView(plate: nil) }
         .sheet(isPresented: $isCreatingAuction) { AuctionEditorView() }
     }

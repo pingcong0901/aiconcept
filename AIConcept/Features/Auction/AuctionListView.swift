@@ -37,6 +37,7 @@ struct AuctionListView: View {
         }
         .screenBackground()
         .navigationTitle("Bidding")
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if store.role == .admin {
                 ToolbarItem(placement: .topBarTrailing) {

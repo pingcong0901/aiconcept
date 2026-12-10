@@ -24,6 +24,7 @@ struct LegalView: View {
         }
         .screenBackground()
         .navigationTitle(document == .privacy ? Text("Privacy Policy") : Text("Terms & Conditions"))
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private func paragraph(_ title: LocalizedStringKey, _ body: LocalizedStringKey) -> some View {

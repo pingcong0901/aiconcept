@@ -66,6 +66,7 @@ struct UserManagementView: View {
         }
         .premiumList()
         .navigationTitle("Users & Agents")
+        .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $query, prompt: Text("Name, phone or agent ID"))
     }
 }

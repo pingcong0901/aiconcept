@@ -145,6 +145,7 @@ struct RegisterView: View {
         }
         .screenBackground()
         .navigationTitle("Create Account")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private func register() {

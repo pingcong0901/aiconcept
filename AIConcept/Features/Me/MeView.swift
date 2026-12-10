@@ -68,6 +68,7 @@ struct MeView: View {
         }
         .premiumList()
         .navigationTitle("Me")
+        .navigationBarTitleDisplayMode(.inline)
         .confirmationDialog("Sign out of your account?", isPresented: $isConfirmingSignOut, titleVisibility: .visible) {
             Button("Sign Out", role: .destructive) { store.signOut() }
         }

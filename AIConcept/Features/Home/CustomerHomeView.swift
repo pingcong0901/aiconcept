@@ -44,6 +44,7 @@ struct CustomerHomeView: View {
         }
         .screenBackground()
         .navigationTitle(Text(verbatim: AppConfig.brandName))
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { store.selectedTab = .me } label: {

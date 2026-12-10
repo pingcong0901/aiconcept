@@ -69,5 +69,6 @@ private struct RecordsTab: View {
             }
         }
         .navigationTitle("Records")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

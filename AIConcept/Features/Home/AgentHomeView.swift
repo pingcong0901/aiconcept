@@ -65,6 +65,7 @@ struct AgentHomeView: View {
         }
         .screenBackground()
         .navigationTitle("Agent")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

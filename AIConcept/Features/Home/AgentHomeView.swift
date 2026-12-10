@@ -30,8 +30,8 @@ struct AgentHomeView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     Text("Quick Actions").font(.title3.weight(.bold))
                     HStack(spacing: 4) {
-                        QuickActionButton(title: "List for Client", symbol: "tag.fill", prominent: true) { store.present(.sell) }
-                        QuickActionButton(title: "Keep Plate", symbol: "lock.shield.fill") { store.present(.keep) }
+                        QuickActionButton(title: "List for Client", symbol: "tag.fill", prominent: true) { store.open(.sell) }
+                        QuickActionButton(title: "Keep Plate", symbol: "lock.shield.fill") { store.open(.keep) }
                         QuickActionButton(title: "Buyer Request", symbol: "cart.fill") { store.present(.buy) }
                         QuickActionButton(title: "Recruit Agent", symbol: "person.badge.plus") { store.present(.agent) }
                     }

@@ -81,17 +81,19 @@ struct ApplicationDetailView: View {
                     .card()
                 }
 
-                if !app.imageData.isEmpty {
+                if !app.attachments.isEmpty {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Photos").font(.headline)
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 8)], spacing: 8) {
-                            ForEach(app.imageData.indices, id: \.self) { index in
-                                if let image = UIImage(data: app.imageData[index]) {
-                                    Image(uiImage: image)
-                                        .resizable()
-                                        .scaledToFill()
-                                        .frame(height: 96)
-                                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        Text("Photos & Documents").font(.headline)
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 14) {
+                            ForEach(app.attachments) { attachment in
+                                if attachment.isPDF {
+                                    ShareLink(item: attachment.data, preview: SharePreview(attachment.fileName)) {
+                                        AttachmentTile(slot: attachment.slot, attachment: attachment) {}
+                                            .allowsHitTesting(false)
+                                    }
+                                    .buttonStyle(.plain)
+                                } else {
+                                    AttachmentTile(slot: attachment.slot, attachment: attachment) {}
                                 }
                             }
                         }
@@ -160,7 +162,7 @@ struct ApplicationDetailView: View {
             }
         case .approved:
             switch app.kind {
-            case .sell:
+            case .sell, .consign:
                 Button("Publish to Market") { withAnimation { store.publishToMarket(app.id) } }
                     .buttonStyle(.capsulePrimary)
             case .agent:

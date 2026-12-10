@@ -1,6 +1,22 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%lld / %lld joined": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld menyertai"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已参与 %lld / %lld"
+          }
+        }
+      }
+    },
     "%lld bids": {
       "localizations": {
         "ms": {
@@ -673,6 +689,22 @@
         }
       }
     },
+    "Browse plates for sale": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lihat plat untuk dijual"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浏览在售车牌"
+          }
+        }
+      }
+    },
     "Budget (RM)": {
       "localizations": {
         "ms": {
@@ -701,6 +733,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "购买"
+          }
+        }
+      }
+    },
+    "Buy Plate": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beli Plat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "购买车牌"
           }
         }
       }
@@ -769,6 +817,22 @@
         }
       }
     },
+    "Cash now, redeem later": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunai sekarang, tebus kemudian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先拿现金，随时赎回"
+          }
+        }
+      }
+    },
     "Certified Agent": {
       "localizations": {
         "ms": {
@@ -813,6 +877,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "更改角色"
+          }
+        }
+      }
+    },
+    "Choose File": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih Fail"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择文件"
+          }
+        }
+      }
+    },
+    "Choose from Album": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih dari Album"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从相册选择"
+          }
+        }
+      }
+    },
+    "Clear": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kosongkan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除"
           }
         }
       }
@@ -945,6 +1057,54 @@
         }
       }
     },
+    "Consign": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konsain"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寄卖"
+          }
+        }
+      }
+    },
+    "Consign & Contact Customer Service": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konsain & Hubungi Khidmat Pelanggan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寄卖并联系客服"
+          }
+        }
+      }
+    },
+    "Consign Plate": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konsain Plat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寄卖车牌"
+          }
+        }
+      }
+    },
     "Contact": {
       "localizations": {
         "ms": {
@@ -957,6 +1117,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "联系方式"
+          }
+        }
+      }
+    },
+    "Contact Customer Service": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hubungi Khidmat Pelanggan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "联系客服"
           }
         }
       }
@@ -989,6 +1165,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "已联系"
+          }
+        }
+      }
+    },
+    "Copied": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disalin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已复制"
           }
         }
       }
@@ -1069,6 +1261,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "当前出价"
+          }
+        }
+      }
+    },
+    "Current Prize Pool": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabutan Semasa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前奖盘"
           }
         }
       }
@@ -1229,6 +1437,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "完成"
+          }
+        }
+      }
+    },
+    "Draw Ended": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabutan Tamat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开奖"
+          }
+        }
+      }
+    },
+    "Draw Time": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masa Cabutan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开奖时间"
+          }
+        }
+      }
+    },
+    "Draw in %@": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabutan dalam %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "距离开奖 %@"
           }
         }
       }
@@ -1457,6 +1713,54 @@
         }
       }
     },
+    "Expected Asking Price (RM)": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harga Dijangka (RM)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预期出手价格 (RM)"
+          }
+        }
+      }
+    },
+    "Expected Price (RM)": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harga Dijangka (RM)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预期价格 (RM)"
+          }
+        }
+      }
+    },
+    "Expected Selling Price (RM)": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harga Jualan Dijangka (RM)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预期出售价格 (RM)"
+          }
+        }
+      }
+    },
     "Fast Completion": {
       "localizations": {
         "ms": {
@@ -1597,6 +1901,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "仅供参考，最终金额由我们的团队确认。"
+          }
+        }
+      }
+    },
+    "Front Photo": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gambar Depan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "车头照"
+          }
+        }
+      }
+    },
+    "Full": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penuh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名额已满"
           }
         }
       }
@@ -1793,6 +2129,22 @@
         }
       }
     },
+    "Insurance Document": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokumen Insurans"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保险文件"
+          }
+        }
+      }
+    },
     "Interested in selling plates with us? Submit your details and our team will contact you.": {
       "localizations": {
         "ms": {
@@ -1825,6 +2177,22 @@
         }
       }
     },
+    "Join Now": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertai Sekarang"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即参与"
+          }
+        }
+      }
+    },
     "Join a live auction to see your bids here.": {
       "localizations": {
         "ms": {
@@ -1841,6 +2209,38 @@
         }
       }
     },
+    "Join for a chance to win": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertai untuk peluang menang"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参与即有机会赢取"
+          }
+        }
+      }
+    },
+    "Joined!": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berjaya Menyertai!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参与成功"
+          }
+        }
+      }
+    },
     "Keep": {
       "localizations": {
         "ms": {
@@ -1853,6 +2253,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "保管"
+          }
+        }
+      }
+    },
+    "Keep & Contact Customer Service": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan & Hubungi Khidmat Pelanggan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保管并联系客服"
           }
         }
       }
@@ -1885,6 +2301,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "帮客户保管车牌"
+          }
+        }
+      }
+    },
+    "Keep this code. Winners are announced on WhatsApp.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan kod ini. Pemenang akan diumumkan melalui WhatsApp."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请保存好参与码，开奖结果将通过 WhatsApp 通知。"
           }
         }
       }
@@ -1985,6 +2417,22 @@
         }
       }
     },
+    "Left Side Photo": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gambar Sisi Kiri"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左侧照"
+          }
+        }
+      }
+    },
     "Letter prefix (W, VAA…)": {
       "localizations": {
         "ms": {
@@ -1997,6 +2445,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "字母前缀 (W, VAA…)"
+          }
+        }
+      }
+    },
+    "Limit %lld people": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Had %lld orang"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上限 %lld 人"
           }
         }
       }
@@ -2029,6 +2493,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "帮客户上架"
+          }
+        }
+      }
+    },
+    "List your plate for sale": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senaraikan plat anda untuk dijual"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上架出售你的车牌"
           }
         }
       }
@@ -2305,6 +2785,22 @@
         }
       }
     },
+    "My Participation Code": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod Penyertaan Saya"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我的参与码"
+          }
+        }
+      }
+    },
     "My Referral Code": {
       "localizations": {
         "ms": {
@@ -2413,6 +2909,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "最新上架"
+          }
+        }
+      }
+    },
+    "No Active Prize Pool": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiada Cabutan Aktif"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无奖盘"
           }
         }
       }
@@ -2705,6 +3217,22 @@
         }
       }
     },
+    "Our customer service will confirm the price and the RM30 listing fee with you on WhatsApp.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khidmat pelanggan kami akan mengesahkan harga dan yuran penyenaraian RM30 dengan anda melalui WhatsApp."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "客服会通过 WhatsApp 与你确认价格及 RM30 上架费。"
+          }
+        }
+      }
+    },
     "Our team verifies ownership and confirms the price with you.": {
       "localizations": {
         "ms": {
@@ -2781,6 +3309,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "已支付"
+          }
+        }
+      }
+    },
+    "Participants": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peserta"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参与人数"
           }
         }
       }
@@ -2897,6 +3441,22 @@
         }
       }
     },
+    "Photo": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gambar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照片"
+          }
+        }
+      }
+    },
     "Photos": {
       "localizations": {
         "ms": {
@@ -2909,6 +3469,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "图片"
+          }
+        }
+      }
+    },
+    "Photos & Documents": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gambar & Dokumen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照片与证件"
           }
         }
       }
@@ -3025,6 +3601,38 @@
         }
       }
     },
+    "Plate Prize Pool": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabutan Plat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "车牌奖盘"
+          }
+        }
+      }
+    },
+    "Plate Value": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nilai Plat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "车牌价值"
+          }
+        }
+      }
+    },
     "Plate You Are Looking For": {
       "localizations": {
         "ms": {
@@ -3037,6 +3645,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "您想找的车牌号码"
+          }
+        }
+      }
+    },
+    "Plate to Consign": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plat Untuk Dikonsain"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寄卖车牌"
+          }
+        }
+      }
+    },
+    "Plate to Keep": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plat Untuk Disimpan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保管车牌"
+          }
+        }
+      }
+    },
+    "Plate to Sell": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plat Untuk Dijual"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出售车牌"
           }
         }
       }
@@ -3265,6 +3921,22 @@
         }
       }
     },
+    "Rear Photo": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gambar Belakang"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "车尾照"
+          }
+        }
+      }
+    },
     "Recent Leads": {
       "localizations": {
         "ms": {
@@ -3425,6 +4097,22 @@
         }
       }
     },
+    "Remove": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buang"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除"
+          }
+        }
+      }
+    },
     "Reopen": {
       "localizations": {
         "ms": {
@@ -3489,6 +4177,38 @@
         }
       }
     },
+    "Right Side Photo": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gambar Sisi Kanan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右侧照"
+          }
+        }
+      }
+    },
+    "Road Tax": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cukai Jalan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "路税照片"
+          }
+        }
+      }
+    },
     "Role": {
       "localizations": {
         "ms": {
@@ -3533,6 +4253,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "时间安排"
+          }
+        }
+      }
+    },
+    "Search": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cari"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索"
           }
         }
       }
@@ -3601,6 +4337,22 @@
         }
       }
     },
+    "Sell & Contact Customer Service": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jual & Hubungi Khidmat Pelanggan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出售并联系客服"
+          }
+        }
+      }
+    },
     "Sell / Keep": {
       "localizations": {
         "ms": {
@@ -3629,6 +4381,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "出售我的车牌"
+          }
+        }
+      }
+    },
+    "Sell Plate": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jual Plat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出售车牌"
           }
         }
       }
@@ -3985,6 +4753,22 @@
         }
       }
     },
+    "Take Photo": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambil Gambar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拍照"
+          }
+        }
+      }
+    },
     "Tap \"I Want This Plate\" or message us on WhatsApp.": {
       "localizations": {
         "ms": {
@@ -3997,6 +4781,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "点击「我要这个车牌」或通过 WhatsApp 联系我们。"
+          }
+        }
+      }
+    },
+    "Tap Contact Customer Service to message us on WhatsApp.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekan Hubungi Khidmat Pelanggan untuk mesej kami di WhatsApp."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击「联系客服」，通过 WhatsApp 与我们联系。"
+          }
+        }
+      }
+    },
+    "Tap a box to take a photo, choose from the album or pick a file.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekan kotak untuk ambil gambar, pilih dari album atau pilih fail."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击方框可拍照、从相册选择或选择文件。"
           }
         }
       }
@@ -4209,6 +5025,22 @@
         }
       }
     },
+    "Upload": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muat Naik"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上传"
+          }
+        }
+      }
+    },
     "Username": {
       "localizations": {
         "ms": {
@@ -4269,6 +5101,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "用户与代理"
+          }
+        }
+      }
+    },
+    "Vehicle Card": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kad Kenderaan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "车卡照片"
           }
         }
       }
@@ -4381,6 +5229,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "手续由我们处理，车牌归您所有。"
+          }
+        }
+      }
+    },
+    "We sell it for you": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kami jualkan untuk anda"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我们帮你代卖"
+          }
+        }
+      }
+    },
+    "We sell the plate for you. Our customer service will confirm the details with you on WhatsApp.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kami jualkan plat untuk anda. Khidmat pelanggan kami akan mengesahkan butiran dengan anda melalui WhatsApp."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我们帮你代卖车牌，客服会通过 WhatsApp 与你确认细节。"
           }
         }
       }
@@ -4573,6 +5453,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "您的选择"
+          }
+        }
+      }
+    },
+    "Your Participation Code": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod Penyertaan Anda"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的参与码"
           }
         }
       }

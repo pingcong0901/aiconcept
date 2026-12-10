@@ -31,7 +31,7 @@ struct ApplicationFormView: View {
         let trimmed = { (value: String) in value.trimmingCharacters(in: .whitespaces) }
         guard consent, !trimmed(name).isEmpty, !trimmed(phone).isEmpty else { return false }
         switch kind {
-        case .sell, .keep: return !trimmed(plateNumber).isEmpty && (Int(amount) ?? 0) > 0
+        case .sell, .consign, .keep: return !trimmed(plateNumber).isEmpty && (Int(amount) ?? 0) > 0
         case .buy: return !trimmed(plateNumber).isEmpty
         case .agent: return true
         }
@@ -223,7 +223,7 @@ struct ApplicationFormView: View {
             state: state,
             social: social,
             referrerCode: referrer.trimmingCharacters(in: .whitespaces).uppercased(),
-            imageData: kind.acceptsPhotos ? photos : [],
+            attachments: kind.acceptsPhotos ? photos.map { Attachment(slot: .photo, data: $0) } : [],
             userID: nil,
             createdAt: .now)
         store.submit(application)

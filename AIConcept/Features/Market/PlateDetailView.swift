@@ -99,21 +99,16 @@ struct PlateDetailView: View {
     private func actions(_ plate: Plate) -> some View {
         switch store.role {
         case .customer:
-            HStack(spacing: 12) {
-                Button {
-                    if let url = AppConfig.whatsappURL(message: "Hi, I'm interested in plate \(plate.number.uppercased()) (\(plate.price.ringgit)).") {
-                        openURL(url)
-                    }
-                } label: { Image(systemName: "message.fill") }
-                .buttonStyle(.circle(size: 52))
-                .accessibilityLabel(Text("WhatsApp"))
-
-                Button(plate.status == .sold ? LocalizedStringKey("Sold") : LocalizedStringKey("I Want This Plate")) {
-                    store.present(.buy, plateNumber: plate.number)
+            Button {
+                if let url = AppConfig.whatsappURL(message: WhatsAppText.inquire(plate: plate.number.uppercased())) {
+                    openURL(url)
                 }
-                .buttonStyle(.capsulePrimary)
-                .disabled(plate.status == .sold)
+            } label: {
+                Label(plate.status == .sold ? LocalizedStringKey("Sold") : LocalizedStringKey("Contact Customer Service"),
+                      systemImage: "message.fill")
             }
+            .buttonStyle(.capsulePrimary)
+            .disabled(plate.status == .sold)
         case .agent:
             HStack(spacing: 12) {
                 Button { store.present(.buy, plateNumber: plate.number) } label: { Image(systemName: "cart.fill") }
@@ -153,7 +148,7 @@ private struct HowItWorks: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("How It Works").font(.headline)
-            step(1, "Send an enquiry", "Tap \"I Want This Plate\" or message us on WhatsApp.")
+            step(1, "Send an enquiry", "Tap Contact Customer Service to message us on WhatsApp.")
             step(2, "Confirm & pay deposit", "Our team verifies ownership and confirms the price with you.")
             step(3, "JPJ transfer", "We handle the paperwork. The plate is yours.")
         }

@@ -1,0 +1,175 @@
+import SwiftUI
+
+/// 车牌奖盘: current plate, participants vs limit, plate value, join → participation code → draw countdown.
+struct PrizePoolView: View {
+    @Environment(AppStore.self) private var store
+    @State private var joinedEntry: PrizeEntry?
+    @State private var copied = false
+
+    var body: some View {
+        if let pool = store.prizePool {
+            TimelineView(.periodic(from: .now, by: 1)) { context in
+                content(pool, now: context.date)
+            }
+            .sheet(item: $joinedEntry) { entry in
+                JoinedSheet(entry: entry)
+                    .presentationDetents([.height(400)])
+                    .presentationCornerRadius(32)
+            }
+        } else {
+            ContentUnavailableView("No Active Prize Pool", systemImage: "gift")
+                .navigationTitle("Plate Prize Pool")
+                .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+
+    private func content(_ pool: PrizePool, now: Date) -> some View {
+        ScrollView {
+            VStack(spacing: 14) {
+                VStack(spacing: 20) {
+                    Text("Current Prize Pool")
+                        .font(.caption.weight(.semibold))
+                        .textCase(.uppercase)
+                        .tracking(1.2)
+                        .foregroundStyle(.secondary)
+                    PlateView(number: pool.plateNumber, size: .hero)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 36)
+                .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack {
+                        Text("Participants").foregroundStyle(.secondary)
+                        Spacer()
+                        Text("Limit \(pool.capacity) people").foregroundStyle(.secondary)
+                    }
+                    .font(.subheadline)
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Text(verbatim: "\(pool.participants)")
+                            .font(.system(size: 40, weight: .bold))
+                            .monospacedDigit()
+                            .contentTransition(.numericText(value: Double(pool.participants)))
+                        Text(verbatim: "/ \(pool.capacity)")
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                    }
+                    ProgressView(value: Double(pool.participants), total: Double(max(pool.capacity, 1)))
+                        .tint(.primary)
+                }
+                .card(padding: 20)
+
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Plate Value").font(.subheadline).foregroundStyle(.secondary)
+                    Text(verbatim: pool.value.ringgit)
+                        .font(.system(size: 34, weight: .bold))
+                        .monospacedDigit()
+                }
+                .card(padding: 20)
+
+                if let entry = store.myPrizeEntry {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("My Participation Code").font(.subheadline).foregroundStyle(.secondary)
+                            Text(verbatim: entry.code)
+                                .font(.system(size: 24, weight: .heavy, design: .monospaced))
+                                .textSelection(.enabled)
+                        }
+                        Spacer()
+                        Button {
+                            UIPasteboard.general.string = entry.code
+                            copied.toggle()
+                        } label: {
+                            Image(systemName: "doc.on.doc")
+                        }
+                        .buttonStyle(.circle(size: 44))
+                        .accessibilityLabel(Text("Copy"))
+                        .sensoryFeedback(.success, trigger: copied)
+                    }
+                    .card(padding: 20)
+                }
+
+                InfoRow(title: "Draw Time", value: pool.drawAt.formatted(date: .abbreviated, time: .shortened))
+                    .card(padding: 20)
+            }
+            .padding(20)
+        }
+        .screenBackground()
+        .navigationTitle("Plate Prize Pool")
+        .navigationBarTitleDisplayMode(.inline)
+        .bottomBar { bottomButton(pool, now: now) }
+    }
+
+    @ViewBuilder
+    private func bottomButton(_ pool: PrizePool, now: Date) -> some View {
+        if pool.isDrawn(at: now) {
+            Button("Draw Ended") {}
+                .buttonStyle(.capsuleSecondary)
+                .disabled(true)
+        } else if store.myPrizeEntry != nil {
+            // Joined: the button becomes the draw countdown.
+            HStack(spacing: 8) {
+                Image(systemName: "timer")
+                Text("Draw in \(Countdown.string(from: now, to: pool.drawAt))")
+                    .monospacedDigit()
+            }
+            .font(.body.weight(.semibold))
+            .padding(.vertical, 15)
+            .frame(maxWidth: .infinity)
+            .background(Color(.tertiarySystemFill), in: Capsule())
+        } else if pool.isFull {
+            Button("Full") {}
+                .buttonStyle(.capsuleSecondary)
+                .disabled(true)
+        } else {
+            Button("Join Now") {
+                guard store.requireSignIn() else { return }
+                withAnimation(.snappy) { joinedEntry = store.joinPrizePool() }
+            }
+            .buttonStyle(.capsulePrimary)
+        }
+    }
+}
+
+/// Pop-up after joining: participation code with Copy and Done.
+private struct JoinedSheet: View {
+    let entry: PrizeEntry
+    @Environment(\.dismiss) private var dismiss
+    @State private var copied = false
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Image(systemName: "checkmark")
+                .font(.system(size: 26, weight: .bold))
+                .foregroundStyle(Color(.systemBackground))
+                .frame(width: 64, height: 64)
+                .background(Color.primary, in: Circle())
+            Text("Joined!").font(.title2.weight(.bold))
+            VStack(spacing: 8) {
+                Text("Your Participation Code").font(.subheadline).foregroundStyle(.secondary)
+                Text(verbatim: entry.code)
+                    .font(.system(size: 34, weight: .heavy, design: .monospaced))
+                    .tracking(2)
+                    .textSelection(.enabled)
+            }
+            Text("Keep this code. Winners are announced on WhatsApp.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            HStack(spacing: 12) {
+                Button {
+                    UIPasteboard.general.string = entry.code
+                    withAnimation(.snappy) { copied = true }
+                } label: {
+                    Label(copied ? LocalizedStringKey("Copied") : LocalizedStringKey("Copy"),
+                          systemImage: copied ? "checkmark" : "doc.on.doc")
+                }
+                .buttonStyle(.capsuleSecondary)
+                Button("Done") { dismiss() }
+                    .buttonStyle(.capsulePrimary)
+            }
+        }
+        .padding(24)
+        .sensoryFeedback(.success, trigger: copied)
+    }
+}

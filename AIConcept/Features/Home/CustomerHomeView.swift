@@ -9,9 +9,9 @@ struct CustomerHomeView: View {
                 HeroCard()
 
                 HStack(spacing: 4) {
-                    ForEach(ApplicationKind.allCases) { kind in
+                    ForEach([ApplicationKind.sell, .consign, .keep, .buy]) { kind in
                         QuickActionButton(title: kind.shortTitle, symbol: kind.symbol) {
-                            store.present(kind)
+                            store.start(kind)
                         }
                     }
                 }
@@ -19,7 +19,7 @@ struct CustomerHomeView: View {
                 LiveAuctionsSection()
 
                 VStack(alignment: .leading, spacing: 14) {
-                    SectionHeader(title: "Featured Plates") { store.selectedTab = .market }
+                    SectionHeader(title: "Featured Plates") { store.open(.buy) }
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 12) {
                             ForEach(store.featuredPlates) { plate in
@@ -89,9 +89,9 @@ private struct HeroCard: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             HStack(spacing: 10) {
-                Button("Sell / Keep") { store.present(.sell) }
+                Button("Sell / Keep") { store.open(.sell) }
                     .buttonStyle(.capsule(.inverted, compact: true))
-                Button("Browse Plates") { store.selectedTab = .market }
+                Button("Browse Plates") { store.open(.buy) }
                     .buttonStyle(HeroOutlineStyle())
             }
         }

@@ -172,13 +172,14 @@ enum BidError: Error, Equatable {
 // MARK: - Applications (sell / keep / buy / agent)
 
 enum ApplicationKind: String, CaseIterable, Identifiable, Codable {
-    case sell, keep, buy, agent
+    case sell, consign, keep, buy, agent
 
     var id: String { rawValue }
 
     var title: LocalizedStringKey {
         switch self {
         case .sell: "Sell My Plate"
+        case .consign: "Consign Plate"
         case .keep: "Keep Plate"
         case .buy: "I Want to Buy"
         case .agent: "Become an Agent"
@@ -188,6 +189,7 @@ enum ApplicationKind: String, CaseIterable, Identifiable, Codable {
     var shortTitle: LocalizedStringKey {
         switch self {
         case .sell: "Sell"
+        case .consign: "Consign"
         case .keep: "Keep"
         case .buy: "Buy"
         case .agent: "Agent"
@@ -197,6 +199,7 @@ enum ApplicationKind: String, CaseIterable, Identifiable, Codable {
     var symbol: String {
         switch self {
         case .sell: "tag.fill"
+        case .consign: "storefront.fill"
         case .keep: "lock.shield.fill"
         case .buy: "cart.fill"
         case .agent: "person.2.fill"
@@ -206,6 +209,7 @@ enum ApplicationKind: String, CaseIterable, Identifiable, Codable {
     var explainer: LocalizedStringKey {
         switch self {
         case .sell: "Fill in your plate details. Our team will contact you on WhatsApp to confirm the listing price and the RM30 listing fee."
+        case .consign: "We sell the plate for you. Our customer service will confirm the details with you on WhatsApp."
         case .keep: "Leave your plate with us and receive cash. Return the same amount within the agreed period to take it back anytime. Monthly interest applies."
         case .buy: "Leave your details and our team will contact you shortly."
         case .agent: "Interested in selling plates with us? Submit your details and our team will contact you."
@@ -215,13 +219,23 @@ enum ApplicationKind: String, CaseIterable, Identifiable, Codable {
     var amountLabel: LocalizedStringKey {
         switch self {
         case .sell: "Your Asking Price (RM)"
+        case .consign: "Expected Asking Price (RM)"
         case .keep: "Amount You Need (RM)"
         default: "Budget (RM)"
         }
     }
 
     var needsPlate: Bool { self != .agent }
-    var acceptsPhotos: Bool { self == .sell || self == .keep }
+    var acceptsPhotos: Bool { self == .sell || self == .consign || self == .keep }
+
+    /// Photos / documents asked for on the market request pages.
+    var documentSlots: [DocumentSlot] {
+        switch self {
+        case .consign: [.front, .vehicleCard]
+        case .keep: [.front, .rear, .left, .right, .vehicleCard, .roadTax, .insurance]
+        default: []
+        }
+    }
 }
 
 enum ApplicationStatus: String, CaseIterable, Identifiable, Codable {
@@ -263,9 +277,82 @@ struct PlateApplication: Identifiable, Hashable {
     var state: String
     var social: String
     var referrerCode: String
-    var imageData: [Data]
+    var attachments: [Attachment]
     var userID: UUID?
     var createdAt: Date
+}
+
+// MARK: - Attachments (photos & documents)
+
+enum DocumentSlot: String, CaseIterable, Identifiable, Hashable {
+    case front, rear, left, right, vehicleCard, roadTax, insurance, photo
+
+    var id: String { rawValue }
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .front: "Front Photo"
+        case .rear: "Rear Photo"
+        case .left: "Left Side Photo"
+        case .right: "Right Side Photo"
+        case .vehicleCard: "Vehicle Card"
+        case .roadTax: "Road Tax"
+        case .insurance: "Insurance Document"
+        case .photo: "Photo"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .front: "car.fill"
+        case .rear: "car.rear.fill"
+        case .left, .right: "car.side.fill"
+        case .vehicleCard: "creditcard.fill"
+        case .roadTax: "doc.text.fill"
+        case .insurance: "shield.checkered"
+        case .photo: "photo"
+        }
+    }
+}
+
+struct Attachment: Identifiable, Hashable {
+    let id: UUID
+    var slot: DocumentSlot
+    var data: Data
+    var isPDF: Bool
+    var fileName: String
+
+    init(slot: DocumentSlot, data: Data, isPDF: Bool = false, fileName: String = "photo.jpg") {
+        id = UUID()
+        self.slot = slot
+        self.data = data
+        self.isPDF = isPDF
+        self.fileName = fileName
+    }
+}
+
+// MARK: - Prize pool (车牌奖盘)
+
+struct PrizeEntry: Identifiable, Hashable {
+    let id: UUID
+    var userID: UUID
+    var code: String
+    var joinedAt: Date
+}
+
+struct PrizePool: Identifiable, Hashable {
+    let id: UUID
+    var plateNumber: String
+    var value: Int
+    var capacity: Int
+    /// Participants who joined outside the app (or before this build).
+    var baseParticipants: Int
+    var entries: [PrizeEntry]
+    var drawAt: Date
+
+    var participants: Int { min(capacity, baseParticipants + entries.count) }
+    var isFull: Bool { participants >= capacity }
+    func isDrawn(at now: Date = .now) -> Bool { now >= drawAt }
 }
 
 // MARK: - Agent commissions
@@ -298,6 +385,20 @@ struct Commission: Identifiable, Hashable {
 
 enum AppTab: String, CaseIterable, Hashable {
     case home, market, bidding, records, me
+}
+
+/// Pages reachable from the Market hub.
+enum MarketRoute: String, CaseIterable, Hashable {
+    case sell, consign, keep, buy, prizePool
+
+    var kind: ApplicationKind? {
+        switch self {
+        case .sell: .sell
+        case .consign: .consign
+        case .keep: .keep
+        case .buy, .prizePool: nil
+        }
+    }
 }
 
 /// A request to present one of the application forms, optionally pre-filled.

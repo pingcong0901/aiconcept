@@ -18,6 +18,9 @@ struct AIConceptApp: App {
         if let form = defaults.string(forKey: "demoForm").flatMap(ApplicationKind.init(rawValue:)) {
             store.formRequest = FormRequest(kind: form)
         }
+        if let route = defaults.string(forKey: "demoRoute").flatMap(MarketRoute.init(rawValue:)) {
+            store.open(route)
+        }
         _store = State(initialValue: store)
     }
 

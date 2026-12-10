@@ -10,11 +10,13 @@ final class AppStore {
     var auctions: [Auction]
     var applications: [PlateApplication]
     var commissions: [Commission]
+    var prizePool: PrizePool?
 
     var currentUser: AppUser?
 
     // UI routing shared across tabs
     var selectedTab: AppTab = .home
+    var marketPath: [MarketRoute] = []
     var formRequest: FormRequest?
     var isShowingSignIn = false
 
@@ -24,6 +26,7 @@ final class AppStore {
         auctions = data.auctions
         applications = data.applications
         commissions = data.commissions
+        prizePool = data.prizePool
     }
 
     // MARK: Session
@@ -73,6 +76,46 @@ final class AppStore {
 
     func present(_ kind: ApplicationKind, plateNumber: String = "") {
         formRequest = FormRequest(kind: kind, plateNumber: plateNumber)
+    }
+
+    /// Jump to a Market page from anywhere (home shortcuts, Me services…).
+    func open(_ route: MarketRoute) {
+        selectedTab = .market
+        marketPath = [route]
+    }
+
+    /// Market pages for sell / consign / keep / buy; the old form for agent sign-ups.
+    func start(_ kind: ApplicationKind) {
+        switch kind {
+        case .sell: open(.sell)
+        case .consign: open(.consign)
+        case .keep: open(.keep)
+        case .buy: open(.buy)
+        case .agent: present(.agent)
+        }
+    }
+
+    // MARK: Prize pool
+
+    var myPrizeEntry: PrizeEntry? {
+        guard let user = currentUser else { return nil }
+        return prizePool?.entries.first { $0.userID == user.id }
+    }
+
+    /// Joins the current pool and returns the participation code (existing one if already joined).
+    func joinPrizePool() -> PrizeEntry? {
+        guard let user = currentUser, var pool = prizePool else { return nil }
+        if let existing = pool.entries.first(where: { $0.userID == user.id }) { return existing }
+        guard !pool.isFull, !pool.isDrawn() else { return nil }
+        let entry = PrizeEntry(id: UUID(), userID: user.id, code: Self.makeParticipationCode(), joinedAt: .now)
+        pool.entries.append(entry)
+        prizePool = pool
+        return entry
+    }
+
+    private static func makeParticipationCode() -> String {
+        let characters = Array("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")
+        return "AI-" + String((0..<6).map { _ in characters.randomElement() ?? "A" })
     }
 
     // MARK: Plates

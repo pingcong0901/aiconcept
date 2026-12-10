@@ -123,7 +123,7 @@ struct MeView: View {
     private var customerSection: some View {
         Section("Services") {
             ForEach(ApplicationKind.allCases) { kind in
-                Button { store.present(kind) } label: {
+                Button { store.start(kind) } label: {
                     Label(kind.title, systemImage: kind.symbol)
                 }
             }
@@ -139,8 +139,8 @@ struct MeView: View {
                 NavigationLink { ReferralView(agent: agent) } label: {
                     Label("My Referral Code", systemImage: "qrcode")
                 }
-                Button { store.present(.sell) } label: { Label("List a Plate for a Client", systemImage: "tag") }
-                Button { store.present(.keep) } label: { Label("Keep Plate for a Client", systemImage: "lock.shield") }
+                Button { store.open(.sell) } label: { Label("List a Plate for a Client", systemImage: "tag") }
+                Button { store.open(.keep) } label: { Label("Keep Plate for a Client", systemImage: "lock.shield") }
                 Button { store.present(.buy) } label: { Label("Buyer Request", systemImage: "cart") }
                 Button { store.present(.agent) } label: { Label("Recruit an Agent", systemImage: "person.badge.plus") }
             } header: {

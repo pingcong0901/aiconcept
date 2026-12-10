@@ -30,7 +30,7 @@ struct CustomerRecordsView: View {
                     } description: {
                         Text("Sell, keep or buy a plate and track it here.")
                     } actions: {
-                        Button("Sell My Plate") { store.present(.sell) }
+                        Button("Sell My Plate") { store.open(.sell) }
                             .buttonStyle(.capsule(fullWidth: false))
                     }
                     .listRowBackground(Color.clear)

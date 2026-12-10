@@ -7,6 +7,7 @@ struct SampleData {
     var auctions: [Auction]
     var applications: [PlateApplication]
     var commissions: [Commission]
+    var prizePool: PrizePool?
 
     static func make(now: Date = .now) -> SampleData {
         func ago(days: Double = 0, hours: Double = 0, minutes: Double = 0) -> Date {
@@ -92,7 +93,7 @@ struct SampleData {
                  remark: String = "", state: String = "", social: String = "") -> PlateApplication {
             PlateApplication(id: UUID(), kind: kind, status: status, plateNumber: plate, name: user?.name ?? name,
                              phone: user?.phone ?? phone, email: user?.email ?? "", amount: amount, remark: remark,
-                             state: state, social: social, referrerCode: referrer, imageData: [],
+                             state: state, social: social, referrerCode: referrer, attachments: [],
                              userID: user?.id, createdAt: date)
         }
         let applications = [
@@ -127,7 +128,11 @@ struct SampleData {
             Commission(id: UUID(), agentID: agent2.id, plateNumber: "MCA 99", amount: 825, status: .paid, date: ago(days: 6)),
         ]
 
+        let prizePool = PrizePool(id: UUID(), plateNumber: "WXY 8", value: 88_000, capacity: 500,
+                                  baseParticipants: 327, entries: [], drawAt: ahead(days: 2, hours: 5, minutes: 12))
+
         return SampleData(users: [admin, agent, agent2, customer, customer2, customer3],
-                          plates: plates, auctions: auctions, applications: applications, commissions: commissions)
+                          plates: plates, auctions: auctions, applications: applications, commissions: commissions,
+                          prizePool: prizePool)
     }
 }

@@ -1,206 +1,127 @@
 import SwiftUI
 
-struct MarketFilter: Equatable {
-    var prefix = ""
-    var minPrice = ""
-    var maxPrice = ""
-    var status: PlateStatus?
-    var sort: PlateSort = .newest
-
-    var isActive: Bool { !prefix.isEmpty || !minPrice.isEmpty || !maxPrice.isEmpty || status != nil }
-}
-
+/// 商城: four square entries (sell / consign / keep / buy) and the prize pool banner.
 struct MarketView: View {
     @Environment(AppStore.self) private var store
 
-    @State private var query = ""
-    @State private var digits: Int?
-    @State private var filter = MarketFilter()
-    @State private var isShowingFilter = false
-    @State private var isAddingPlate = false
-    @State private var editingPlate: Plate?
-
-    private let digitOptions: [(Int?, LocalizedStringKey)] = [
-        (nil, "All"), (1, "1 Digit"), (2, "2 Digits"), (3, "3 Digits"), (4, "4 Digits"),
-    ]
-
-    private var results: [Plate] {
-        let search = query.replacingOccurrences(of: " ", with: "").uppercased()
-        let minPrice = Int(filter.minPrice)
-        let maxPrice = Int(filter.maxPrice)
-        let prefix = filter.prefix.uppercased().trimmingCharacters(in: .whitespaces)
-
-        let list = store.plates.filter { plate in
-            if !search.isEmpty, !plate.number.replacingOccurrences(of: " ", with: "").uppercased().contains(search) { return false }
-            if let digits, plate.digits != digits { return false }
-            if !prefix.isEmpty, !plate.prefix.hasPrefix(prefix) { return false }
-            if let minPrice, plate.price < minPrice { return false }
-            if let maxPrice, plate.price > maxPrice { return false }
-            if let status = filter.status, plate.status != status { return false }
-            return true
-        }
-        switch filter.sort {
-        case .newest: return list.sorted { $0.listedAt > $1.listedAt }
-        case .priceLow: return list.sorted { $0.price < $1.price }
-        case .priceHigh: return list.sorted { $0.price > $1.price }
-        case .number: return list.sorted { $0.number.localizedStandardCompare($1.number) == .orderedAscending }
-        }
+    private struct Entry {
+        let route: MarketRoute
+        let title: LocalizedStringKey
+        let subtitle: LocalizedStringKey
+        let symbol: String
     }
 
+    private let entries: [Entry] = [
+        Entry(route: .sell, title: "Sell Plate", subtitle: "List your plate for sale", symbol: "tag.fill"),
+        Entry(route: .consign, title: "Consign Plate", subtitle: "We sell it for you", symbol: "storefront.fill"),
+        Entry(route: .keep, title: "Keep Plate", subtitle: "Cash now, redeem later", symbol: "lock.shield.fill"),
+        Entry(route: .buy, title: "Buy Plate", subtitle: "Browse plates for sale", symbol: "cart.fill"),
+    ]
+
     var body: some View {
-        let plates = results
-
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(digitOptions.indices, id: \.self) { index in
-                            let option = digitOptions[index]
-                            ChipButton(title: option.1, isSelected: digits == option.0) {
-                                withAnimation(.snappy) { digits = option.0 }
-                            }
+            VStack(spacing: 12) {
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                    ForEach(entries.indices, id: \.self) { index in
+                        let entry = entries[index]
+                        NavigationLink(value: entry.route) {
+                            EntryTile(title: entry.title, subtitle: entry.subtitle, symbol: entry.symbol)
                         }
+                        .buttonStyle(PressableStyle())
                     }
-                    .padding(.horizontal, 20)
                 }
-                .scrollClipDisabled()
 
-                HStack {
-                    Text("\(plates.count) plates")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                    Spacer()
-                    Menu {
-                        Picker("Sort", selection: $filter.sort) {
-                            ForEach(PlateSort.allCases) { Text($0.title).tag($0) }
-                        }
-                    } label: {
-                        HStack(spacing: 4) {
-                            Text(filter.sort.title)
-                            Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.bold))
-                        }
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.primary)
-                    }
+                NavigationLink(value: MarketRoute.prizePool) {
+                    PrizePoolBanner(pool: store.prizePool)
                 }
-                .padding(.horizontal, 20)
-
-                if plates.isEmpty {
-                    ContentUnavailableView.search(text: query)
-                        .padding(.top, 40)
-                } else {
-                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                        ForEach(plates) { plate in
-                            NavigationLink {
-                                PlateDetailView(plateID: plate.id)
-                            } label: {
-                                PlateCard(plate: plate)
-                            }
-                            .buttonStyle(PressableStyle())
-                            .contextMenu { contextMenu(for: plate) }
-                        }
-                    }
-                    .padding(.horizontal, 20)
-                }
+                .buttonStyle(PressableStyle())
             }
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
             .padding(.bottom, 24)
-            .animation(.snappy, value: plates.map(\.id))
         }
         .screenBackground()
         .navigationTitle("Market")
         .navigationBarTitleDisplayMode(.inline)
-        .searchable(text: $query, prompt: Text("Search plate number, e.g. 8888"))
-        .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                Button { isShowingFilter = true } label: {
-                    Image(systemName: "line.3.horizontal.decrease")
-                }
-                .buttonStyle(.circle(size: 34, prominent: filter.isActive))
-                .accessibilityLabel(Text("Filters"))
-
-                if store.role == .admin {
-                    Button { isAddingPlate = true } label: { Image(systemName: "plus") }
-                        .buttonStyle(.circle(size: 34))
-                        .accessibilityLabel(Text("Add Plate"))
-                }
-            }
-        }
-        .sheet(isPresented: $isShowingFilter) {
-            MarketFilterSheet(filter: $filter)
-                .presentationDetents([.medium, .large])
-        }
-        .sheet(isPresented: $isAddingPlate) { PlateEditorView(plate: nil) }
-        .sheet(item: $editingPlate) { PlateEditorView(plate: $0) }
-    }
-
-    @ViewBuilder
-    private func contextMenu(for plate: Plate) -> some View {
-        switch store.role {
-        case .admin:
-            Button { editingPlate = plate } label: { Label("Edit", systemImage: "pencil") }
-            Menu {
-                ForEach(PlateStatus.allCases) { status in
-                    Button { store.setStatus(status, for: plate.id) } label: { Text(status.title) }
-                }
-            } label: { Label("Status", systemImage: "flag") }
-            Button(role: .destructive) { store.deletePlate(plate.id) } label: { Label("Delete", systemImage: "trash") }
-        case .agent:
-            ShareLink(item: ReferralText.plate(plate, code: store.currentUser?.agentCode)) {
-                Label("Share to Client", systemImage: "square.and.arrow.up")
-            }
-        case .customer:
-            if plate.status != .sold {
-                Button { store.present(.buy, plateNumber: plate.number) } label: {
-                    Label("I Want This Plate", systemImage: "cart")
-                }
+        .navigationDestination(for: MarketRoute.self) { route in
+            switch route {
+            case .sell: PlateRequestView(kind: .sell)
+            case .consign: PlateRequestView(kind: .consign)
+            case .keep: PlateRequestView(kind: .keep)
+            case .buy: BuyPlatesView()
+            case .prizePool: PrizePoolView()
             }
         }
     }
 }
 
-struct MarketFilterSheet: View {
-    @Binding var filter: MarketFilter
-    @Environment(\.dismiss) private var dismiss
+/// Rounded square entry button.
+private struct EntryTile: View {
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
+    let symbol: String
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section("Prefix") {
-                    TextField("Letter prefix (W, VAA…)", text: $filter.prefix)
-                        .textInputAutocapitalization(.characters)
-                        .autocorrectionDisabled()
-                }
-                .premiumRows()
-
-                Section("Price (RM)") {
-                    TextField("Minimum", text: $filter.minPrice).keyboardType(.numberPad)
-                    TextField("Maximum", text: $filter.maxPrice).keyboardType(.numberPad)
-                }
-                .premiumRows()
-
-                Section("Status") {
-                    Picker("Status", selection: $filter.status) {
-                        Text("All").tag(PlateStatus?.none)
-                        ForEach(PlateStatus.allCases) { Text($0.title).tag(PlateStatus?.some($0)) }
-                    }
-                    .pickerStyle(.segmented)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-                }
-            }
-            .premiumList()
-            .navigationTitle("Filters")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Reset") { filter = MarketFilter(sort: filter.sort) }
-                        .disabled(!filter.isActive)
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }
-                        .buttonStyle(.capsule(fullWidth: false, compact: true))
-                }
-            }
+        VStack(alignment: .leading, spacing: 4) {
+            Image(systemName: symbol)
+                .font(.system(size: 20, weight: .semibold))
+                .frame(width: 48, height: 48)
+                .background(Color(.systemBackground), in: Circle())
+            Spacer(minLength: 8)
+            Text(title)
+                .font(.headline)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            Text(subtitle)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
         }
+        .padding(18)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .aspectRatio(1, contentMode: .fit)
+        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .foregroundStyle(.primary)
+    }
+}
+
+/// Full-width banner for 车牌奖盘.
+private struct PrizePoolBanner: View {
+    let pool: PrizePool?
+
+    var body: some View {
+        HStack(spacing: 16) {
+            Image(systemName: "gift.fill")
+                .font(.system(size: 20, weight: .semibold))
+                .foregroundStyle(Color.primary)
+                .frame(width: 48, height: 48)
+                .background(Color(.systemBackground), in: Circle())
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Plate Prize Pool").font(.headline)
+                if let pool {
+                    Text("\(pool.participants) / \(pool.capacity) joined")
+                        .font(.caption)
+                        .opacity(0.7)
+                } else {
+                    Text("Join for a chance to win").font(.caption).opacity(0.7)
+                }
+            }
+            Spacer(minLength: 8)
+            if let pool {
+                Text(verbatim: pool.plateNumber)
+                    .font(.subheadline.weight(.heavy))
+                    .tracking(1.5)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 7)
+                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Color(.systemBackground).opacity(0.6), lineWidth: 1.5))
+            }
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.bold))
+                .opacity(0.6)
+        }
+        .padding(20)
+        .foregroundStyle(Color(.systemBackground))
+        .background(Color.primary, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 }

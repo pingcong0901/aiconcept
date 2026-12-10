@@ -12,7 +12,7 @@ struct MainTabView: View {
                 .tabItem { Label("Home", systemImage: "house") }
                 .tag(AppTab.home)
 
-            NavigationStack { MarketView() }
+            NavigationStack(path: $store.marketPath) { MarketView() }
                 .tabItem { Label("Market", systemImage: "bag") }
                 .tag(AppTab.market)
 

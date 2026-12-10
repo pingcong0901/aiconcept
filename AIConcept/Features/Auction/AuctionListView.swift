@@ -39,12 +39,15 @@ struct AuctionListView: View {
         .navigationTitle("Bidding")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if store.role == .admin {
-                ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                if store.role == .admin {
                     Button { isCreating = true } label: { Image(systemName: "plus") }
-                        .buttonStyle(.circle(size: 34))
                         .accessibilityLabel(Text("New Auction"))
                 }
+                NavigationLink { BidHistoryView() } label: {
+                    Image(systemName: "clock.arrow.circlepath")
+                }
+                .accessibilityLabel(Text("Bid Records"))
             }
         }
         .sheet(isPresented: $isCreating) { AuctionEditorView() }

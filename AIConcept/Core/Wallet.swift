@@ -1,0 +1,150 @@
+import SwiftUI
+
+// MARK: - Wallet
+
+enum TransactionPurpose: String, CaseIterable, Identifiable, Hashable {
+    case topUp, refund, prizePool, listingFee, deposit, commission, purchase
+
+    var id: String { rawValue }
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .topUp: "Top Up"
+        case .refund: "Refund"
+        case .prizePool: "Prize Pool Entry"
+        case .listingFee: "Listing Fee"
+        case .deposit: "Plate Deposit"
+        case .commission: "Commission"
+        case .purchase: "Plate Purchase"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .topUp: "plus"
+        case .refund: "arrow.uturn.backward"
+        case .prizePool: "gift.fill"
+        case .listingFee: "tag.fill"
+        case .deposit: "lock.fill"
+        case .commission: "banknote.fill"
+        case .purchase: "cart.fill"
+        }
+    }
+}
+
+struct WalletTransaction: Identifiable, Hashable {
+    let id: UUID
+    /// The wallet this entry belongs to.
+    var walletID: String
+    /// Signed amount in RM: + money in, − money out.
+    var amount: Int
+    var date: Date
+    var from: String
+    var to: String
+    var transactionNumber: String
+    var receiptNumber: String
+    var purpose: TransactionPurpose
+    var note: String
+
+    var isIncome: Bool { amount > 0 }
+}
+
+enum WalletID {
+    /// The company's own wallet.
+    static let platform = "AIC 0000 0001"
+    static let bank = "FPX"
+
+    static func make() -> String {
+        "AIC " + (0..<2).map { _ in String(format: "%04d", Int.random(in: 0...9999)) }.joined(separator: " ")
+    }
+}
+
+extension Int {
+    /// "RM 1,234.00"
+    var ringgitCents: String {
+        "RM " + formatted(.number.locale(Locale(identifier: "en_MY")).precision(.fractionLength(2)))
+    }
+
+    /// "+RM 1,234.00" / "−RM 30.00"
+    var signedRinggit: String {
+        (self >= 0 ? "+" : "−") + magnitude.ringgitCents
+    }
+}
+
+extension UInt {
+    var ringgitCents: String { Int(self).ringgitCents }
+}
+
+// MARK: - Notifications
+
+struct AppNotification: Identifiable, Hashable {
+    enum Kind: Hashable {
+        case auctionEnding(plate: String)
+        case outbid(plate: String)
+        case orderUpdate(order: String)
+        case prizePool(plate: String)
+        case walletTopUp(amount: Int)
+        case newListing(plate: String)
+    }
+
+    let id: UUID
+    var kind: Kind
+    var date: Date
+    var isRead = false
+
+    var symbol: String {
+        switch kind {
+        case .auctionEnding: "timer"
+        case .outbid: "hammer.fill"
+        case .orderUpdate: "doc.text.fill"
+        case .prizePool: "gift.fill"
+        case .walletTopUp: "wallet.pass.fill"
+        case .newListing: "sparkles"
+        }
+    }
+
+    var title: Text {
+        switch kind {
+        case .auctionEnding: Text("Auction Ending Soon")
+        case .outbid: Text("You've Been Outbid")
+        case .orderUpdate: Text("Order Update")
+        case .prizePool: Text("Prize Pool Draw")
+        case .walletTopUp: Text("Top Up Successful")
+        case .newListing: Text("New Plate Listed")
+        }
+    }
+
+    var body: Text {
+        switch kind {
+        case .auctionEnding(let plate): Text("The auction for \(plate) ends in less than an hour.")
+        case .outbid(let plate): Text("Someone placed a higher bid on \(plate).")
+        case .orderUpdate(let order): Text("Customer service has contacted you about order \(order).")
+        case .prizePool(let plate): Text("The \(plate) prize pool draws soon. Good luck!")
+        case .walletTopUp(let amount): Text("\(amount.ringgitCents) has been added to your wallet.")
+        case .newListing(let plate): Text("\(plate) is now available in the Market.")
+        }
+    }
+}
+
+// MARK: - Home ads
+
+struct AdBanner: Identifiable {
+    enum Style { case dark, graphite, light }
+
+    let id = UUID()
+    var eyebrow: LocalizedStringKey
+    var title: LocalizedStringKey
+    var subtitle: LocalizedStringKey
+    var symbol: String
+    var style: Style
+    var route: MarketRoute
+
+    static let all: [AdBanner] = [
+        AdBanner(eyebrow: "Plate Prize Pool", title: "Win WXY 8 worth RM 88,000",
+                 subtitle: "Limited spots. Join now.", symbol: "gift.fill", style: .dark, route: .prizePool),
+        AdBanner(eyebrow: "Consign Plate", title: "We sell your plate for you",
+                 subtitle: "Verified buyers · paperwork handled", symbol: "storefront.fill", style: .graphite, route: .consign),
+        AdBanner(eyebrow: "Keep Plate", title: "Cash now, redeem later",
+                 subtitle: "Keep your plate with us and get cash today.", symbol: "lock.shield.fill", style: .light, route: .keep),
+    ]
+}

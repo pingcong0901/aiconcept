@@ -19,14 +19,17 @@ xcrun simctl bootstatus "$DEVICE" -b
 xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 || true
 xcrun simctl install "$DEVICE" "$APP"
 
-shot() { # name appearance language user tab [form] [route]
-  local name="$1" appearance="$2" language="$3" user="$4" tab="$5" form="${6:-}" route="${7:-}"
+shot() { # name appearance language user tab [form] [route] [page] [extra args…]
+  local name="$1" appearance="$2" language="$3" user="$4" tab="$5" form="${6:-}" route="${7:-}" page="${8:-}"
+  shift 8 2>/dev/null || shift $#
   xcrun simctl ui "$DEVICE" appearance "$appearance"
   xcrun simctl terminate "$DEVICE" "$BUNDLE_ID" >/dev/null 2>&1 || true
   local args=(-appLanguage "$language" -demoTab "$tab")
   [ "$user" != "guest" ] && args+=(-demoUser "$user")
   [ -n "$form" ] && args+=(-demoForm "$form")
   [ -n "$route" ] && args+=(-demoRoute "$route")
+  [ -n "$page" ] && args+=(-demoPage "$page")
+  [ $# -gt 0 ] && args+=("$@")
   xcrun simctl launch "$DEVICE" "$BUNDLE_ID" "${args[@]}" >/dev/null
   sleep 4
   xcrun simctl io "$DEVICE" screenshot "$OUT/$name.png" >/dev/null
@@ -39,17 +42,18 @@ for user in customer agent admin; do
   done
 done
 
-shot "customer-home-dark" dark zh-Hans customer home
-shot "agent-home-dark" dark zh-Hans agent home
-shot "admin-home-dark" dark zh-Hans admin home
-shot "customer-bidding-dark" dark zh-Hans customer bidding
 shot "customer-home-en" light en customer home
 shot "market-buy" light zh-Hans customer market "" buy
 shot "market-prize" light zh-Hans customer market "" prizePool
 shot "market-keep" light zh-Hans customer market "" keep
-shot "market-consign-dark" dark zh-Hans customer market "" consign
-shot "admin-records-zh" light zh-Hans admin records
+shot "market-consign" light zh-Hans customer market "" consign
 shot "customer-market-ms" light ms customer market
 shot "guest-me" light zh-Hans guest me
-shot "form-sell" light zh-Hans customer home sell
-shot "form-agent-dark" dark zh-Hans guest home agent
+shot "page-profile" light zh-Hans customer me "" "" profile
+shot "page-wallet" light zh-Hans customer me "" "" wallet
+shot "page-wallet-pressed" light zh-Hans customer me "" "" wallet -demoWalletTouch "0.88,0.18"
+shot "page-transactions" light zh-Hans customer me "" "" transactions
+shot "page-transaction" light zh-Hans customer me "" "" transaction
+shot "page-notifications" light zh-Hans customer home "" "" notifications
+shot "page-bids" light zh-Hans customer bidding "" "" bids
+shot "form-agent" light zh-Hans guest home agent

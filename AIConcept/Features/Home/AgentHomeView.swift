@@ -18,7 +18,7 @@ struct AgentHomeView: View {
 
         return ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                AgentIDCard(agent: agent)
+                AdCarousel()
 
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     StatTile(title: "Commission Paid", value: paid.ringgit, symbol: "banknote")
@@ -65,6 +65,7 @@ struct AgentHomeView: View {
         }
         .screenBackground()
         .navigationTitle("Agent")
+        .notificationBell()
         .navigationBarTitleDisplayMode(.inline)
     }
 }

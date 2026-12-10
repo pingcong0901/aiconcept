@@ -11,6 +11,8 @@ final class AppStore {
     var applications: [PlateApplication]
     var commissions: [Commission]
     var prizePool: PrizePool?
+    var transactions: [WalletTransaction]
+    var notifications: [AppNotification]
 
     var currentUser: AppUser?
 
@@ -27,6 +29,13 @@ final class AppStore {
         applications = data.applications
         commissions = data.commissions
         prizePool = data.prizePool
+        transactions = data.transactions
+        notifications = data.notifications
+        // Give sample applications order numbers, oldest first.
+        for index in applications.indices.sorted(by: { applications[$0].createdAt < applications[$1].createdAt })
+        where applications[index].orderNumber.isEmpty {
+            applications[index].orderNumber = nextOrderNumber(for: applications[index].kind, on: applications[index].createdAt)
+        }
     }
 
     // MARK: Session
@@ -201,15 +210,38 @@ final class AppStore {
 
     func application(_ id: UUID) -> PlateApplication? { applications.first { $0.id == id } }
 
-    func submit(_ application: PlateApplication) {
+    @discardableResult
+    func submit(_ application: PlateApplication) -> PlateApplication {
         var application = application
         application.userID = currentUser?.id
+        if let user = currentUser {
+            if application.name.isEmpty { application.name = user.name }
+            if application.phone.isEmpty { application.phone = user.fullPhone }
+            if application.email.isEmpty { application.email = user.email }
+        }
+        application.orderNumber = nextOrderNumber(for: application.kind, on: application.createdAt)
         if application.referrerCode.isEmpty, let user = currentUser {
             // Agents get credit for what they submit; customers for who referred them.
             application.referrerCode = user.agentCode ?? user.referrerCode ?? ""
         }
         applications.insert(application, at: 0)
+        return application
     }
+
+    /// SL-20261210-0001: prefix by type, date, running number for that type and day.
+    private func nextOrderNumber(for kind: ApplicationKind, on date: Date) -> String {
+        let day = Self.orderDateFormatter.string(from: date)
+        let prefix = "\(kind.orderPrefix)-\(day)-"
+        let used = applications.filter { $0.orderNumber.hasPrefix(prefix) }.count
+        return prefix + String(format: "%04d", used + 1)
+    }
+
+    private static let orderDateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyyMMdd"
+        return formatter
+    }()
 
     func setStatus(_ status: ApplicationStatus, for applicationID: UUID) {
         guard let index = applications.firstIndex(where: { $0.id == applicationID }) else { return }
@@ -282,5 +314,87 @@ final class AppStore {
     func toggleActive(_ userID: UUID) {
         guard let index = users.firstIndex(where: { $0.id == userID }) else { return }
         users[index].isActive.toggle()
+    }
+
+    // MARK: Profile
+
+    private func updateCurrentUser(_ change: (inout AppUser) -> Void) {
+        guard var user = currentUser, let index = users.firstIndex(where: { $0.id == user.id }) else { return }
+        change(&user)
+        users[index] = user
+        currentUser = user
+    }
+
+    func updateProfile(avatar: Data?, phoneCountry: PhoneCountry, phone: String, email: String) {
+        updateCurrentUser {
+            $0.avatarData = avatar
+            $0.phoneCountry = phoneCountry
+            $0.phone = phone
+            $0.email = email
+        }
+    }
+
+    enum PasswordError: Error { case wrongCurrent, tooShort, mismatch }
+
+    func changePassword(current: String, new: String, confirm: String) throws {
+        guard let user = currentUser else { return }
+        guard user.password == current else { throw PasswordError.wrongCurrent }
+        guard new.count >= 6 else { throw PasswordError.tooShort }
+        guard new == confirm else { throw PasswordError.mismatch }
+        updateCurrentUser { $0.password = new }
+    }
+
+    // MARK: Wallet
+
+    /// Newest first.
+    var myTransactions: [WalletTransaction] {
+        guard let id = currentUser?.walletID, !id.isEmpty else { return [] }
+        return transactions.filter { $0.walletID == id }.sorted { $0.date > $1.date }
+    }
+
+    var balance: Int { myTransactions.reduce(0) { $0 + $1.amount } }
+
+    func transaction(_ id: UUID) -> WalletTransaction? { transactions.first { $0.id == id } }
+
+    @discardableResult
+    func topUp(_ amount: Int) -> WalletTransaction? {
+        guard amount > 0, let wallet = currentUser?.walletID else { return nil }
+        return record(amount, wallet: wallet, from: WalletID.bank, to: wallet, purpose: .topUp, note: "FPX")
+    }
+
+    @discardableResult
+    func refund(_ amount: Int) -> WalletTransaction? {
+        guard amount > 0, amount <= balance, let wallet = currentUser?.walletID else { return nil }
+        return record(-amount, wallet: wallet, from: wallet, to: WalletID.bank, purpose: .refund, note: "")
+    }
+
+    private func record(_ amount: Int, wallet: String, from: String, to: String,
+                        purpose: TransactionPurpose, note: String) -> WalletTransaction {
+        let tx = WalletTransaction(id: UUID(), walletID: wallet, amount: amount, date: .now, from: from, to: to,
+                                   transactionNumber: Self.makeNumber("TX", digits: 8),
+                                   receiptNumber: Self.makeNumber("RC", digits: 6),
+                                   purpose: purpose, note: note)
+        transactions.insert(tx, at: 0)
+        if purpose == .topUp {
+            notifications.insert(AppNotification(id: UUID(), kind: .walletTopUp(amount: amount), date: .now), at: 0)
+        }
+        return tx
+    }
+
+    static func makeNumber(_ prefix: String, digits: Int, date: Date = .now) -> String {
+        prefix + orderDateFormatter.string(from: date) + (0..<digits).map { _ in String(Int.random(in: 0...9)) }.joined()
+    }
+
+    // MARK: Notifications
+
+    var unreadNotifications: Int { notifications.filter { !$0.isRead }.count }
+
+    func markRead(_ id: UUID) {
+        guard let index = notifications.firstIndex(where: { $0.id == id }) else { return }
+        notifications[index].isRead = true
+    }
+
+    func markAllRead() {
+        for index in notifications.indices { notifications[index].isRead = true }
     }
 }

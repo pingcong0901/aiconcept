@@ -28,6 +28,8 @@ struct AdminHomeView: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
+                AdCarousel()
+
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     StatTile(title: "Pending Review", value: "\(store.pendingApplications.count)", symbol: "tray.full")
                     StatTile(title: "Live Auctions", value: "\(store.auctions(.live).count)", symbol: "hammer")
@@ -114,6 +116,7 @@ struct AdminHomeView: View {
         }
         .screenBackground()
         .navigationTitle("Dashboard")
+        .notificationBell()
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $isAddingPlate) { PlateEditorView(plate: nil) }
         .sheet(isPresented: $isCreatingAuction) { AuctionEditorView() }

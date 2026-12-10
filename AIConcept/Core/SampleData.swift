@@ -8,6 +8,8 @@ struct SampleData {
     var applications: [PlateApplication]
     var commissions: [Commission]
     var prizePool: PrizePool?
+    var transactions: [WalletTransaction]
+    var notifications: [AppNotification]
 
     static func make(now: Date = .now) -> SampleData {
         func ago(days: Double = 0, hours: Double = 0, minutes: Double = 0) -> Date {
@@ -36,6 +38,9 @@ struct SampleData {
         let customer3 = AppUser(id: UUID(), name: "Rajesh Kumar", username: "rajesh", password: "customer",
                                 phone: "019-321 7788", email: "", role: .customer,
                                 agentCode: nil, referrerCode: nil, state: "Perak", joinedAt: ago(days: 5))
+        var users = [admin, agent, agent2, customer, customer2, customer3]
+        let walletIDs = ["AIC 0000 0001", "AIC 2018 0001", "AIC 2018 0002", "AIC 8801 2345", "AIC 8801 6789", "AIC 8802 1100"]
+        for index in users.indices { users[index].walletID = walletIDs[index] }
 
         let listing: [(String, Int, PlateStatus, Bool)] = [
             ("BFC 1", 498_000, .available, true), ("JDS 2", 469_000, .available, true),
@@ -131,8 +136,54 @@ struct SampleData {
         let prizePool = PrizePool(id: UUID(), plateNumber: "WXY 8", value: 88_000, capacity: 500,
                                   baseParticipants: 327, entries: [], drawAt: ahead(days: 2, hours: 5, minutes: 12))
 
-        return SampleData(users: [admin, agent, agent2, customer, customer2, customer3],
+        // Wallet history for every account (newest generated last; the store sorts).
+        let history: [(Int, TransactionPurpose, Double, String)] = [
+            (5_000, .topUp, 40, "FPX"), (-30, .listingFee, 38, "WXY 8888"), (-50, .prizePool, 30, "WXY 8"),
+            (2_000, .topUp, 21, "FPX"), (-1_000, .deposit, 18, "BFC 1"), (1_000, .refund, 12, "BFC 1"),
+            (-30, .listingFee, 9, "JQ 23"), (3_000, .topUp, 6, "FPX"), (-500, .refund, 4, ""),
+            (-50, .prizePool, 2.2, "WXY 8"), (1_500, .topUp, 1.1, "FPX"), (-30, .listingFee, 0.3, "PKA 1"),
+        ]
+        var transactions: [WalletTransaction] = []
+        for user in users where user.role != .admin {
+            for (i, item) in history.enumerated() {
+                let (amount, purpose, days, note) = item
+                let date = ago(days: days, hours: Double(i % 5) * 2.5)
+                let outward = amount < 0
+                let counterpart = purpose == .topUp || (purpose == .refund && outward) ? WalletID.bank : WalletID.platform
+                transactions.append(WalletTransaction(
+                    id: UUID(), walletID: user.walletID, amount: amount, date: date,
+                    from: outward ? user.walletID : counterpart, to: outward ? counterpart : user.walletID,
+                    transactionNumber: AppStore.makeNumber("TX", digits: 8, date: date),
+                    receiptNumber: AppStore.makeNumber("RC", digits: 6, date: date),
+                    purpose: purpose, note: note))
+            }
+            if user.role == .agent {
+                transactions.append(WalletTransaction(
+                    id: UUID(), walletID: user.walletID, amount: 4_740, date: ago(days: 12, hours: 1),
+                    from: WalletID.platform, to: user.walletID,
+                    transactionNumber: AppStore.makeNumber("TX", digits: 8, date: ago(days: 12)),
+                    receiptNumber: AppStore.makeNumber("RC", digits: 6, date: ago(days: 12)),
+                    purpose: .commission, note: "WDM 7"))
+            }
+        }
+
+        func day(_ date: Date) -> String {
+            let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: "en_US_POSIX")
+            formatter.dateFormat = "yyyyMMdd"
+            return formatter.string(from: date)
+        }
+        let notifications = [
+            AppNotification(id: UUID(), kind: .auctionEnding(plate: "VIP 9"), date: ago(minutes: 12)),
+            AppNotification(id: UUID(), kind: .outbid(plate: "W 1"), date: ago(hours: 1, minutes: 5)),
+            AppNotification(id: UUID(), kind: .prizePool(plate: "WXY 8"), date: ago(hours: 5)),
+            AppNotification(id: UUID(), kind: .newListing(plate: "BMW 8888"), date: ago(days: 1), isRead: true),
+            AppNotification(id: UUID(), kind: .walletTopUp(amount: 1_500), date: ago(days: 1, hours: 2), isRead: true),
+            AppNotification(id: UUID(), kind: .orderUpdate(order: "MT-\(day(ago(days: 3)))-0001"), date: ago(days: 3), isRead: true),
+        ]
+
+        return SampleData(users: users,
                           plates: plates, auctions: auctions, applications: applications, commissions: commissions,
-                          prizePool: prizePool)
+                          prizePool: prizePool, transactions: transactions, notifications: notifications)
     }
 }

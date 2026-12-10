@@ -85,18 +85,14 @@ struct RecordsView: View {
 
     private var filterBar: some View {
         HStack(spacing: 8) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ChipButton(title: "All", isSelected: kind == nil) { withAnimation(.snappy) { kind = nil } }
-                    ForEach(kinds) { option in
-                        ChipButton(title: option.shortTitle, isSelected: kind == option) {
-                            withAnimation(.snappy) { kind = option }
-                        }
-                    }
+            Picker("Type", selection: $kind.animation(.snappy)) {
+                Text("All").tag(ApplicationKind?.none)
+                ForEach(kinds) { option in
+                    Text(option.shortTitle).tag(ApplicationKind?.some(option))
                 }
-                .padding(.leading, 20)
-                .padding(.trailing, 4)
             }
+            .pickerStyle(.segmented)
+            .padding(.leading, 20)
 
             Menu {
                 Picker("Status", selection: $status.animation(.snappy)) {

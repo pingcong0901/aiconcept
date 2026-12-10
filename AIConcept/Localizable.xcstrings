@@ -449,6 +449,22 @@
         }
       }
     },
+    "All Purposes": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semua Tujuan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部用途"
+          }
+        }
+      }
+    },
     "All Statuses": {
       "localizations": {
         "ms": {
@@ -1265,6 +1281,22 @@
         }
       }
     },
+    "Confirm Password": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sahkan Kata Laluan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认密码"
+          }
+        }
+      }
+    },
     "Confirm Refund": {
       "localizations": {
         "ms": {
@@ -1501,6 +1533,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "创建代理账号"
+          }
+        }
+      }
+    },
+    "Create Password": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cipta Kata Laluan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建密码"
           }
         }
       }
@@ -1889,6 +1937,22 @@
         }
       }
     },
+    "Email Address": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alamat E-mel"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "邮箱地址"
+          }
+        }
+      }
+    },
     "Enable Account": {
       "localizations": {
         "ms": {
@@ -1997,6 +2061,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "距离结束"
+          }
+        }
+      }
+    },
+    "Enter the email address of your account and we'll send you a reset link.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masukkan alamat e-mel akaun anda dan kami akan menghantar pautan tetapan semula."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入您帐号的邮箱地址，我们会发送重置密码的链接。"
           }
         }
       }
@@ -2257,6 +2337,38 @@
         }
       }
     },
+    "Forgot Password": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lupa Kata Laluan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "忘记密码"
+          }
+        }
+      }
+    },
+    "Forgot Password?": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lupa Kata Laluan?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "忘记密码？"
+          }
+        }
+      }
+    },
     "From": {
       "localizations": {
         "ms": {
@@ -2513,6 +2625,22 @@
         }
       }
     },
+    "If this email is registered, we've sent a link to reset your password.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jika e-mel ini berdaftar, kami telah menghantar pautan untuk menetapkan semula kata laluan anda."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果该邮箱已注册，我们已发送重置密码的链接。"
+          }
+        }
+      }
+    },
     "Income": {
       "localizations": {
         "ms": {
@@ -2525,6 +2653,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "收入"
+          }
+        }
+      }
+    },
+    "Incorrect email or password.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mel atau kata laluan tidak betul."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "邮箱或密码不正确。"
           }
         }
       }
@@ -2589,6 +2733,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "有兴趣和我们一起销售车牌？提交您的资料，我们的团队会联系您。"
+          }
+        }
+      }
+    },
+    "Invite Code": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod Jemputan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "邀请码"
+          }
+        }
+      }
+    },
+    "Invite code not found. Please check with your agent.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod jemputan tidak ditemui. Sila semak dengan ejen anda."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到该邀请码，请向您的代理确认。"
           }
         }
       }
@@ -2893,6 +3069,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "字母前缀 (W, VAA…)"
+          }
+        }
+      }
+    },
+    "Letters, numbers and _ only.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huruf, nombor dan _ sahaja."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅限英文字母、数字和 _。"
           }
         }
       }
@@ -3453,6 +3645,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "新密码至少需要 6 个字符。"
+          }
+        }
+      }
+    },
+    "New user?": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengguna baharu?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新用户？"
           }
         }
       }
@@ -4081,6 +4289,22 @@
         }
       }
     },
+    "Password must be at least 6 characters.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kata laluan mesti sekurang-kurangnya 6 aksara."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "密码至少需要 6 个字符。"
+          }
+        }
+      }
+    },
     "Passwords do not match.": {
       "localizations": {
         "ms": {
@@ -4557,6 +4781,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "交由我们保管的车牌，可在约定期限内归还相同金额取回，期间需每月支付利息。"
+          }
+        }
+      }
+    },
+    "Please enter a valid email address.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sila masukkan alamat e-mel yang sah."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入有效的邮箱地址。"
+          }
+        }
+      }
+    },
+    "Please enter a valid phone number.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sila masukkan nombor telefon yang sah."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入有效的手机号码。"
           }
         }
       }
@@ -5041,6 +5297,22 @@
         }
       }
     },
+    "Register": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daftar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "注册"
+          }
+        }
+      }
+    },
     "Reject": {
       "localizations": {
         "ms": {
@@ -5517,6 +5789,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "出售车牌需支付 RM30 上架费，上架前会通过 WhatsApp 与您确认。"
+          }
+        }
+      }
+    },
+    "Send Reset Link": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hantar Pautan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送重置链接"
           }
         }
       }
@@ -6065,6 +6353,22 @@
         }
       }
     },
+    "This email is already registered.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mel ini sudah didaftarkan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该邮箱已注册。"
+          }
+        }
+      }
+    },
     "This receipt was generated electronically and needs no signature.": {
       "localizations": {
         "ms": {
@@ -6381,6 +6685,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "用户名至少 3 个字符，密码至少 4 个字符。"
+          }
+        }
+      }
+    },
+    "Username needs at least 3 letters, numbers or _.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama pengguna perlu sekurang-kurangnya 3 huruf, nombor atau _."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用户名至少需要 3 个英文字母、数字或 _。"
           }
         }
       }

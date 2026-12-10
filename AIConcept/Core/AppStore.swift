@@ -55,16 +55,51 @@ final class AppStore {
         return true
     }
 
-    enum RegisterError: Error { case usernameTaken, invalid }
+    /// Sign in with email (or username) and password.
+    @discardableResult
+    func signIn(email: String, password: String) -> Bool {
+        let login = email.trimmingCharacters(in: .whitespaces).lowercased()
+        guard let user = users.first(where: {
+            ($0.email.lowercased() == login || $0.username.lowercased() == login) && $0.password == password && $0.isActive
+        }) else { return false }
+        withAnimation(.snappy) {
+            currentUser = user
+            selectedTab = .home
+        }
+        return true
+    }
 
-    func register(name: String, phone: String, username: String, password: String, referrer: String) throws {
+    enum RegisterError: Error {
+        case invalidUsername, usernameTaken, invalidPhone, invalidEmail, emailTaken
+        case passwordTooShort, passwordMismatch, invalidInviteCode
+    }
+
+    static func isValidUsername(_ name: String) -> Bool {
+        name.count >= 3 && name.allSatisfy { ($0.isASCII && ($0.isLetter || $0.isNumber)) || $0 == "_" }
+    }
+
+    static func isValidEmail(_ email: String) -> Bool {
+        let parts = email.split(separator: "@")
+        return parts.count == 2 && !parts[0].isEmpty && parts[1].contains(".") && !email.contains(" ")
+    }
+
+    func register(username: String, country: PhoneCountry, phone: String, email: String,
+                  password: String, confirm: String, inviteCode: String) throws {
         let username = username.trimmingCharacters(in: .whitespaces)
-        guard !name.isEmpty, !phone.isEmpty, username.count >= 3, password.count >= 4 else { throw RegisterError.invalid }
+        let email = email.trimmingCharacters(in: .whitespaces).lowercased()
+        let code = inviteCode.trimmingCharacters(in: .whitespaces).uppercased()
+        guard Self.isValidUsername(username) else { throw RegisterError.invalidUsername }
         guard !users.contains(where: { $0.username.lowercased() == username.lowercased() }) else { throw RegisterError.usernameTaken }
-        let user = AppUser(id: UUID(), name: name, username: username, password: password, phone: phone, email: "",
-                           role: .customer, agentCode: nil,
-                           referrerCode: referrer.isEmpty ? nil : referrer.uppercased(),
-                           state: "", joinedAt: .now)
+        guard phone.filter(\.isNumber).count >= 7 else { throw RegisterError.invalidPhone }
+        guard Self.isValidEmail(email) else { throw RegisterError.invalidEmail }
+        guard !users.contains(where: { $0.email.lowercased() == email }) else { throw RegisterError.emailTaken }
+        guard password.count >= 6 else { throw RegisterError.passwordTooShort }
+        guard password == confirm else { throw RegisterError.passwordMismatch }
+        guard users.contains(where: { $0.agentCode?.uppercased() == code }) else { throw RegisterError.invalidInviteCode }
+        var user = AppUser(id: UUID(), name: username, username: username, password: password, phone: phone, email: email,
+                           role: .customer, agentCode: nil, referrerCode: code, state: "", joinedAt: .now)
+        user.phoneCountry = country
+        user.walletID = WalletID.make()
         users.append(user)
         withAnimation(.snappy) { currentUser = user }
     }

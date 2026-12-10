@@ -5,6 +5,7 @@ struct AIConceptApp: App {
     @State private var store: AppStore
     @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .chinese
     private let demoPage: DemoPage?
+    @State private var isShowingSplash = !UserDefaults.standard.bool(forKey: "skipSplash")
 
     init() {
         // Launch arguments for demos & screenshots, e.g. `-demoUser admin -demoTab market`.
@@ -28,11 +29,16 @@ struct AIConceptApp: App {
 
     var body: some Scene {
         WindowGroup {
-            Group {
+            ZStack {
                 if let demoPage {
-                    NavigationStack { demoPage.view(store: store) }
+                    demoPage.view(store: store)
                 } else {
                     MainTabView()
+                }
+                if isShowingSplash {
+                    SplashView { isShowingSplash = false }
+                        .transition(.identity)
+                        .zIndex(1)
                 }
             }
             .environment(store)
@@ -46,10 +52,19 @@ struct AIConceptApp: App {
 
 /// Screenshots: `-demoPage wallet` opens one page directly.
 private enum DemoPage: String {
-    case profile, wallet, transactions, transaction, notifications, bids
+    case profile, wallet, transactions, transaction, notifications, bids, signIn, register
 
     @MainActor @ViewBuilder
     func view(store: AppStore) -> some View {
+        switch self {
+        case .signIn: SignInView()
+        case .register: NavigationStack { RegisterView {} }
+        default: NavigationStack { page(store: store) }
+        }
+    }
+
+    @MainActor @ViewBuilder
+    private func page(store: AppStore) -> some View {
         switch self {
         case .profile: ProfileView()
         case .wallet: WalletView()
@@ -58,6 +73,7 @@ private enum DemoPage: String {
             if let tx = store.myTransactions.first { TransactionDetailView(transactionID: tx.id) }
         case .notifications: NotificationsView()
         case .bids: BidHistoryView()
+        case .signIn, .register: EmptyView()
         }
     }
 }

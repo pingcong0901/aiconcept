@@ -124,18 +124,13 @@ struct BuyPlatesView: View {
 
     private var filterBar: some View {
         HStack(spacing: 8) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(digitOptions.indices, id: \.self) { index in
-                        let option = digitOptions[index]
-                        ChipButton(title: option.1, isSelected: digits == option.0) {
-                            withAnimation(.snappy) { digits = option.0 }
-                        }
-                    }
+            Picker("Digits", selection: $digits.animation(.snappy)) {
+                ForEach(digitOptions.indices, id: \.self) { index in
+                    Text(digitOptions[index].1).tag(digitOptions[index].0)
                 }
-                .padding(.leading, 20)
-                .padding(.trailing, 4)
             }
+            .pickerStyle(.segmented)
+            .padding(.leading, 20)
 
             Menu {
                 Picker("Sort", selection: $filter.sort) {

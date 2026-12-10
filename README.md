@@ -10,13 +10,13 @@
 打开 `AIConcept.xcodeproj` 直接运行。要装到真机，在 Signing & Capabilities 里选择你的 Team。
 
 ## 演示账号
-| 角色 | 用户名 | 密码 |
+| 角色 | 邮箱 | 密码 |
 |---|---|---|
-| 客户 | `customer` | `customer` |
-| 代理 | `agent` | `agent` |
-| 管理员 | `admin` | `admin` |
+| 客户 | `ahmad@example.com` | `customer` |
+| 代理 | `jason@example.com` | `agent` |
+| 管理员 | `admin@aiconcept.my` | `admin` |
 
-登录页也有三个角色的一键登录按钮。不登录可以用访客身份浏览；出价和查看记录需要登录。
+登录页也有三个角色的一键登录按钮（正式上架前删除）。注册需要有效的代理邀请码，例如 `AC001`。不登录可以用访客身份浏览；出价和查看记录需要登录。
 
 ## 五大页面 × 三种角色
 | 页面 | 客户 | 代理 | 管理员 |

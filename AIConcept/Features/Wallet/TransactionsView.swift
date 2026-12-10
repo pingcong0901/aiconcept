@@ -4,7 +4,8 @@ import SwiftUI
 struct TransactionsView: View {
     @Environment(AppStore.self) private var store
     @State private var query = ""
-    @State private var filter: Filter = .all
+    @State private var direction: Filter = .all
+    @State private var purpose: TransactionPurpose?
 
     enum Filter: Hashable {
         case all, income, expense
@@ -29,12 +30,11 @@ struct TransactionsView: View {
         }
     }
 
-    private let filters: [Filter] = [.all, .income, .expense] + TransactionPurpose.allCases.map(Filter.purpose)
-
     private var items: [WalletTransaction] {
         let search = query.replacingOccurrences(of: " ", with: "").uppercased()
         return store.myTransactions.filter { tx in
-            guard filter.matches(tx) else { return false }
+            guard direction.matches(tx) else { return false }
+            if let purpose, tx.purpose != purpose { return false }
             guard !search.isEmpty else { return true }
             return [tx.transactionNumber, tx.receiptNumber, tx.note, tx.from, tx.to, String(tx.amount.magnitude)]
                 .contains { $0.replacingOccurrences(of: " ", with: "").uppercased().contains(search) }
@@ -49,16 +49,31 @@ struct TransactionsView: View {
                 SearchField(prompt: "Search transaction number, receipt or note", text: $query)
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(filters, id: \.self) { option in
-                            ChipButton(title: option.title, isSelected: filter == option) {
-                                withAnimation(.snappy) { filter = option }
+                HStack(spacing: 8) {
+                    Picker("Type", selection: $direction.animation(.snappy)) {
+                        Text("All").tag(Filter.all)
+                        Text("Income").tag(Filter.income)
+                        Text("Expense").tag(Filter.expense)
+                    }
+                    .pickerStyle(.segmented)
+
+                    Menu {
+                        Picker("Purpose", selection: $purpose.animation(.snappy)) {
+                            Text("All Purposes").tag(TransactionPurpose?.none)
+                            ForEach(TransactionPurpose.allCases) { option in
+                                Label(option.title, systemImage: option.symbol).tag(TransactionPurpose?.some(option))
                             }
                         }
+                    } label: {
+                        Image(systemName: "line.3.horizontal.decrease")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(purpose == nil ? Color.primary : Color(.systemBackground))
+                            .frame(width: 38, height: 38)
+                            .background(purpose == nil ? Color(.tertiarySystemFill) : Color.primary, in: Circle())
                     }
-                    .padding(.horizontal, 20)
+                    .accessibilityLabel(Text("Purpose"))
                 }
+                .padding(.horizontal, 20)
                 .padding(.vertical, 12)
             }
             .listRowInsets(EdgeInsets())

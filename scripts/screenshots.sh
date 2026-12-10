@@ -57,3 +57,6 @@ shot "page-transaction" light zh-Hans customer me "" "" transaction
 shot "page-notifications" light zh-Hans customer home "" "" notifications
 shot "page-bids" light zh-Hans customer bidding "" "" bids
 shot "form-agent" light zh-Hans guest home agent
+shot "page-signin" light zh-Hans guest home "" "" signIn
+shot "page-register" light zh-Hans guest home "" "" register
+shot "splash" light zh-Hans guest home "" "" "" -demoSplashHold YES

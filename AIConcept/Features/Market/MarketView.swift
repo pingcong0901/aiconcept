@@ -1,8 +1,15 @@
 import SwiftUI
 
-/// 商城: four square entries (sell / consign / keep / buy) and the prize pool banner.
+/// 商城: prize pool banner, four square entries (sell / consign / keep / buy),
+/// then every plate on sale, highest value first.
 struct MarketView: View {
     @Environment(AppStore.self) private var store
+    @State private var selectedPlate: Plate?
+
+    /// Plates still on sale, highest value first.
+    private var plates: [Plate] {
+        store.plates.filter { $0.status != .sold }.sorted { $0.price > $1.price }
+    }
 
     private struct Entry {
         let route: MarketRoute
@@ -21,6 +28,11 @@ struct MarketView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 12) {
+                NavigationLink(value: MarketRoute.prizePool) {
+                    PrizePoolBanner(pool: store.prizePool)
+                }
+                .buttonStyle(PressableStyle())
+
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     ForEach(entries.indices, id: \.self) { index in
                         let entry = entries[index]
@@ -31,16 +43,30 @@ struct MarketView: View {
                     }
                 }
 
-                NavigationLink(value: MarketRoute.prizePool) {
-                    PrizePoolBanner(pool: store.prizePool)
+                HStack {
+                    Text("Plate List").font(.title3.weight(.bold))
+                    Spacer()
+                    Text("Highest Value First")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
-                .buttonStyle(PressableStyle())
+                .padding(.top, 16)
+
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                    ForEach(plates) { plate in
+                        Button { selectedPlate = plate } label: {
+                            PlateCard(plate: plate)
+                        }
+                        .buttonStyle(PressableStyle())
+                    }
+                }
             }
             .padding(.horizontal, 20)
             .padding(.top, 8)
             .padding(.bottom, 24)
         }
         .screenBackground()
+        .plateInquiryAlert($selectedPlate)
         .navigationTitle("Market")
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(for: MarketRoute.self) { route in

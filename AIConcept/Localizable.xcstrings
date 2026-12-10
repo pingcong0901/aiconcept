@@ -1969,6 +1969,22 @@
         }
       }
     },
+    "Highest Value First": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nilai tertinggi dahulu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按价值从高到低"
+          }
+        }
+      }
+    },
     "History": {
       "localizations": {
         "ms": {
@@ -3565,6 +3581,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "车牌"
+          }
+        }
+      }
+    },
+    "Plate List": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senarai Nombor Plat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "车牌列表"
           }
         }
       }

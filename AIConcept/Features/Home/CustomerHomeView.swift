@@ -6,7 +6,7 @@ struct CustomerHomeView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 32) {
-                HeroCard()
+                AdCarousel()
 
                 HStack(spacing: 4) {
                     ForEach([ApplicationKind.sell, .consign, .keep, .buy]) { kind in
@@ -40,79 +40,13 @@ struct CustomerHomeView: View {
                 TrustSection()
             }
             .padding(.horizontal, 20)
+            .padding(.top, 8)
             .padding(.bottom, 24)
         }
         .screenBackground()
         .navigationTitle(Text(verbatim: AppConfig.brandName))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button { store.selectedTab = .me } label: {
-                    if let user = store.currentUser {
-                        AvatarView(name: user.name, size: 34)
-                    } else {
-                        Image(systemName: "person")
-                            .font(.system(size: 14, weight: .semibold))
-                            .frame(width: 34, height: 34)
-                            .background(Color(.tertiarySystemFill), in: Circle())
-                    }
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text("Me"))
-            }
-        }
-    }
-}
-
-/// Black card (white in dark mode) with the brand promise.
-private struct HeroCard: View {
-    @Environment(AppStore.self) private var store
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 22) {
-            HStack {
-                Text("Trusted · Secure · Fast")
-                    .font(.caption.weight(.semibold))
-                    .textCase(.uppercase)
-                    .tracking(1.2)
-                    .opacity(0.6)
-                Spacer()
-                PlateView(number: "AI 1", size: .small)
-            }
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Malaysia's premium plate marketplace")
-                    .font(.title2.weight(.bold))
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("Buy, sell, consign and keep your car plate — all in one place.")
-                    .font(.subheadline)
-                    .opacity(0.7)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            HStack(spacing: 10) {
-                Button("Sell / Keep") { store.open(.sell) }
-                    .buttonStyle(.capsule(.inverted, compact: true))
-                Button("Browse Plates") { store.open(.buy) }
-                    .buttonStyle(HeroOutlineStyle())
-            }
-        }
-        .foregroundStyle(Color(.systemBackground))
-        .padding(22)
-        .background(Color.primary, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-    }
-}
-
-private struct HeroOutlineStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.subheadline.weight(.semibold))
-            .lineLimit(1)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
-            .frame(maxWidth: .infinity)
-            .foregroundStyle(Color(.systemBackground))
-            .overlay(Capsule().strokeBorder(Color(.systemBackground).opacity(0.4), lineWidth: 1))
-            .contentShape(Capsule())
-            .opacity(configuration.isPressed ? 0.7 : 1)
+        .notificationBell()
     }
 }
 

@@ -66,7 +66,8 @@ struct MarketView: View {
             .padding(.bottom, 24)
         }
         .screenBackground()
-        .plateInquiryAlert($selectedPlate)
+        .plateBuyAlert($selectedPlate)
+        .notificationBell()
         .navigationTitle("Market")
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(for: MarketRoute.self) { route in

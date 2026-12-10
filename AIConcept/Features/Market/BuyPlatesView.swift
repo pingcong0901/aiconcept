@@ -93,7 +93,7 @@ struct BuyPlatesView: View {
                 }
             }
         }
-        .plateInquiryAlert($selectedPlate)
+        .plateBuyAlert($selectedPlate)
         .sheet(isPresented: $isShowingFilter) {
             MarketFilterSheet(filter: $filter)
                 .presentationDetents([.medium, .large])
@@ -223,35 +223,6 @@ struct MarketFilterSheet: View {
                         .buttonStyle(.capsule(fullWidth: false, compact: true))
                 }
             }
-        }
-    }
-}
-
-// MARK: - Plate inquiry alert
-
-extension View {
-    /// Tapping a plate: alert with Cancel and Contact Customer Service (WhatsApp, "我想了解"车牌"").
-    func plateInquiryAlert(_ plate: Binding<Plate?>) -> some View {
-        modifier(PlateInquiryAlert(selected: plate))
-    }
-}
-
-private struct PlateInquiryAlert: ViewModifier {
-    @Binding var selected: Plate?
-    @Environment(\.openURL) private var openURL
-
-    func body(content: Content) -> some View {
-        content.alert(Text(verbatim: selected?.number.uppercased() ?? ""),
-                      isPresented: Binding(get: { selected != nil }, set: { if !$0 { selected = nil } }),
-                      presenting: selected) { plate in
-            Button("Cancel", role: .cancel) {}
-            Button("Contact Customer Service") {
-                if let url = AppConfig.whatsappURL(message: WhatsAppText.inquire(plate: plate.number.uppercased())) {
-                    openURL(url)
-                }
-            }
-        } message: { plate in
-            Text(verbatim: plate.price.ringgit)
         }
     }
 }

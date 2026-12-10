@@ -61,11 +61,7 @@ private struct RecordsTab: View {
             if !store.isSignedIn {
                 SignInPrompt()
             } else {
-                switch store.role {
-                case .customer: CustomerRecordsView()
-                case .agent: AgentRecordsView()
-                case .admin: AdminRecordsView()
-                }
+                RecordsView()
             }
         }
         .navigationTitle("Records")

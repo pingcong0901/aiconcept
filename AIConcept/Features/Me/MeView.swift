@@ -14,6 +14,21 @@ struct MeView: View {
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
 
+            if store.isSignedIn {
+                Section {
+                    NavigationLink { WalletView() } label: {
+                        LabeledContent {
+                            Text(verbatim: store.balance.ringgitCents)
+                                .monospacedDigit()
+                        } label: {
+                            Label("My Wallet", systemImage: "wallet.pass")
+                        }
+                    }
+                }
+                .premiumRows()
+                .foregroundStyle(.primary)
+            }
+
             switch store.role {
             case .customer: customerSection
             case .agent: agentSection
@@ -27,11 +42,6 @@ struct MeView: View {
                     }
                 } label: {
                     Label("Language", systemImage: "globe")
-                }
-                LabeledContent {
-                    Text("Follows System")
-                } label: {
-                    Label("Appearance", systemImage: "circle.lefthalf.filled")
                 }
             }
             .premiumRows()
@@ -81,8 +91,18 @@ struct MeView: View {
     @ViewBuilder
     private var header: some View {
         if let user = store.currentUser {
+            NavigationLink { ProfileView() } label: {
+                profileHeader(user)
+            }
+            .buttonStyle(PressableStyle())
+        } else {
+            guestHeader
+        }
+    }
+
+    private func profileHeader(_ user: AppUser) -> some View {
             HStack(spacing: 16) {
-                AvatarView(name: user.name, size: 68)
+                UserAvatar(user: user, size: 68)
                 VStack(alignment: .leading, spacing: 6) {
                     Text(verbatim: user.name).font(.title2.weight(.bold))
                     HStack(spacing: 6) {
@@ -97,7 +117,11 @@ struct MeView: View {
                 Spacer()
             }
             .padding(.vertical, 8)
-        } else {
+            .foregroundStyle(.primary)
+            .contentShape(Rectangle())
+    }
+
+    private var guestHeader: some View {
             VStack(alignment: .leading, spacing: 16) {
                 HStack(spacing: 16) {
                     Image(systemName: "person.fill")
@@ -115,7 +139,6 @@ struct MeView: View {
                     .buttonStyle(.capsulePrimary)
             }
             .padding(.vertical, 8)
-        }
     }
 
     // MARK: Role sections
@@ -138,6 +161,12 @@ struct MeView: View {
             Section {
                 NavigationLink { ReferralView(agent: agent) } label: {
                     Label("My Referral Code", systemImage: "qrcode")
+                }
+                NavigationLink { CommissionsView() } label: {
+                    Label("Commission", systemImage: "banknote")
+                }
+                NavigationLink { MyReferralsView() } label: {
+                    Label("Referrals", systemImage: "person.2")
                 }
                 Button { store.open(.sell) } label: { Label("List a Plate for a Client", systemImage: "tag") }
                 Button { store.open(.keep) } label: { Label("Keep Plate for a Client", systemImage: "lock.shield") }

@@ -8,6 +8,7 @@ struct PlateDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var isEditing = false
     @State private var isConfirmingDelete = false
+    @State private var buying: Plate?
 
     var body: some View {
         if let plate = store.plate(plateID) {
@@ -86,6 +87,7 @@ struct PlateDetailView: View {
             }
         }
         .bottomBar { actions(plate) }
+        .plateBuyAlert($buying)
         .sheet(isPresented: $isEditing) { PlateEditorView(plate: plate) }
         .confirmationDialog("Delete this plate?", isPresented: $isConfirmingDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
@@ -99,13 +101,8 @@ struct PlateDetailView: View {
     private func actions(_ plate: Plate) -> some View {
         switch store.role {
         case .customer:
-            Button {
-                if let url = AppConfig.whatsappURL(message: WhatsAppText.inquire(plate: plate.number.uppercased())) {
-                    openURL(url)
-                }
-            } label: {
-                Label(plate.status == .sold ? LocalizedStringKey("Sold") : LocalizedStringKey("Contact Customer Service"),
-                      systemImage: "message.fill")
+            Button(plate.status == .sold ? LocalizedStringKey("Sold") : LocalizedStringKey("Buy")) {
+                buying = plate
             }
             .buttonStyle(.capsulePrimary)
             .disabled(plate.status == .sold)
@@ -148,7 +145,7 @@ private struct HowItWorks: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("How It Works").font(.headline)
-            step(1, "Send an enquiry", "Tap Contact Customer Service to message us on WhatsApp.")
+            step(1, "Place an order", "Tap Buy to get an order number. We will contact you within 24 hours.")
             step(2, "Confirm & pay deposit", "Our team verifies ownership and confirms the price with you.")
             step(3, "JPJ transfer", "We handle the paperwork. The plate is yours.")
         }

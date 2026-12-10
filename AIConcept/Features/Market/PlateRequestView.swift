@@ -1,17 +1,17 @@
 import SwiftUI
 
-/// 出售 / 寄卖 / 保管车牌: plate + expected price (+ photos), then WhatsApp customer service.
+/// 出售 / 寄卖 / 保管车牌: plate + expected price (+ photos) → order number pop-up.
 struct PlateRequestView: View {
     let kind: ApplicationKind
 
     @Environment(AppStore.self) private var store
-    @Environment(\.openURL) private var openURL
     @Environment(\.dismiss) private var dismiss
 
     @State private var plate = ""
     @State private var price = ""
     @State private var attachments: [DocumentSlot: Attachment] = [:]
     @State private var pickingSlot: DocumentSlot?
+    @State private var placedOrder: String?
     @FocusState private var focus: Field?
 
     private enum Field { case plate, price }
@@ -44,13 +44,7 @@ struct PlateRequestView: View {
         }
     }
 
-    private var buttonTitle: LocalizedStringKey {
-        switch kind {
-        case .consign: "Consign & Contact Customer Service"
-        case .keep: "Keep & Contact Customer Service"
-        default: "Sell & Contact Customer Service"
-        }
-    }
+    private var buttonTitle: LocalizedStringKey { kind.shortTitle }
 
     private var note: LocalizedStringKey {
         switch kind {
@@ -119,9 +113,7 @@ struct PlateRequestView: View {
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .bottomBar {
-            Button(action: submit) {
-                Label(buttonTitle, systemImage: "message.fill")
-            }
+            Button(buttonTitle, action: submit)
             .buttonStyle(.capsulePrimary)
             .disabled(!isValid)
         }
@@ -131,6 +123,12 @@ struct PlateRequestView: View {
             if digits != value { price = digits }
         }
         .attachmentPickers(slot: $pickingSlot, attachments: $attachments)
+        .sheet(item: Binding(get: { placedOrder.map(OrderID.init) }, set: { placedOrder = $0?.id })) { order in
+            OrderPlacedSheet(orderNumber: order.id) {
+                placedOrder = nil
+                dismiss()
+            }
+        }
     }
 
     private func field<Content: View>(_ label: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
@@ -147,16 +145,15 @@ struct PlateRequestView: View {
 
     private func submit() {
         guard let amount = Int(price), amount > 0 else { return }
-        let user = store.currentUser
-        store.submit(PlateApplication(
+        focus = nil
+        // The order is tied to the account's WhatsApp number, so an account is needed.
+        guard store.requireSignIn() else { return }
+        let order = store.submit(PlateApplication(
             id: UUID(), kind: kind, status: .pending, plateNumber: trimmedPlate,
-            name: user?.name ?? "", phone: user?.phone ?? "", email: user?.email ?? "",
+            name: "", phone: "", email: "",
             amount: amount, remark: "", state: "", social: "", referrerCode: "",
             attachments: slots.compactMap { attachments[$0] },
             userID: nil, createdAt: .now))
-        if let url = AppConfig.whatsappURL(message: WhatsAppText.request(kind, plate: trimmedPlate, price: amount)) {
-            openURL(url)
-        }
-        dismiss()
+        placedOrder = order.orderNumber
     }
 }

@@ -19,11 +19,12 @@ struct ApplicationRow: View {
                 }
                 Group {
                     if showsApplicant {
-                        Text(verbatim: application.name)
+                        Text(verbatim: [application.orderNumber, application.name].filter { !$0.isEmpty }.joined(separator: " · "))
                     } else {
-                        Text(application.createdAt, format: .dateTime.day().month().year())
+                        Text(verbatim: application.orderNumber)
                     }
                 }
+                .lineLimit(1)
                 .font(.caption)
                 .foregroundStyle(.secondary)
             }

@@ -37,6 +37,27 @@ struct AppUser: Identifiable, Hashable {
     var state: String
     var joinedAt: Date
     var isActive: Bool = true
+    var phoneCountry: PhoneCountry = .malaysia
+    var avatarData: Data? = nil
+    var walletID: String = ""
+
+    /// Local number without the trunk 0, e.g. "16-888 1234".
+    var localPhone: String { phone.hasPrefix("0") ? String(phone.dropFirst()) : phone }
+    /// "+60 16-888 1234"
+    var fullPhone: String { "\(phoneCountry.dialCode) \(localPhone)" }
+
+    /// Member ID shown on the profile (read only).
+    var memberID: String { String(id.uuidString.replacingOccurrences(of: "-", with: "").prefix(8)).uppercased() }
+}
+
+/// Phone country codes offered on the profile.
+enum PhoneCountry: String, CaseIterable, Identifiable, Hashable {
+    case malaysia, singapore
+
+    var id: String { rawValue }
+    var dialCode: String { self == .malaysia ? "+60" : "+65" }
+    var flag: String { self == .malaysia ? "🇲🇾" : "🇸🇬" }
+    var name: LocalizedStringKey { self == .malaysia ? "Malaysia" : "Singapore" }
 }
 
 // MARK: - Plates
@@ -196,6 +217,17 @@ enum ApplicationKind: String, CaseIterable, Identifiable, Codable {
         }
     }
 
+    /// Order number prefix: 出售 SL · 寄卖 SS · 保管 MT · 购买 BY.
+    var orderPrefix: String {
+        switch self {
+        case .sell: "SL"
+        case .consign: "SS"
+        case .keep: "MT"
+        case .buy: "BY"
+        case .agent: "AG"
+        }
+    }
+
     var symbol: String {
         switch self {
         case .sell: "tag.fill"
@@ -280,6 +312,8 @@ struct PlateApplication: Identifiable, Hashable {
     var attachments: [Attachment]
     var userID: UUID?
     var createdAt: Date
+    /// e.g. SL-20261210-0001; assigned by the store on submit.
+    var orderNumber: String = ""
 }
 
 // MARK: - Attachments (photos & documents)

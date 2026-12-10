@@ -1,0 +1,111 @@
+name: TestFlight
+
+# 需要的仓库配置（与途脉项目同名）：
+#   Variables：APPLE_TEAM_ID
+#   Secrets：  APP_STORE_CONNECT_KEY_ID、APP_STORE_CONNECT_ISSUER_ID、APP_STORE_CONNECT_API_KEY（.p8 文件全文）
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "AIConcept/**"
+      - "AIConcept.xcodeproj/**"
+      - ".github/workflows/testflight.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+
+env:
+  TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+  ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+  ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+  ASC_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY }}
+
+jobs:
+  upload:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 检查配置
+        run: |
+          ok=1
+          check() { if [ -n "$2" ]; then echo "::notice title=$1::已设置"; else echo "::error title=$1::未设置"; ok=0; fi; }
+          check "APPLE_TEAM_ID (Variables)" "$TEAM_ID"
+          check "APP_STORE_CONNECT_KEY_ID" "$ASC_KEY_ID"
+          check "APP_STORE_CONNECT_ISSUER_ID" "$ASC_ISSUER_ID"
+          check "APP_STORE_CONNECT_API_KEY" "$ASC_KEY"
+          if [ -n "$ASC_KEY" ] && ! printf '%s' "$ASC_KEY" | grep -q "BEGIN PRIVATE KEY"; then
+            echo "::error title=APP_STORE_CONNECT_API_KEY::内容不像 .p8 文件，缺少 BEGIN PRIVATE KEY 那一行"; ok=0
+          fi
+          [ -n "$TEAM_ID" ] && echo "::notice title=Team ID::$TEAM_ID"
+          BUNDLE=$(grep -m1 'PRODUCT_BUNDLE_IDENTIFIER' AIConcept.xcodeproj/project.pbxproj | sed 's/.*= //; s/;//')
+          echo "::notice title=Bundle ID::$BUNDLE"
+          [ "$ok" = 1 ]
+
+      - name: 归档（Release，自动签名）
+        run: |
+          set -o pipefail
+          KEY="$RUNNER_TEMP/AuthKey.p8"
+          printf '%s\n' "$ASC_KEY" > "$KEY"
+          BUILD=$(( ${{ github.run_number }} + 1 ))
+          echo "BUILD=$BUILD" >> "$GITHUB_ENV"
+          xcodebuild archive \
+            -project AIConcept.xcodeproj \
+            -scheme AIConcept \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/AIConcept.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            CURRENT_PROJECT_VERSION="$BUILD" \
+            | tee archive.log | xcbeautify --renderer github-actions
+
+      - name: 上传到 TestFlight
+        run: |
+          set -o pipefail
+          KEY="$RUNNER_TEMP/AuthKey.p8"
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/AIConcept.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            2>&1 | tee export.log | while IFS= read -r line; do
+              case "$line" in *error*|*Error*|*ERROR*) echo "::error::$line";; esac
+              echo "$line"
+            done
+          echo "::notice title=已上传::构建号 $BUILD 已提交到 App Store Connect，处理完成后会出现在 TestFlight"
+
+      - name: 清理密钥
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"
+
+      - name: 上传日志
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testflight-logs
+          path: |
+            archive.log
+            export.log
+          if-no-files-found: ignore

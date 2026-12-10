@@ -25,13 +25,14 @@ env:
 
 jobs:
   upload:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
       - name: 检查配置
         run: |
+          echo "::notice title=Xcode::$(xcodebuild -version | head -1)"
           ok=1
           check() { if [ -n "$2" ]; then echo "::notice title=$1::已设置"; else echo "::error title=$1::未设置"; ok=0; fi; }
           check "APPLE_TEAM_ID (Variables)" "$TEAM_ID"

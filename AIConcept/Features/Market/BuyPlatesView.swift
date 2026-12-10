@@ -145,8 +145,8 @@ struct BuyPlatesView: View {
                     }
                 }
                 .padding(.leading, 20)
+                .padding(.trailing, 4)
             }
-            .scrollClipDisabled()
 
             Menu {
                 Picker("Sort", selection: $filter.sort) {

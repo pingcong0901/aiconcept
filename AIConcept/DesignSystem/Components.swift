@@ -29,13 +29,25 @@ extension View {
     }
 
     /// Bottom action bar for detail screens.
+    /// On iOS 26 this uses `safeAreaBar`, so the system scroll-edge effect sits behind
+    /// the button instead of washing it out.
+    @ViewBuilder
     func bottomBar<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
-        safeAreaInset(edge: .bottom, spacing: 0) {
-            content()
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
-                .padding(.bottom, 8)
-                .background(.bar)
+        if #available(iOS 26.0, *) {
+            safeAreaBar(edge: .bottom, spacing: 0) {
+                content()
+                    .padding(.horizontal, 20)
+                    .padding(.top, 12)
+                    .padding(.bottom, 8)
+            }
+        } else {
+            safeAreaInset(edge: .bottom, spacing: 0) {
+                content()
+                    .padding(.horizontal, 20)
+                    .padding(.top, 12)
+                    .padding(.bottom, 8)
+                    .background(.bar)
+            }
         }
     }
 }

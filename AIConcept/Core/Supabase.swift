@@ -273,8 +273,9 @@ final class SupabaseClient: @unchecked Sendable {
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard (200..<300).contains(status) else {
             let parsed = try? JSONDecoder().decode(ErrorBody.self, from: data)
-            let message = parsed?.message ?? parsed?.msg ?? parsed?.errorDescription ?? parsed?.error
-                ?? String(data: data, encoding: .utf8) ?? "HTTP \(status)"
+            let candidates: [String?] = [parsed?.message, parsed?.msg, parsed?.errorDescription, parsed?.error,
+                                         String(data: data, encoding: .utf8)]
+            let message: String = candidates.compactMap { $0 }.first ?? "HTTP \(status)"
             throw SupabaseError(status: status, message: message, code: parsed?.errorCode ?? parsed?.code)
         }
         return data

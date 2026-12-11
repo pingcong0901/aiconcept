@@ -1473,6 +1473,38 @@
         }
       }
     },
+    "Congratulations! You won %@ with %@": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tahniah! Anda memenangi %1$@ dengan %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恭喜您以 %2$@ 得标 %1$@"
+          }
+        }
+      }
+    },
+    "Congratulations! You won the prize %@": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tahniah! Anda memenangi hadiah %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恭喜您中奖 %@"
+          }
+        }
+      }
+    },
     "Consign": {
       "localizations": {
         "ms": {
@@ -2445,6 +2477,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "支出"
+          }
+        }
+      }
+    },
+    "Export": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出"
           }
         }
       }
@@ -4349,6 +4397,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "没有符合筛选条件的订单。"
+          }
+        }
+      }
+    },
+    "No photos or documents uploaded.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiada foto atau dokumen dimuat naik."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "客户未上传照片或文件。"
           }
         }
       }
@@ -6913,6 +6977,22 @@
         }
       }
     },
+    "Thanks for taking part. Better luck next time!": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terima kasih kerana menyertai. Semoga berjaya lain kali!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "感谢参与，下次再接再厉"
+          }
+        }
+      }
+    },
     "The %@ prize pool draws soon. Good luck!": {
       "localizations": {
         "ms": {
@@ -7005,6 +7085,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "该邮箱已注册。"
+          }
+        }
+      }
+    },
+    "This prize pool has ended and you did not win. Better luck next time!": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabutan hadiah ini telah tamat dan anda tidak menang. Semoga berjaya lain kali!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前奖盘已结束，您未中奖，下次再接再厉"
           }
         }
       }
@@ -7889,6 +7985,22 @@
         }
       }
     },
+    "You have been outbid. This auction has ended and you did not win.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bidaan anda telah diatasi. Bidaan ini telah tamat dan anda tidak menang."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您的出价已被超过，当前竞标已结束，您未中标"
+          }
+        }
+      }
+    },
     "You need at least %@ available in your wallet as a deposit to bid.": {
       "localizations": {
         "ms": {
@@ -8045,6 +8157,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "您的资料仅供我们的团队及您的代理处理您的需求，绝不会在 App 内公开显示。"
+          }
+        }
+      }
+    },
+    "Your prize order number": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombor pesanan hadiah anda"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您的中奖订单号"
+          }
+        }
+      }
+    },
+    "Your winning order number": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombor pesanan kemenangan anda"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您的中标订单号"
           }
         }
       }

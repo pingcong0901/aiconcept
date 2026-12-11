@@ -52,14 +52,28 @@ struct AIConceptApp: App {
 
 /// Screenshots: `-demoPage wallet` opens one page directly.
 private enum DemoPage: String {
-    case profile, wallet, transactions, transaction, notifications, bids, signIn, register, prizeEditor, participants, orders, inviteCodes
+    case profile, wallet, transactions, transaction, notifications, bids, signIn, register, prizeEditor, participants, orders, inviteCodes, result, keepOrder
 
     @MainActor @ViewBuilder
     func view(store: AppStore) -> some View {
         switch self {
         case .signIn: SignInView()
         case .register: NavigationStack { RegisterView {} }
+        case .result:
+            MainTabView().sheet(isPresented: .constant(true)) {
+                ResultNoticeView(notice: Self.demoResult) {}
+            }
         default: NavigationStack { page(store: store) }
+        }
+    }
+
+    private static var demoResult: ResultNotice {
+        let order = "WB-" + Date.now.formatted(.iso8601.year().month().day().dateSeparator(.omitted))
+        switch UserDefaults.standard.string(forKey: "demoResult") {
+        case "auctionLost": return ResultNotice(id: "demo", plateNumber: "VIP 9", kind: .auctionLost)
+        case "prizeWon": return ResultNotice(id: "demo", plateNumber: "WXY 8", kind: .prizeWon(orderNumber: order.replacingOccurrences(of: "WB", with: "DP") + "-0001"))
+        case "prizeLost": return ResultNotice(id: "demo", plateNumber: "WXY 8", kind: .prizeLost)
+        default: return ResultNotice(id: "demo", plateNumber: "VIP 9", kind: .auctionWon(amount: 96_000, orderNumber: order + "-0001"))
         }
     }
 
@@ -77,7 +91,9 @@ private enum DemoPage: String {
         case .participants: PrizeParticipantsView()
         case .orders: OrderListView(kind: .sell)
         case .inviteCodes: if let admin = store.currentUser { InviteCodesView(admin: admin) }
-        case .signIn, .register: EmptyView()
+        case .keepOrder:
+            if let app = store.applications.first(where: { $0.kind == .keep }) { ApplicationDetailView(applicationID: app.id) }
+        case .signIn, .register, .result: EmptyView()
         }
     }
 }

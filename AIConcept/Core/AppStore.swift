@@ -14,6 +14,8 @@ final class AppStore {
     var transactions: [WalletTransaction]
     var notifications: [AppNotification]
     var holds: [DepositHold]
+    /// Auction / prize results the user has already been shown ("auction-<id>-<user>").
+    var seenResults: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "seenResults") ?? [])
 
     var currentUser: AppUser?
 
@@ -198,6 +200,7 @@ final class AppStore {
         guard var pool = prizePool, pool.drawnAt == nil, let winner = pool.entries.randomElement() else { return nil }
         pool.winnerEntryID = winner.id
         pool.drawnAt = .now
+        pool.winnerOrderNumber = "DP-\(Self.orderDateFormatter.string(from: .now))-0001"
         prizePool = pool
         return winner
     }
@@ -320,7 +323,7 @@ final class AppStore {
                 state: "", social: "", referrerCode: winner.referrerCode ?? "", attachments: [],
                 userID: winner.id, createdAt: endedAt)
             order.auctionID = auction.id
-            order.orderNumber = nextOrderNumber(for: .buy, on: endedAt)
+            order.orderNumber = nextOrderNumber(prefix: "WB", on: endedAt)
             applications.insert(order, at: 0)
         }
     }
@@ -365,8 +368,12 @@ final class AppStore {
 
     /// SL-20261210-0001: prefix by type, date, running number for that type and day.
     private func nextOrderNumber(for kind: ApplicationKind, on date: Date) -> String {
+        nextOrderNumber(prefix: kind.orderPrefix, on: date)
+    }
+
+    private func nextOrderNumber(prefix code: String, on date: Date) -> String {
         let day = Self.orderDateFormatter.string(from: date)
-        let prefix = "\(kind.orderPrefix)-\(day)-"
+        let prefix = "\(code)-\(day)-"
         let used = applications.filter { $0.orderNumber.hasPrefix(prefix) }.count
         return prefix + String(format: "%04d", used + 1)
     }

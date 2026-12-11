@@ -397,6 +397,8 @@ struct PrizePool: Identifiable, Hashable {
     var entryFee: Int
     var winnerEntryID: UUID? = nil
     var drawnAt: Date? = nil
+    /// DP-yyyyMMdd-NNNN, given to the winner when the pool is drawn.
+    var winnerOrderNumber: String? = nil
 
     var participants: Int { min(capacity, baseParticipants + entries.count) }
     var isFull: Bool { participants >= capacity }

@@ -1,26 +1,9 @@
 import SwiftUI
-import Charts
 
 struct AdminHomeView: View {
     @Environment(AppStore.self) private var store
     @State private var isAddingPlate = false
     @State private var isCreatingAuction = false
-
-    private struct DayCount: Identifiable {
-        let day: Date
-        let count: Int
-        var id: Date { day }
-    }
-
-    private var lastSevenDays: [DayCount] {
-        let calendar = Calendar.current
-        let today = calendar.startOfDay(for: .now)
-        return (0..<7).reversed().compactMap { offset in
-            guard let day = calendar.date(byAdding: .day, value: -offset, to: today) else { return nil }
-            let count = store.applications.filter { calendar.isDate($0.createdAt, inSameDayAs: day) }.count
-            return DayCount(day: day, count: count)
-        }
-    }
 
     var body: some View {
         let listed = store.plates.filter { $0.status == .available }
@@ -35,34 +18,6 @@ struct AdminHomeView: View {
                     StatTile(title: "Live Auctions", value: "\(store.auctions(.live).count)", symbol: "hammer")
                     StatTile(title: "Plates Listed", value: "\(listed.count)", symbol: "rectangle.on.rectangle")
                     StatTile(title: "Agents", value: "\(agents.count)", symbol: "person.2")
-                }
-
-                VStack(alignment: .leading, spacing: 14) {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text("Applications").font(.title3.weight(.bold))
-                        Spacer()
-                        Text("Last 7 Days").font(.footnote).foregroundStyle(.secondary)
-                    }
-                    Chart(lastSevenDays) { item in
-                        BarMark(x: .value("Day", item.day, unit: .day),
-                                y: .value("Count", item.count),
-                                width: .ratio(0.5))
-                            .foregroundStyle(Color.primary)
-                            .cornerRadius(6)
-                    }
-                    .chartXAxis {
-                        AxisMarks(values: .stride(by: .day)) { _ in
-                            AxisValueLabel(format: .dateTime.weekday(.narrow))
-                        }
-                    }
-                    .chartYAxis {
-                        AxisMarks(position: .leading) { _ in
-                            AxisGridLine().foregroundStyle(Color(.separator))
-                            AxisValueLabel()
-                        }
-                    }
-                    .frame(height: 160)
-                    .card()
                 }
 
                 VStack(alignment: .leading, spacing: 14) {

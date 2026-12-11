@@ -6,6 +6,8 @@ struct ApplicationDetailView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.openURL) private var openURL
     @State private var createdAgent: AppUser?
+    @State private var exportFiles: [URL] = []
+    @Environment(\.locale) private var locale
 
     var body: some View {
         if let app = store.application(applicationID) {
@@ -40,11 +42,16 @@ struct ApplicationDetailView: View {
                         contactButton("message.fill", "WhatsApp", AppConfig.whatsappURL(phone: app.phone))
                         contactButton("phone.fill", "Call", AppConfig.phoneURL(app.phone))
                         contactButton("envelope.fill", "Email", app.email.isEmpty ? nil : AppConfig.mailURL(app.email))
+                        exportButton
                     }
                     .frame(maxWidth: .infinity)
                 }
 
                 VStack(spacing: 14) {
+                    if !app.orderNumber.isEmpty {
+                        InfoRow(title: "Order Number", value: app.orderNumber)
+                        Divider()
+                    }
                     InfoRow(title: "Name", value: app.name)
                     Divider()
                     InfoRow(title: "Phone", value: app.phone)
@@ -70,6 +77,10 @@ struct ApplicationDetailView: View {
                     }
                     Divider()
                     DateInfoRow(title: "Submitted", date: app.createdAt)
+                    if app.kind == .keep || !app.attachments.isEmpty {
+                        Divider()
+                        attachmentsSection(app)
+                    }
                 }
                 .card()
 
@@ -79,25 +90,6 @@ struct ApplicationDetailView: View {
                         Text(verbatim: app.remark).font(.subheadline).foregroundStyle(.secondary)
                     }
                     .card()
-                }
-
-                if !app.attachments.isEmpty {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Photos & Documents").font(.headline)
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 14) {
-                            ForEach(app.attachments) { attachment in
-                                if attachment.isPDF {
-                                    ShareLink(item: attachment.data, preview: SharePreview(attachment.fileName)) {
-                                        AttachmentTile(slot: attachment.slot, attachment: attachment) {}
-                                            .allowsHitTesting(false)
-                                    }
-                                    .buttonStyle(.plain)
-                                } else {
-                                    AttachmentTile(slot: attachment.slot, attachment: attachment) {}
-                                }
-                            }
-                        }
-                    }
                 }
 
                 if !isAdmin {
@@ -119,6 +111,9 @@ struct ApplicationDetailView: View {
                     .background(.bar)
             }
         }
+        .task(id: app) {
+            exportFiles = OrderExporter.files(for: app, locale: locale)
+        }
         .alert("Agent Account Created", isPresented: Binding(get: { createdAgent != nil }, set: { if !$0 { createdAgent = nil } })) {
             Button("OK") {}
         } message: {
@@ -126,6 +121,49 @@ struct ApplicationDetailView: View {
                 Text("Agent ID \(agent.agentCode ?? ""). Username \(agent.username), password \(agent.password).")
             }
         }
+    }
+
+    private func attachmentsSection(_ app: PlateApplication) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Photos & Documents").font(.subheadline.weight(.semibold))
+            if app.attachments.isEmpty {
+                Text("No photos or documents uploaded.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            } else {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 14) {
+                    ForEach(app.attachments) { attachment in
+                        if attachment.isPDF {
+                            ShareLink(item: attachment.data, preview: SharePreview(attachment.fileName)) {
+                                AttachmentTile(slot: attachment.slot, attachment: attachment) {}
+                                    .allowsHitTesting(false)
+                            }
+                            .buttonStyle(.plain)
+                        } else {
+                            AttachmentTile(slot: attachment.slot, attachment: attachment) {}
+                        }
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Shares a PDF of the order (details + photos) and the original files.
+    private var exportButton: some View {
+        ShareLink(items: exportFiles) {
+            VStack(spacing: 6) {
+                Image(systemName: "square.and.arrow.up")
+                    .font(.system(size: 18, weight: .semibold))
+                    .frame(width: 54, height: 54)
+                    .background(Color(.secondarySystemBackground), in: Circle())
+                Text("Export").font(.caption)
+            }
+        }
+        .buttonStyle(PressableStyle())
+        .foregroundStyle(.primary)
+        .disabled(exportFiles.isEmpty)
+        .opacity(exportFiles.isEmpty ? 0.35 : 1)
     }
 
     private func contactButton(_ symbol: String, _ title: LocalizedStringKey, _ url: URL?) -> some View {

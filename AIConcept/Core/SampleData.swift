@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 
 /// Demo content so every role has something to look at before the backend exists.
 struct SampleData {
@@ -118,7 +119,7 @@ struct SampleData {
                              state: state, social: social, referrerCode: referrer, attachments: [],
                              userID: user?.id, createdAt: date)
         }
-        let applications = [
+        var applications = [
             app(.sell, .pending, plate: "WXY 8888", user: customer, name: "", phone: "", amount: 52_000,
                 referrer: "AC001", at: ago(hours: 2), remark: "Can transfer this month."),
             app(.keep, .contacted, plate: "PKA 1", user: customer, name: "", phone: "", amount: 30_000,
@@ -203,9 +204,39 @@ struct SampleData {
             AppNotification(id: UUID(), kind: .orderUpdate(order: "MT-\(day(ago(days: 3)))-0001"), date: ago(days: 3), isRead: true),
         ]
 
+        // The keep request comes with the customer's photos and documents.
+        if let index = applications.firstIndex(where: { $0.kind == .keep }) {
+            let plate = applications[index].plateNumber
+            let slots: [(DocumentSlot, String)] = [(.front, "Front"), (.rear, "Rear"), (.vehicleCard, "Vehicle Card"), (.roadTax, "Road Tax")]
+            applications[index].attachments = slots.map { Attachment(slot: $0.0, data: demoPhoto(plate: plate, caption: $0.1)) }
+        }
+
         return SampleData(users: users,
                           plates: plates, auctions: auctions, applications: applications, commissions: commissions,
                           prizePool: prizePool, transactions: transactions, notifications: notifications,
                           holds: holds)
+    }
+
+    /// Stand-in photo for demo attachments.
+    private static func demoPhoto(plate: String, caption: String) -> Data {
+        let size = CGSize(width: 600, height: 450)
+        let image = UIGraphicsImageRenderer(size: size).image { context in
+            UIColor(white: 0.86, alpha: 1).setFill()
+            context.fill(CGRect(origin: .zero, size: size))
+            UIColor(white: 0.72, alpha: 1).setFill()
+            context.fill(CGRect(x: 0, y: 300, width: 600, height: 150))
+            let plateRect = CGRect(x: 150, y: 170, width: 300, height: 90)
+            UIColor.black.setFill()
+            UIBezierPath(roundedRect: plateRect, cornerRadius: 10).fill()
+            let style = NSMutableParagraphStyle()
+            style.alignment = .center
+            (plate as NSString).draw(in: plateRect.insetBy(dx: 0, dy: 16), withAttributes: [
+                .font: UIFont.systemFont(ofSize: 46, weight: .heavy), .foregroundColor: UIColor.white, .paragraphStyle: style,
+            ])
+            (caption as NSString).draw(in: CGRect(x: 0, y: 360, width: 600, height: 40), withAttributes: [
+                .font: UIFont.systemFont(ofSize: 26, weight: .semibold), .foregroundColor: UIColor.darkGray, .paragraphStyle: style,
+            ])
+        }
+        return image.jpegData(compressionQuality: 0.8) ?? Data()
     }
 }

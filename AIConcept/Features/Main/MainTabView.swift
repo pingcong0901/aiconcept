@@ -38,6 +38,7 @@ struct MainTabView: View {
             SignInView()
         }
         .animation(.snappy, value: store.role)
+        .resultNotices()
     }
 }
 

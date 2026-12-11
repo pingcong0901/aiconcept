@@ -2,7 +2,7 @@ import SwiftUI
 
 // MARK: - Rows (snake_case columns, decoded with convertFromSnakeCase)
 
-struct ProfileRow: Decodable {
+struct DBProfile: Decodable {
     var id: UUID
     var username: String
     var name: String
@@ -19,7 +19,7 @@ struct ProfileRow: Decodable {
     var joinedAt: Date
 }
 
-private struct PlateRow: Codable {
+private struct DBPlate: Codable {
     var id: UUID
     var number: String
     var price: Int
@@ -30,7 +30,7 @@ private struct PlateRow: Codable {
     var note: String
 }
 
-private struct BidRow: Decodable {
+private struct DBBid: Decodable {
     var id: UUID
     var userId: UUID?
     var bidderName: String
@@ -38,7 +38,7 @@ private struct BidRow: Decodable {
     var placedAt: Date
 }
 
-private struct AuctionRow: Decodable {
+private struct DBAuction: Decodable {
     var id: UUID
     var plateNumber: String
     var startingPrice: Int
@@ -47,7 +47,7 @@ private struct AuctionRow: Decodable {
     var endsAt: Date
     var closedManually: Bool
     var deposit: Int
-    var bids: [BidRow]?
+    var bids: [DBBid]?
 }
 
 private struct AuctionWrite: Encodable {
@@ -60,7 +60,7 @@ private struct AuctionWrite: Encodable {
     var deposit: Int
 }
 
-private struct HoldRow: Decodable {
+private struct DBHold: Decodable {
     var id: UUID
     var userId: UUID
     var auctionId: UUID
@@ -68,7 +68,7 @@ private struct HoldRow: Decodable {
     var frozenAt: Date
 }
 
-private struct AttachmentRow: Decodable {
+private struct DBAttachment: Decodable {
     var id: UUID
     var slot: String
     var path: String
@@ -76,7 +76,7 @@ private struct AttachmentRow: Decodable {
     var fileName: String
 }
 
-private struct ApplicationRow: Decodable {
+private struct DBApplication: Decodable {
     var id: UUID
     var kind: String
     var status: String
@@ -95,7 +95,7 @@ private struct ApplicationRow: Decodable {
     var auctionId: UUID?
     var invoiceNumber: String?
     var completedAt: Date?
-    var attachments: [AttachmentRow]?
+    var attachments: [DBAttachment]?
 }
 
 private struct ApplicationWrite: Encodable {
@@ -121,7 +121,7 @@ private struct AttachmentWrite: Encodable {
     var fileName: String
 }
 
-private struct PoolRow: Decodable {
+private struct DBPool: Decodable {
     var id: UUID
     var plateNumber: String
     var value: Int
@@ -147,7 +147,7 @@ private struct PoolWrite: Encodable {
     var entryFee: Int
 }
 
-private struct EntryRow: Decodable {
+private struct DBEntry: Decodable {
     var id: UUID
     var poolId: UUID
     var userId: UUID
@@ -155,7 +155,7 @@ private struct EntryRow: Decodable {
     var joinedAt: Date
 }
 
-private struct TransactionRow: Decodable {
+private struct DBTransaction: Decodable {
     var id: UUID
     var walletId: String
     var amount: Int
@@ -168,7 +168,7 @@ private struct TransactionRow: Decodable {
     var note: String
 }
 
-private struct NotificationRow: Decodable {
+private struct DBNotification: Decodable {
     var id: UUID
     var kind: String
     var plate: String?
@@ -178,7 +178,7 @@ private struct NotificationRow: Decodable {
     var isRead: Bool
 }
 
-private struct CommissionRow: Decodable {
+private struct DBCommission: Decodable {
     var id: UUID
     var agentId: UUID
     var plateNumber: String
@@ -187,20 +187,20 @@ private struct CommissionRow: Decodable {
     var createdAt: Date
 }
 
-private struct ConsentRow: Codable {
+private struct DBConsent: Codable {
     var userId: UUID
     var doc: String
     var version: String
     var acceptedAt: Date?
 }
 
-private struct InviteRow: Decodable {
+private struct DBInvite: Decodable {
     var code: String
     var kind: String
     var ownerId: UUID?
 }
 
-private struct WalletRequestRow: Decodable {
+private struct DBWalletRequest: Decodable {
     var id: UUID
     var userId: UUID
     var kind: String
@@ -261,9 +261,9 @@ extension AppStore {
         guard isLive else { return }
         if api.isSignedIn { _ = try? await api.rpc("finalize_auctions") }
         do {
-            async let plateRows = api.select("plates", PlateRow.self, query: ["order": "listed_at.desc"])
-            async let auctionRows = api.select("auctions", AuctionRow.self, query: ["select": "*,bids(*)", "order": "starts_at.desc"])
-            async let poolRows = api.select("prize_pools", PoolRow.self, query: ["order": "created_at.desc", "limit": "1"])
+            async let plateRows = api.select("plates", DBPlate.self, query: ["order": "listed_at.desc"])
+            async let auctionRows = api.select("auctions", DBAuction.self, query: ["select": "*,bids(*)", "order": "starts_at.desc"])
+            async let poolRows = api.select("prize_pools", DBPool.self, query: ["order": "created_at.desc", "limit": "1"])
             let (newPlates, newAuctions, pools) = try await (plateRows, auctionRows, poolRows)
             plates = newPlates.map(Self.plate)
             auctions = newAuctions.map(Self.auction)
@@ -284,17 +284,17 @@ extension AppStore {
     }
 
     @MainActor
-    private func loadPrivate(userID: UUID, pool: PoolRow?) async throws {
-        async let profileRows = api.select("profiles", ProfileRow.self, query: ["order": "joined_at.desc"])
-        async let applicationRows = api.select("applications", ApplicationRow.self,
+    private func loadPrivate(userID: UUID, pool: DBPool?) async throws {
+        async let profileRows = api.select("profiles", DBProfile.self, query: ["order": "joined_at.desc"])
+        async let applicationRows = api.select("applications", DBApplication.self,
                                                query: ["select": "*,attachments(*)", "order": "created_at.desc"])
-        async let holdRows = api.select("deposit_holds", HoldRow.self)
-        async let transactionRows = api.select("wallet_transactions", TransactionRow.self, query: ["order": "created_at.desc"])
-        async let notificationRows = api.select("notifications", NotificationRow.self, query: ["order": "created_at.desc", "limit": "100"])
-        async let commissionRows = api.select("commissions", CommissionRow.self, query: ["order": "created_at.desc"])
-        async let consentRows = api.select("consents", ConsentRow.self, query: ["user_id": "eq.\(userID)"])
-        async let inviteRows = api.select("invite_codes", InviteRow.self)
-        async let requestRows = api.select("wallet_requests", WalletRequestRow.self, query: ["order": "created_at.desc"])
+        async let holdRows = api.select("deposit_holds", DBHold.self)
+        async let transactionRows = api.select("wallet_transactions", DBTransaction.self, query: ["order": "created_at.desc"])
+        async let notificationRows = api.select("notifications", DBNotification.self, query: ["order": "created_at.desc", "limit": "100"])
+        async let commissionRows = api.select("commissions", DBCommission.self, query: ["order": "created_at.desc"])
+        async let consentRows = api.select("consents", DBConsent.self, query: ["user_id": "eq.\(userID)"])
+        async let inviteRows = api.select("invite_codes", DBInvite.self)
+        async let requestRows = api.select("wallet_requests", DBWalletRequest.self, query: ["order": "created_at.desc"])
 
         let profiles = try await profileRows
         guard let me = profiles.first(where: { $0.id == userID }), me.isActive else {
@@ -314,9 +314,9 @@ extension AppStore {
         let previousAttachments = Dictionary(applications.flatMap(\.attachments).map { ($0.id, $0.data) }, uniquingKeysWith: { a, _ in a })
         applications = try await applicationRows.map { Self.application($0, cached: previousAttachments) }
         holds = try await holdRows.map { DepositHold(id: $0.id, userID: $0.userId, auctionID: $0.auctionId, amount: $0.amount, frozenAt: $0.frozenAt) }
-        var entries: [EntryRow] = []
+        var entries: [DBEntry] = []
         if let pool {
-            entries = try await api.select("prize_entries", EntryRow.self, query: ["pool_id": "eq.\(pool.id)", "order": "joined_at.desc"])
+            entries = try await api.select("prize_entries", DBEntry.self, query: ["pool_id": "eq.\(pool.id)", "order": "joined_at.desc"])
         }
         prizePool = pool.map { Self.pool($0, entries: entries) }
         transactions = try await transactionRows.map(Self.transaction)
@@ -351,7 +351,7 @@ extension AppStore {
 
     /// Public avatar files are fetched once per URL.
     @MainActor
-    private func loadAvatars(_ profiles: [ProfileRow]) {
+    private func loadAvatars(_ profiles: [DBProfile]) {
         for row in profiles {
             guard let path = row.avatarUrl, !path.isEmpty, avatarCache[path] == nil else { continue }
             avatarCache[path] = Data()
@@ -432,12 +432,12 @@ extension AppStore {
 
     func liveSaveConsents(_ docs: [LegalDoc]) {
         guard let userID = api.session?.userID else { return }
-        let rows = docs.map { ConsentRow(userId: userID, doc: $0.rawValue, version: LegalDoc.version, acceptedAt: nil) }
+        let rows = docs.map { DBConsent(userId: userID, doc: $0.rawValue, version: LegalDoc.version, acceptedAt: nil) }
         Task { try? await api.upsert("consents", rows, ignoreDuplicates: true) }
     }
 
     func liveSavePlate(_ plate: Plate) {
-        let row = PlateRow(id: plate.id, number: plate.number, price: plate.price, status: plate.status.rawValue,
+        let row = DBPlate(id: plate.id, number: plate.number, price: plate.price, status: plate.status.rawValue,
                            isFeatured: plate.isFeatured, listedAt: plate.listedAt, views: plate.views, note: plate.note)
         remote { try await self.api.upsert("plates", row) }
     }
@@ -469,7 +469,7 @@ extension AppStore {
                                    name: application.name, phone: application.phone, email: application.email,
                                    amount: application.amount, remark: application.remark, state: application.state,
                                    social: application.social, referrerCode: application.referrerCode)
-        let saved = try await api.insertReturning("applications", row, as: ApplicationRow.self)
+        let saved = try await api.insertReturning("applications", row, as: DBApplication.self)
         for attachment in application.attachments {
             let ext = attachment.isPDF ? "pdf" : "jpg"
             let path = "\(userID.uuidString.lowercased())/\(application.id.uuidString.lowercased())/\(attachment.id.uuidString.lowercased()).\(ext)"
@@ -527,7 +527,7 @@ extension AppStore {
     func liveJoinPrizePool() async throws -> PrizeEntry? {
         guard let pool = prizePool else { return nil }
         do {
-            let row = try await api.rpc("join_prize_pool", ["p_pool": pool.id.uuidString], as: EntryRow.self)
+            let row = try await api.rpc("join_prize_pool", ["p_pool": pool.id.uuidString], as: DBEntry.self)
             await refresh()
             return PrizeEntry(id: row.id, userID: row.userId, code: row.code, joinedAt: row.joinedAt)
         } catch let error as SupabaseError {
@@ -544,7 +544,7 @@ extension AppStore {
     func liveDrawPrizePool() async -> PrizeEntry? {
         guard let pool = prizePool else { return nil }
         do {
-            let row = try await api.rpc("draw_prize_pool", ["p_pool": pool.id.uuidString], as: EntryRow.self)
+            let row = try await api.rpc("draw_prize_pool", ["p_pool": pool.id.uuidString], as: DBEntry.self)
             await refresh()
             return PrizeEntry(id: row.id, userID: row.userId, code: row.code, joinedAt: row.joinedAt)
         } catch {
@@ -625,7 +625,7 @@ extension AppStore {
 
     // MARK: Mapping
 
-    static func user(_ row: ProfileRow) -> AppUser {
+    static func user(_ row: DBProfile) -> AppUser {
         var user = AppUser(id: row.id, name: row.name.isEmpty ? row.username : row.name, username: row.username, password: "",
                            phone: row.phone, email: row.email, role: UserRole(rawValue: row.role) ?? .customer,
                            agentCode: row.agentCode, referrerCode: row.referrerCode, state: row.state, joinedAt: row.joinedAt)
@@ -635,12 +635,12 @@ extension AppStore {
         return user
     }
 
-    private static func plate(_ row: PlateRow) -> Plate {
+    private static func plate(_ row: DBPlate) -> Plate {
         Plate(id: row.id, number: row.number, price: row.price, status: PlateStatus(rawValue: row.status) ?? .available,
               isFeatured: row.isFeatured, listedAt: row.listedAt, views: row.views, note: row.note)
     }
 
-    private static func auction(_ row: AuctionRow) -> Auction {
+    private static func auction(_ row: DBAuction) -> Auction {
         let bids = (row.bids ?? [])
             .sorted { ($0.amount, $0.placedAt) > ($1.amount, $1.placedAt) }
             .map { Bid(id: $0.id, userID: $0.userId, bidderName: $0.bidderName, amount: $0.amount, placedAt: $0.placedAt) }
@@ -651,7 +651,7 @@ extension AppStore {
         return auction
     }
 
-    private static func application(_ row: ApplicationRow, cached: [UUID: Data]) -> PlateApplication {
+    private static func application(_ row: DBApplication, cached: [UUID: Data]) -> PlateApplication {
         let attachments = (row.attachments ?? []).map { item in
             Attachment(id: item.id, slot: DocumentSlot(rawValue: item.slot) ?? .photo, data: cached[item.id] ?? Data(),
                        isPDF: item.isPdf, fileName: item.fileName, path: item.path)
@@ -670,7 +670,7 @@ extension AppStore {
     }
 
     /// Non-admins only see their own entry; the rest count as outside participants.
-    private static func pool(_ row: PoolRow, entries rows: [EntryRow]) -> PrizePool {
+    private static func pool(_ row: DBPool, entries rows: [DBEntry]) -> PrizePool {
         var entries = rows.map { PrizeEntry(id: $0.id, userID: $0.userId, code: $0.code, joinedAt: $0.joinedAt) }
         if let id = row.winnerEntryId, let userID = row.winnerUserId, !entries.contains(where: { $0.id == id }) {
             entries.append(PrizeEntry(id: id, userID: userID, code: row.winnerCode ?? "", joinedAt: row.drawnAt ?? row.drawAt))
@@ -684,14 +684,14 @@ extension AppStore {
         return pool
     }
 
-    private static func transaction(_ row: TransactionRow) -> WalletTransaction {
+    private static func transaction(_ row: DBTransaction) -> WalletTransaction {
         WalletTransaction(id: row.id, walletID: row.walletId, amount: row.amount, date: row.createdAt,
                           from: row.fromAccount, to: row.toAccount, transactionNumber: row.transactionNumber,
                           receiptNumber: row.receiptNumber, purpose: TransactionPurpose(rawValue: row.purpose) ?? .topUp,
                           note: row.note)
     }
 
-    private static func notification(_ row: NotificationRow) -> AppNotification? {
+    private static func notification(_ row: DBNotification) -> AppNotification? {
         let plate = row.plate ?? ""
         let kind: AppNotification.Kind
         switch row.kind {

@@ -80,6 +80,7 @@ struct OrderPlacedSheet: View {
         .padding(24)
         .presentationDetents([.height(470)])
         .presentationCornerRadius(32)
+        .presentationBackground(Color(.systemBackground))
         .interactiveDismissDisabled()
     }
 }

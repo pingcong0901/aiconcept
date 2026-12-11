@@ -112,6 +112,7 @@ struct ResultNoticeView: View {
         .padding(24)
         .presentationDetents([.height(notice.isWin ? 600 : 430)])
         .presentationCornerRadius(32)
+        .presentationBackground(Color(.systemBackground))
         .interactiveDismissDisabled()
     }
 

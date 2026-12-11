@@ -383,11 +383,21 @@ struct PrizePool: Identifiable, Hashable {
     var baseParticipants: Int
     var entries: [PrizeEntry]
     var drawAt: Date
+    /// Joining closes at this time.
+    var lastJoinAt: Date
+    /// Wallet amount (RM) needed to join; deducted when joining.
+    var entryFee: Int
+    var winnerEntryID: UUID? = nil
+    var drawnAt: Date? = nil
 
     var participants: Int { min(capacity, baseParticipants + entries.count) }
     var isFull: Bool { participants >= capacity }
-    func isDrawn(at now: Date = .now) -> Bool { now >= drawAt }
+    var winner: PrizeEntry? { entries.first { $0.id == winnerEntryID } }
+    func isDrawn(at now: Date = .now) -> Bool { drawnAt != nil || now >= drawAt }
+    func isClosed(at now: Date = .now) -> Bool { now >= lastJoinAt }
 }
+
+enum PrizePoolError: Error { case closed, full, insufficientBalance(fee: Int) }
 
 // MARK: - Agent commissions
 

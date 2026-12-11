@@ -225,6 +225,22 @@
         }
       }
     },
+    "A winner is picked at random from the in-app entries. This cannot be undone.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemenang dipilih secara rawak daripada penyertaan dalam App. Tindakan ini tidak boleh dibatalkan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将从 App 内参与者中随机抽出一位中奖者，此操作无法撤销。"
+          }
+        }
+      }
+    },
     "AD": {
       "localizations": {
         "ms": {
@@ -365,6 +381,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "代理账号已创建"
+          }
+        }
+      }
+    },
+    "Agent Applications": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permohonan Ejen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代理申请"
           }
         }
       }
@@ -929,6 +961,22 @@
         }
       }
     },
+    "Buy Orders": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesanan Beli"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "购买订单"
+          }
+        }
+      }
+    },
     "Buy Plate": {
       "localizations": {
         "ms": {
@@ -1361,6 +1409,22 @@
         }
       }
     },
+    "Consign Orders": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesanan Konsain"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寄卖订单"
+          }
+        }
+      }
+    },
     "Consign Plate": {
       "localizations": {
         "ms": {
@@ -1601,6 +1665,22 @@
         }
       }
     },
+    "Current Status": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status Semasa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前状态"
+          }
+        }
+      }
+    },
     "Current password is incorrect.": {
       "localizations": {
         "ms": {
@@ -1809,6 +1889,22 @@
         }
       }
     },
+    "Draw": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabut"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开奖"
+          }
+        }
+      }
+    },
     "Draw Ended": {
       "localizations": {
         "ms": {
@@ -1837,6 +1933,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "开奖时间"
+          }
+        }
+      }
+    },
+    "Draw a winner now?": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabut pemenang sekarang?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "现在开奖吗？"
           }
         }
       }
@@ -2077,6 +2189,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "输入您帐号的邮箱地址，我们会发送重置密码的链接。"
+          }
+        }
+      }
+    },
+    "Entry Amount": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah Penyertaan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参与资格金额"
           }
         }
       }
@@ -2641,6 +2769,22 @@
         }
       }
     },
+    "In-App Entries": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penyertaan dalam App"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 内参与"
+          }
+        }
+      }
+    },
     "Income": {
       "localizations": {
         "ms": {
@@ -2801,6 +2945,22 @@
         }
       }
     },
+    "Join Now · %@": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sertai Sekarang · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即参与 · %@"
+          }
+        }
+      }
+    },
     "Join a live auction to see your bids here.": {
       "localizations": {
         "ms": {
@@ -2849,6 +3009,38 @@
         }
       }
     },
+    "Joining Closed": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penyertaan Ditutup"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参与已截止"
+          }
+        }
+      }
+    },
+    "Joining has closed.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penyertaan telah ditutup."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参与已截止。"
+          }
+        }
+      }
+    },
     "Keep": {
       "localizations": {
         "ms": {
@@ -2877,6 +3069,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "保管并联系客服"
+          }
+        }
+      }
+    },
+    "Keep Orders": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesanan Simpan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保管订单"
           }
         }
       }
@@ -2973,6 +3181,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "最近 7 天"
+          }
+        }
+      }
+    },
+    "Last Draw · %@": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabutan Lepas · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上期开奖 · %@"
+          }
+        }
+      }
+    },
+    "Last Join Time": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masa Akhir Penyertaan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最后参与时间"
           }
         }
       }
@@ -3777,6 +4017,22 @@
         }
       }
     },
+    "No Orders": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiada Pesanan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无订单"
+          }
+        }
+      }
+    },
     "No Orders Yet": {
       "localizations": {
         "ms": {
@@ -3789,6 +4045,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "暂无订单"
+          }
+        }
+      }
+    },
+    "No Participants Yet": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum Ada Peserta"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无参与用户"
           }
         }
       }
@@ -3901,6 +4173,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "暂无进行中的竞标"
+          }
+        }
+      }
+    },
+    "No orders match this filter.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiada pesanan sepadan dengan penapis ini."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有符合筛选条件的订单。"
           }
         }
       }
@@ -4145,6 +4433,22 @@
         }
       }
     },
+    "Orders": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesanan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "订单"
+          }
+        }
+      }
+    },
     "Our customer service will confirm the price and the RM30 listing fee with you on WhatsApp.": {
       "localizations": {
         "ms": {
@@ -4253,6 +4557,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "通过 FPX 网上银行付款。"
+          }
+        }
+      }
+    },
+    "Participant Limit": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Had Peserta"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参与人数上限"
+          }
+        }
+      }
+    },
+    "Participant List": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senarai Peserta"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参与用户"
           }
         }
       }
@@ -5009,6 +5345,22 @@
         }
       }
     },
+    "Prize Pool Plate": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plat Cabutan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "奖盘车牌"
+          }
+        }
+      }
+    },
     "Profile": {
       "localizations": {
         "ms": {
@@ -5553,6 +5905,22 @@
         }
       }
     },
+    "Saving creates a new prize pool.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan untuk mencipta cabutan baharu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存后将创建新的奖盘。"
+          }
+        }
+      }
+    },
     "Schedule": {
       "localizations": {
         "ms": {
@@ -5581,6 +5949,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "搜索"
+          }
+        }
+      }
+    },
+    "Search code, name or phone": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cari kod, nama atau telefon"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索参与码、姓名或手机号"
           }
         }
       }
@@ -5729,6 +6113,22 @@
         }
       }
     },
+    "Sell Orders": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesanan Jual"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出售订单"
+          }
+        }
+      }
+    },
     "Sell Plate": {
       "localizations": {
         "ms": {
@@ -5837,6 +6237,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "服务"
+          }
+        }
+      }
+    },
+    "Set Up Prize Pool": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tetapkan Cabutan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置奖盘"
           }
         }
       }
@@ -6337,6 +6753,22 @@
         }
       }
     },
+    "The last join time must be before the draw time.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masa akhir penyertaan mesti sebelum masa cabutan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最后参与时间必须早于开奖时间。"
+          }
+        }
+      }
+    },
     "This auction is not live.": {
       "localizations": {
         "ms": {
@@ -6365,6 +6797,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "该邮箱已注册。"
+          }
+        }
+      }
+    },
+    "This prize pool is full.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabutan ini sudah penuh."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该奖盘已满。"
           }
         }
       }
@@ -6497,6 +6945,22 @@
         }
       }
     },
+    "Total %lld · In-app %lld": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah %lld · Dalam App %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共 %lld 人 · App 内 %lld 人"
+          }
+        }
+      }
+    },
     "Total Bids": {
       "localizations": {
         "ms": {
@@ -6605,6 +7069,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "类型"
+          }
+        }
+      }
+    },
+    "Unable to Join": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak Dapat Menyertai"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法参与"
           }
         }
       }
@@ -6737,6 +7217,22 @@
         }
       }
     },
+    "Users need this amount in their wallet to join; it is deducted when they join.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengguna perlu jumlah ini dalam dompet untuk menyertai; ia ditolak semasa menyertai."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用户钱包需有此金额才能参与，参与时会自动扣除。"
+          }
+        }
+      }
+    },
     "Vehicle Card": {
       "localizations": {
         "ms": {
@@ -6797,6 +7293,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "查看竞标"
+          }
+        }
+      }
+    },
+    "View Participants": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lihat Peserta"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看参与用户"
           }
         }
       }
@@ -7073,6 +7585,38 @@
         }
       }
     },
+    "Winner Drawn": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemenang Dicabut"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开奖"
+          }
+        }
+      }
+    },
+    "Winning Code": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod Pemenang"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中奖参与码"
+          }
+        }
+      }
+    },
     "Won": {
       "localizations": {
         "ms": {
@@ -7117,6 +7661,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "您已得标"
+          }
+        }
+      }
+    },
+    "You need at least %@ in your wallet to join. Please top up first.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda perlu sekurang-kurangnya %@ dalam dompet untuk menyertai. Sila tambah nilai dahulu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "钱包余额需至少 %@ 才能参与，请先充值。"
           }
         }
       }
@@ -7245,6 +7805,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "您的资料仅供我们的团队及您的代理处理您的需求，绝不会在 App 内公开显示。"
+          }
+        }
+      }
+    },
+    "people": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "orang"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人"
           }
         }
       }

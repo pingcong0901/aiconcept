@@ -5,8 +5,31 @@ struct PrizePoolView: View {
     @Environment(AppStore.self) private var store
     @State private var joinedEntry: PrizeEntry?
     @State private var copied = false
+    @State private var joinError: LocalizedStringKey?
+    @State private var isEditing = false
 
     var body: some View {
+        Group {
+            poolContent
+        }
+        .toolbar {
+            if store.role == .admin {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { isEditing = true } label: { Image(systemName: "plus") }
+                        .accessibilityLabel(Text("Set Up Prize Pool"))
+                }
+            }
+        }
+        .navigationDestination(isPresented: $isEditing) { PrizePoolEditorView() }
+        .alert(Text("Unable to Join"), isPresented: Binding(get: { joinError != nil }, set: { if !$0 { joinError = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            if let joinError { Text(joinError) }
+        }
+    }
+
+    @ViewBuilder
+    private var poolContent: some View {
         if let pool = store.prizePool {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 content(pool, now: context.date)
@@ -89,8 +112,28 @@ struct PrizePoolView: View {
                     .card(padding: 20)
                 }
 
-                InfoRow(title: "Draw Time", value: pool.drawAt.formatted(date: .abbreviated, time: .shortened))
+                if let winner = pool.winner {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Winning Code").font(.subheadline).foregroundStyle(.secondary)
+                        Text(verbatim: winner.code)
+                            .font(.system(size: 24, weight: .heavy, design: .monospaced))
+                        if store.role == .admin, let user = store.user(winner.userID) {
+                            Text(verbatim: "\(user.name) · \(user.fullPhone)")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
                     .card(padding: 20)
+                }
+
+                VStack(spacing: 14) {
+                    InfoRow(title: "Entry Amount", value: pool.entryFee.ringgit)
+                    Divider()
+                    InfoRow(title: "Last Join Time", value: pool.lastJoinAt.formatted(date: .abbreviated, time: .shortened))
+                    Divider()
+                    InfoRow(title: "Draw Time", value: pool.drawAt.formatted(date: .abbreviated, time: .shortened))
+                }
+                .card(padding: 20)
             }
             .padding(20)
         }
@@ -117,14 +160,39 @@ struct PrizePoolView: View {
             .padding(.vertical, 15)
             .frame(maxWidth: .infinity)
             .background(Color(.tertiarySystemFill), in: Capsule())
+        } else if store.role == .admin {
+            HStack(spacing: 8) {
+                Image(systemName: "timer")
+                Text("Draw in \(Countdown.string(from: now, to: pool.drawAt))")
+                    .monospacedDigit()
+            }
+            .font(.body.weight(.semibold))
+            .padding(.vertical, 15)
+            .frame(maxWidth: .infinity)
+            .background(Color(.tertiarySystemFill), in: Capsule())
+        } else if pool.isClosed(at: now) {
+            Button("Joining Closed") {}
+                .buttonStyle(.capsuleSecondary)
+                .disabled(true)
         } else if pool.isFull {
             Button("Full") {}
                 .buttonStyle(.capsuleSecondary)
                 .disabled(true)
         } else {
-            Button("Join Now") {
+            Button {
                 guard store.requireSignIn() else { return }
-                withAnimation(.snappy) { joinedEntry = store.joinPrizePool() }
+                do {
+                    let entry = try store.joinPrizePool(at: now)
+                    withAnimation(.snappy) { joinedEntry = entry }
+                } catch PrizePoolError.insufficientBalance(let fee) {
+                    joinError = "You need at least \(fee.ringgit) in your wallet to join. Please top up first."
+                } catch PrizePoolError.full {
+                    joinError = "This prize pool is full."
+                } catch {
+                    joinError = "Joining has closed."
+                }
+            } label: {
+                Text("Join Now · \(pool.entryFee.ringgit)")
             }
             .buttonStyle(.capsulePrimary)
         }

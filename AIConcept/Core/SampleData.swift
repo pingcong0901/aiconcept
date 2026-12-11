@@ -133,8 +133,12 @@ struct SampleData {
             Commission(id: UUID(), agentID: agent2.id, plateNumber: "MCA 99", amount: 825, status: .paid, date: ago(days: 6)),
         ]
 
+        let draw = ahead(days: 2, hours: 5, minutes: 12)
+        let entries = [(agent2, "AI-K7P2QX", 30.0), (customer2, "AI-9MZ4TB", 20.0), (customer3, "AI-R3HW8N", 6.0)]
+            .map { PrizeEntry(id: UUID(), userID: $0.0.id, code: $0.1, joinedAt: ago(hours: $0.2)) }
         let prizePool = PrizePool(id: UUID(), plateNumber: "WXY 8", value: 88_000, capacity: 500,
-                                  baseParticipants: 327, entries: [], drawAt: ahead(days: 2, hours: 5, minutes: 12))
+                                  baseParticipants: 324, entries: entries, drawAt: draw,
+                                  lastJoinAt: draw.addingTimeInterval(-2 * 3_600), entryFee: 50)
 
         // Wallet history for every account (newest generated last; the store sorts).
         let history: [(Int, TransactionPurpose, Double, String)] = [

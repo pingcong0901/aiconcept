@@ -82,6 +82,7 @@ struct BuyPlatesView: View {
         }
         .scrollDismissesKeyboard(.immediately)
         .screenBackground()
+        .adminOrdersButton(.buy)
         .navigationTitle("Buy Plate")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

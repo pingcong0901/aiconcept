@@ -123,6 +123,7 @@ struct PlateRequestView: View {
             if digits != value { price = digits }
         }
         .attachmentPickers(slot: $pickingSlot, attachments: $attachments)
+        .adminOrdersButton(kind)
         .sheet(item: Binding(get: { placedOrder.map(OrderID.init) }, set: { placedOrder = $0?.id })) { order in
             OrderPlacedSheet(orderNumber: order.id) {
                 placedOrder = nil

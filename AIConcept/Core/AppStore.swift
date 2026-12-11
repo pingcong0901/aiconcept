@@ -146,16 +146,51 @@ final class AppStore {
         return prizePool?.entries.first { $0.userID == user.id }
     }
 
-    /// Joins the current pool and returns the participation code (existing one if already joined).
-    func joinPrizePool() -> PrizeEntry? {
+    /// Joins the current pool, paying the entry fee from the wallet. Returns the existing entry if already joined.
+    func joinPrizePool(at now: Date = .now) throws -> PrizeEntry? {
         guard let user = currentUser, var pool = prizePool else { return nil }
         if let existing = pool.entries.first(where: { $0.userID == user.id }) { return existing }
-        guard !pool.isFull, !pool.isDrawn() else { return nil }
-        let entry = PrizeEntry(id: UUID(), userID: user.id, code: Self.makeParticipationCode(), joinedAt: .now)
+        guard !pool.isDrawn(at: now), !pool.isClosed(at: now) else { throw PrizePoolError.closed }
+        guard !pool.isFull else { throw PrizePoolError.full }
+        guard balance >= pool.entryFee else { throw PrizePoolError.insufficientBalance(fee: pool.entryFee) }
+        if pool.entryFee > 0 {
+            _ = record(-pool.entryFee, wallet: user.walletID, from: user.walletID, to: WalletID.platform,
+                       purpose: .prizePool, note: pool.plateNumber)
+        }
+        let entry = PrizeEntry(id: UUID(), userID: user.id, code: Self.makeParticipationCode(), joinedAt: now)
         pool.entries.append(entry)
         prizePool = pool
         return entry
     }
+
+    /// Admin: create or update the prize pool. A drawn pool is replaced by a new one.
+    func savePrizePool(plateNumber: String, capacity: Int, value: Int, drawAt: Date, lastJoinAt: Date, entryFee: Int) {
+        if var pool = prizePool, pool.drawnAt == nil {
+            pool.plateNumber = plateNumber
+            pool.capacity = capacity
+            pool.value = value
+            pool.drawAt = drawAt
+            pool.lastJoinAt = lastJoinAt
+            pool.entryFee = entryFee
+            prizePool = pool
+        } else {
+            prizePool = PrizePool(id: UUID(), plateNumber: plateNumber, value: value, capacity: capacity,
+                                  baseParticipants: 0, entries: [], drawAt: drawAt,
+                                  lastJoinAt: lastJoinAt, entryFee: entryFee)
+        }
+    }
+
+    /// Admin: pick a random participant as the winner.
+    @discardableResult
+    func drawPrizePool() -> PrizeEntry? {
+        guard var pool = prizePool, pool.drawnAt == nil, let winner = pool.entries.randomElement() else { return nil }
+        pool.winnerEntryID = winner.id
+        pool.drawnAt = .now
+        prizePool = pool
+        return winner
+    }
+
+    func user(_ id: UUID) -> AppUser? { users.first { $0.id == id } }
 
     private static func makeParticipationCode() -> String {
         let characters = Array("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")

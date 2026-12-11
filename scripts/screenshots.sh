@@ -59,4 +59,9 @@ shot "page-bids" light zh-Hans customer bidding "" "" bids
 shot "form-agent" light zh-Hans guest home agent
 shot "page-signin" light zh-Hans guest home "" "" signIn
 shot "page-register" light zh-Hans guest home "" "" register
+shot "admin-prize" light zh-Hans admin market "" prizePool
+shot "admin-sell" light zh-Hans admin market "" sell
+shot "admin-prize-editor" light zh-Hans admin market "" "" prizeEditor
+shot "admin-participants" light zh-Hans admin market "" "" participants
+shot "admin-orders" light zh-Hans admin market "" "" orders
 shot "splash" light zh-Hans guest home "" "" "" -demoSplashHold YES

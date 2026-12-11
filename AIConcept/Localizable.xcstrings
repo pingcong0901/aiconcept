@@ -417,6 +417,22 @@
         }
       }
     },
+    "Agent ID %@. %@ can now sign in with their own password.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID Ejen %1$@. %2$@ kini boleh log masuk dengan kata laluan sendiri."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代理编号 %1$@。%2$@ 现在可用自己的密码登录。"
+          }
+        }
+      }
+    },
     "Agent ID %@. Username %@, password %@.": {
       "localizations": {
         "ms": {
@@ -701,6 +717,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "批准"
+          }
+        }
+      }
+    },
+    "Approve a top up only after the money has reached the company account. Approving a refund deducts it from the wallet; pay the customer by bank transfer.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luluskan tambah nilai hanya selepas wang diterima dalam akaun syarikat. Meluluskan bayaran balik akan menolak baki dompet; bayar pelanggan melalui pindahan bank."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请确认款项已到公司帐户后再批准充值。批准退款会从钱包扣除金额，请再以银行转账付款给客户。"
+          }
+        }
+      }
+    },
+    "Approve this request?": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luluskan permohonan ini?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "批准此申请？"
           }
         }
       }
@@ -4385,6 +4433,22 @@
         }
       }
     },
+    "No Requests": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiada Permohonan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无申请"
+          }
+        }
+      }
+    },
     "No Transactions": {
       "localizations": {
         "ms": {
@@ -5069,6 +5133,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "待发佣金"
+          }
+        }
+      }
+    },
+    "Pending Requests": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permohonan Belum Selesai"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "处理中的申请"
           }
         }
       }
@@ -5793,6 +5873,22 @@
         }
       }
     },
+    "Processed": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diproses"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已处理"
+          }
+        }
+      }
+    },
     "Profile": {
       "localizations": {
         "ms": {
@@ -6113,6 +6209,22 @@
         }
       }
     },
+    "Reject this request?": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tolak permohonan ini?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拒绝此申请？"
+          }
+        }
+      }
+    },
     "Rejected": {
       "localizations": {
         "ms": {
@@ -6205,6 +6317,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新打开"
+          }
+        }
+      }
+    },
+    "Requests are processed by our team. Your balance updates once approved.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permohonan diproses oleh pasukan kami. Baki dikemas kini selepas diluluskan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "申请将由我们的团队处理，批准后余额会自动更新。"
           }
         }
       }
@@ -6865,6 +6993,38 @@
         }
       }
     },
+    "Something went wrong": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ralat berlaku"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出错了"
+          }
+        }
+      }
+    },
+    "Something went wrong. Please try again.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ralat berlaku. Sila cuba lagi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出错了，请稍后再试。"
+          }
+        }
+      }
+    },
     "Sort": {
       "localizations": {
         "ms": {
@@ -7201,6 +7361,22 @@
         }
       }
     },
+    "The applicant has no account. Ask them to register with the agent invite code.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemohon tiada akaun. Minta mereka mendaftar dengan kod jemputan ejen."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "申请人还没有帐号。请让对方使用代理邀请码注册。"
+          }
+        }
+      }
+    },
     "The auction for %@ ends in less than an hour.": {
       "localizations": {
         "ms": {
@@ -7517,6 +7693,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "流水"
+          }
+        }
+      }
+    },
+    "Transfer to the company account, then submit. Your balance is credited once our team confirms the payment.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pindahkan ke akaun syarikat, kemudian hantar. Baki akan dikreditkan selepas pasukan kami mengesahkan bayaran."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先转账到公司帐户，然后提交申请。我们确认收款后会为您入账。"
           }
         }
       }
@@ -7853,6 +8045,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "钱包 ID"
+          }
+        }
+      }
+    },
+    "Wallet Requests": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permohonan Dompet"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "钱包申请"
           }
         }
       }

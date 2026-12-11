@@ -112,14 +112,21 @@ struct ReferralCodeCard: View {
     }
 }
 
+@MainActor
 enum QRCode {
+    private static let context = CIContext(options: [.useSoftwareRenderer: false])
+    private static var cache: [String: UIImage] = [:]
+
     static func image(for string: String) -> UIImage? {
+        if let cached = cache[string] { return cached }
         let filter = CIFilter.qrCodeGenerator()
         filter.message = Data(string.utf8)
         filter.correctionLevel = "M"
         guard let output = filter.outputImage?.transformed(by: CGAffineTransform(scaleX: 10, y: 10)),
-              let cgImage = CIContext().createCGImage(output, from: output.extent)
+              let cgImage = context.createCGImage(output, from: output.extent)
         else { return nil }
-        return UIImage(cgImage: cgImage)
+        let image = UIImage(cgImage: cgImage)
+        cache[string] = image
+        return image
     }
 }

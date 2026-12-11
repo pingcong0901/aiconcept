@@ -8,6 +8,7 @@ struct AuctionEditorView: View {
     @State private var plateNumber = ""
     @State private var startingPrice = ""
     @State private var increment = "1000"
+    @State private var deposit = "2000"
     @State private var startsAt = Date.now
     @State private var hours = 24
 
@@ -17,7 +18,7 @@ struct AuctionEditorView: View {
 
     private var isValid: Bool {
         !plateNumber.trimmingCharacters(in: .whitespaces).isEmpty
-            && (Int(startingPrice) ?? 0) > 0 && (Int(increment) ?? 0) > 0
+            && (Int(startingPrice) ?? 0) > 0 && (Int(increment) ?? 0) > 0 && Int(deposit) != nil
     }
 
     var body: some View {
@@ -51,7 +52,7 @@ struct AuctionEditorView: View {
                 }
                 .premiumRows()
 
-                Section("Pricing (RM)") {
+                Section {
                     LabeledContent("Starting Bid") {
                         TextField("Starting Bid", text: $startingPrice)
                             .keyboardType(.numberPad)
@@ -62,6 +63,15 @@ struct AuctionEditorView: View {
                             .keyboardType(.numberPad)
                             .multilineTextAlignment(.trailing)
                     }
+                    LabeledContent("Deposit") {
+                        TextField("Deposit", text: $deposit)
+                            .keyboardType(.numberPad)
+                            .multilineTextAlignment(.trailing)
+                    }
+                } header: {
+                    Text("Pricing (RM)")
+                } footer: {
+                    Text("Bidders need this deposit available in their wallet. It is frozen until the auction ends; the winner's stays frozen until the order is completed.")
                 }
                 .premiumRows()
 
@@ -98,7 +108,8 @@ struct AuctionEditorView: View {
                               increment: Int(increment) ?? 1_000,
                               startsAt: startsAt,
                               endsAt: startsAt.addingTimeInterval(TimeInterval(hours) * 3_600),
-                              bids: [])
+                              bids: [],
+                              deposit: Int(deposit) ?? 0)
         withAnimation { store.save(auction) }
         dismiss()
     }

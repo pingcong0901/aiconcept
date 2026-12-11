@@ -18,9 +18,28 @@ struct WalletView: View {
 
         return ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                WalletCard(balance: store.balance, walletID: user.walletID,
+                WalletCard(balance: store.balance, frozen: store.frozenAmount, walletID: user.walletID,
                            onRefund: { amountSheet = .refund },
                            onTopUp: { amountSheet = .topUp })
+
+                if !store.myActiveHolds.isEmpty {
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text("Frozen Deposits").font(.title3.weight(.bold))
+                            Spacer()
+                            Text(verbatim: store.frozenAmount.ringgitCents)
+                                .font(.subheadline.weight(.semibold))
+                                .monospacedDigit()
+                                .foregroundStyle(.secondary)
+                        }
+                        SeparatedRows(data: store.myActiveHolds, inset: 0) { hold in
+                            HoldRow(hold: hold)
+                        }
+                        Text("Auction deposits stay frozen until the auction ends. If you win, they stay frozen until the winning order is completed. Frozen amounts cannot be refunded.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Recent Transactions").font(.title3.weight(.bold))
@@ -57,6 +76,7 @@ struct WalletView: View {
         .sheet(item: $amountSheet) { mode in
             AmountSheet(mode: mode)
         }
+        .onAppear { store.createWinningOrders() }
     }
 }
 
@@ -66,6 +86,7 @@ struct WalletView: View {
 /// the light spots behind gather at the touch point and spring back on release.
 struct WalletCard: View {
     let balance: Int
+    var frozen: Int = 0
     let walletID: String
     var onRefund: () -> Void
     var onTopUp: () -> Void
@@ -160,6 +181,13 @@ struct WalletCard: View {
                 .minimumScaleFactor(0.6)
                 .contentTransition(.numericText())
                 .padding(.top, 6)
+            if frozen > 0 {
+                Text("Available \((balance - frozen).ringgitCents) · Frozen \(frozen.ringgitCents)")
+                    .font(.caption.weight(.medium))
+                    .monospacedDigit()
+                    .opacity(0.7)
+                    .padding(.top, 2)
+            }
             Button {
                 UIPasteboard.general.string = walletID
                 copied = true
@@ -272,7 +300,7 @@ struct AmountSheet: View {
 
     private let presets = [100, 500, 1_000, 5_000]
     private var value: Int { Int(amount) ?? 0 }
-    private var isValid: Bool { value > 0 && (mode == .topUp || value <= store.balance) }
+    private var isValid: Bool { value > 0 && (mode == .topUp || value <= store.availableBalance) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -305,9 +333,9 @@ struct AmountSheet: View {
 
             Text(mode == .topUp
                  ? LocalizedStringKey("Paid by FPX online banking.")
-                 : LocalizedStringKey("Available \(store.balance.ringgitCents). Refunds reach your bank account in 1–3 working days."))
+                 : LocalizedStringKey("Available \(store.availableBalance.ringgitCents). Refunds reach your bank account in 1–3 working days."))
                 .font(.footnote)
-                .foregroundStyle(value > store.balance && mode == .refund ? Color.red : Color.secondary)
+                .foregroundStyle(value > store.availableBalance && mode == .refund ? Color.red : Color.secondary)
 
             Spacer(minLength: 0)
 
@@ -325,6 +353,28 @@ struct AmountSheet: View {
         .onChange(of: amount) { _, new in
             let digits = String(new.filter { $0.isASCII && $0.isNumber }.prefix(7))
             if digits != new { amount = digits }
+        }
+    }
+}
+
+/// A frozen auction deposit.
+private struct HoldRow: View {
+    let hold: DepositHold
+    @Environment(AppStore.self) private var store
+
+    var body: some View {
+        let state = store.holdState(hold)
+        HStack(spacing: 14) {
+            if let auction = store.auction(hold.auctionID) {
+                PlateView(number: auction.plateNumber, size: .small)
+            }
+            VStack(alignment: .leading, spacing: 3) {
+                Text(verbatim: hold.amount.ringgitCents).font(.subheadline.weight(.semibold)).monospacedDigit()
+                Text(hold.frozenAt, format: .dateTime.day().month().hour().minute())
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 8)
+            StatusPill(title: state.title, tint: state.tint)
         }
     }
 }

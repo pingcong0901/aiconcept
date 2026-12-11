@@ -113,7 +113,7 @@ struct AgentIDCard: View {
 
 enum ReferralText {
     static func message(code: String) -> String {
-        "\(AppConfig.brandName) · Agent \(code)\nBuy, sell or keep your car plate with me. Use referral code \(code)."
+        "\(AppConfig.brandName)\nBuy, sell or keep your car plate with me. Sign up with invite code \(code)."
     }
 
     static func plate(_ plate: Plate, code: String?) -> String {

@@ -84,6 +84,8 @@ struct AuctionDetailView: View {
                     Divider()
                     InfoRow(title: "Bid Increment", value: auction.increment.ringgit)
                     Divider()
+                    InfoRow(title: "Deposit", value: auction.deposit.ringgit)
+                    Divider()
                     InfoRow(title: "Total Bids", value: "\(auction.bids.count)")
                     Divider()
                     DateInfoRow(title: "Ends", date: auction.endsAt)
@@ -113,6 +115,7 @@ struct AuctionDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationTitle(Text(verbatim: auction.plateNumber))
         .bottomBar { actions(auction, status: status) }
+        .onAppear { store.createWinningOrders() }
     }
 
     @ViewBuilder

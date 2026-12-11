@@ -49,6 +49,40 @@ struct WalletTransaction: Identifiable, Hashable {
     var isIncome: Bool { amount > 0 }
 }
 
+/// Auction deposit frozen in a wallet. Whether it is still frozen is worked out from the
+/// auction and the winning order (see `AppStore.holdState`).
+struct DepositHold: Identifiable, Hashable {
+    let id: UUID
+    var userID: UUID
+    var auctionID: UUID
+    var amount: Int
+    var frozenAt: Date
+}
+
+enum HoldState {
+    /// Auction still running.
+    case bidding
+    /// Won; frozen until the winning order is completed.
+    case wonAwaitingOrder
+    case released
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .bidding: "Bid Ongoing"
+        case .wonAwaitingOrder: "Won · Order Pending"
+        case .released: "Released"
+        }
+    }
+
+    var tint: Color {
+        switch self {
+        case .bidding: .orange
+        case .wonAwaitingOrder: .green
+        case .released: .secondary
+        }
+    }
+}
+
 enum WalletID {
     /// The company's own wallet.
     static let platform = "AIC 0000 0001"

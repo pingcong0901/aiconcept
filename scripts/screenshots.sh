@@ -64,4 +64,5 @@ shot "admin-sell" light zh-Hans admin market "" sell
 shot "admin-prize-editor" light zh-Hans admin market "" "" prizeEditor
 shot "admin-participants" light zh-Hans admin market "" "" participants
 shot "admin-orders" light zh-Hans admin market "" "" orders
+shot "admin-invite" light zh-Hans admin me "" "" inviteCodes
 shot "splash" light zh-Hans guest home "" "" "" -demoSplashHold YES

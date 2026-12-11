@@ -182,6 +182,11 @@ struct MeView: View {
 
     private var adminSection: some View {
         Section("Management") {
+            if let admin = store.currentUser {
+                NavigationLink { InviteCodesView(admin: admin) } label: {
+                    Label("My Referral Code", systemImage: "qrcode")
+                }
+            }
             NavigationLink { UserManagementView() } label: {
                 Label("Users & Agents", systemImage: "person.3")
             }

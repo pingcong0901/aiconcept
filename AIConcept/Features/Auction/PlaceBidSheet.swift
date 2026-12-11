@@ -55,6 +55,17 @@ struct PlaceBidSheet: View {
 
                 if let error {
                     Text(error.message).font(.footnote).foregroundStyle(.red)
+                } else if auction.deposit > 0 {
+                    Group {
+                        if store.hold(on: auction.id) != nil {
+                            Text("Deposit of \(auction.deposit.ringgit) already frozen for this auction.")
+                        } else {
+                            Text("Bidding freezes a deposit of \(auction.deposit.ringgit) (available \(store.availableBalance.ringgit)). It is released if you don't win.")
+                        }
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
                 }
 
                 Button("Confirm Bid") { submit(auction) }

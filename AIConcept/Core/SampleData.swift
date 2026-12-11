@@ -10,6 +10,7 @@ struct SampleData {
     var prizePool: PrizePool?
     var transactions: [WalletTransaction]
     var notifications: [AppNotification]
+    var holds: [DepositHold]
 
     static func make(now: Date = .now) -> SampleData {
         func ago(days: Double = 0, hours: Double = 0, minutes: Double = 0) -> Date {
@@ -41,6 +42,8 @@ struct SampleData {
         var users = [admin, agent, agent2, customer, customer2, customer3]
         let walletIDs = ["AIC 0000 0001", "AIC 2018 0001", "AIC 2018 0002", "AIC 8801 2345", "AIC 8801 6789", "AIC 8802 1100"]
         for index in users.indices { users[index].walletID = walletIDs[index] }
+        users[0].customerInviteCode = "AICC88"
+        users[0].agentInviteCode = "AICA88"
 
         let listing: [(String, Int, PlateStatus, Bool)] = [
             ("BFC 1", 498_000, .available, true), ("JDS 2", 469_000, .available, true),
@@ -71,7 +74,7 @@ struct SampleData {
             }
         }
         let bidders = [customer2, customer3, agent2, customer]
-        let auctions = [
+        var auctions = [
             Auction(id: UUID(), plateNumber: "W 1", startingPrice: 300_000, increment: 5_000,
                     startsAt: ago(days: 1), endsAt: ahead(hours: 5, minutes: 42),
                     bids: bids([365_000, 360_000, 340_000, 320_000, 300_000], users: bidders, every: 47)),
@@ -92,6 +95,20 @@ struct SampleData {
                     startsAt: ago(days: 9), endsAt: ago(days: 6),
                     bids: bids([27_500, 26_000, 22_000], users: [customer, customer3, customer2], every: 120)),
         ]
+
+        let deposits = [5_000, 2_000, 1_000, 2_000, 5_000, 2_000, 1_000]
+        for index in auctions.indices { auctions[index].deposit = deposits[index % deposits.count] }
+        // Every bidder froze the deposit with their first bid.
+        var holds: [DepositHold] = []
+        for auction in auctions {
+            var seen = Set<UUID>()
+            for bid in auction.bids.reversed() {
+                guard let userID = bid.userID, !seen.contains(userID) else { continue }
+                seen.insert(userID)
+                holds.append(DepositHold(id: UUID(), userID: userID, auctionID: auction.id,
+                                         amount: auction.deposit, frozenAt: bid.placedAt))
+            }
+        }
 
         func app(_ kind: ApplicationKind, _ status: ApplicationStatus, plate: String, user: AppUser?,
                  name: String, phone: String, amount: Int?, referrer: String, at date: Date,
@@ -188,6 +205,7 @@ struct SampleData {
 
         return SampleData(users: users,
                           plates: plates, auctions: auctions, applications: applications, commissions: commissions,
-                          prizePool: prizePool, transactions: transactions, notifications: notifications)
+                          prizePool: prizePool, transactions: transactions, notifications: notifications,
+                          holds: holds)
     }
 }

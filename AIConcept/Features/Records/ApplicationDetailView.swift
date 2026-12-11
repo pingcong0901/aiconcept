@@ -158,7 +158,7 @@ struct ApplicationDetailView: View {
                         .buttonStyle(.capsuleSecondary)
                 }
                 Button("Approve") { withAnimation { store.setStatus(.approved, for: app.id) } }
-                    .buttonStyle(.capsulePrimary)
+                    .buttonStyle(.capsule(.success))
             }
         case .approved:
             switch app.kind {

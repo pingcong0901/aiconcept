@@ -40,6 +40,9 @@ struct AppUser: Identifiable, Hashable {
     var phoneCountry: PhoneCountry = .malaysia
     var avatarData: Data? = nil
     var walletID: String = ""
+    /// Admin only: invite code for new customers / new agents.
+    var customerInviteCode: String? = nil
+    var agentInviteCode: String? = nil
 
     /// Local number without the trunk 0, e.g. "16-888 1234".
     var localPhone: String { phone.hasPrefix("0") ? String(phone.dropFirst()) : phone }
@@ -158,6 +161,8 @@ struct Auction: Identifiable, Hashable {
     /// Newest first.
     var bids: [Bid]
     var closedManually = false
+    /// Wallet deposit (RM) frozen when a user first bids.
+    var deposit: Int = 0
 
     func status(at now: Date = .now) -> AuctionStatus {
         if closedManually || now >= endsAt { return .ended }
@@ -178,10 +183,11 @@ struct MyBid: Identifiable {
 }
 
 enum BidError: Error, Equatable {
-    case notLive, tooLow(minimum: Int), signedOut, notAllowed
+    case notLive, tooLow(minimum: Int), signedOut, notAllowed, insufficientDeposit(deposit: Int)
 
     var message: LocalizedStringKey {
         switch self {
+        case .insufficientDeposit(let deposit): "You need at least \(deposit.ringgit) available in your wallet as a deposit to bid."
         case .notLive: "This auction is not live."
         case .tooLow(let minimum): "Minimum bid is \(minimum.ringgit)."
         case .signedOut: "Please sign in to place a bid."
@@ -314,6 +320,8 @@ struct PlateApplication: Identifiable, Hashable {
     var createdAt: Date
     /// e.g. SL-20261210-0001; assigned by the store on submit.
     var orderNumber: String = ""
+    /// Set on the buy order created for an auction winner.
+    var auctionID: UUID? = nil
 }
 
 // MARK: - Attachments (photos & documents)

@@ -4,6 +4,8 @@ import SwiftUI
 struct CapsuleButtonStyle: ButtonStyle {
     enum Prominence {
         case primary, secondary, destructive
+        /// Green, for approve.
+        case success
         /// For use on top of an inverted (`Color.primary`) surface.
         case inverted
     }
@@ -34,6 +36,7 @@ struct CapsuleButtonStyle: ButtonStyle {
         case .primary: Color(.systemBackground)
         case .secondary: .primary
         case .destructive: .red
+        case .success: .white
         case .inverted: .primary
         }
     }
@@ -43,6 +46,7 @@ struct CapsuleButtonStyle: ButtonStyle {
         case .primary: .primary
         case .secondary: Color(.tertiarySystemFill)
         case .destructive: Color.red.opacity(0.12)
+        case .success: .green
         case .inverted: Color(.systemBackground)
         }
     }

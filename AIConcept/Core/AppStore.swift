@@ -13,6 +13,7 @@ final class AppStore {
     var prizePool: PrizePool?
     var transactions: [WalletTransaction]
     var notifications: [AppNotification]
+    var holds: [DepositHold]
 
     var currentUser: AppUser?
 
@@ -31,11 +32,13 @@ final class AppStore {
         prizePool = data.prizePool
         transactions = data.transactions
         notifications = data.notifications
+        holds = data.holds
         // Give sample applications order numbers, oldest first.
         for index in applications.indices.sorted(by: { applications[$0].createdAt < applications[$1].createdAt })
         where applications[index].orderNumber.isEmpty {
             applications[index].orderNumber = nextOrderNumber(for: applications[index].kind, on: applications[index].createdAt)
         }
+        createWinningOrders()
     }
 
     // MARK: Session
@@ -95,9 +98,18 @@ final class AppStore {
         guard !users.contains(where: { $0.email.lowercased() == email }) else { throw RegisterError.emailTaken }
         guard password.count >= 6 else { throw RegisterError.passwordTooShort }
         guard password == confirm else { throw RegisterError.passwordMismatch }
-        guard users.contains(where: { $0.agentCode?.uppercased() == code }) else { throw RegisterError.invalidInviteCode }
+        // Agent codes and the admin's customer code make a customer; the admin's agent code makes an agent.
+        let joinsAsAgent: Bool
+        if users.contains(where: { $0.agentCode?.uppercased() == code || $0.customerInviteCode?.uppercased() == code }) {
+            joinsAsAgent = false
+        } else if users.contains(where: { $0.agentInviteCode?.uppercased() == code }) {
+            joinsAsAgent = true
+        } else {
+            throw RegisterError.invalidInviteCode
+        }
         var user = AppUser(id: UUID(), name: username, username: username, password: password, phone: phone, email: email,
-                           role: .customer, agentCode: nil, referrerCode: code, state: "", joinedAt: .now)
+                           role: joinsAsAgent ? .agent : .customer, agentCode: joinsAsAgent ? nextAgentCode() : nil,
+                           referrerCode: code, state: "", joinedAt: .now)
         user.phoneCountry = country
         user.walletID = WalletID.make()
         users.append(user)
@@ -152,7 +164,7 @@ final class AppStore {
         if let existing = pool.entries.first(where: { $0.userID == user.id }) { return existing }
         guard !pool.isDrawn(at: now), !pool.isClosed(at: now) else { throw PrizePoolError.closed }
         guard !pool.isFull else { throw PrizePoolError.full }
-        guard balance >= pool.entryFee else { throw PrizePoolError.insufficientBalance(fee: pool.entryFee) }
+        guard availableBalance >= pool.entryFee else { throw PrizePoolError.insufficientBalance(fee: pool.entryFee) }
         if pool.entryFee > 0 {
             _ = record(-pool.entryFee, wallet: user.walletID, from: user.walletID, to: WalletID.platform,
                        purpose: .prizePool, note: pool.plateNumber)
@@ -242,6 +254,12 @@ final class AppStore {
         let auction = auctions[index]
         guard auction.status() == .live else { throw BidError.notLive }
         guard amount >= auction.minimumNextBid else { throw BidError.tooLow(minimum: auction.minimumNextBid) }
+        // First bid on this auction freezes the deposit.
+        let hasHold = holds.contains { $0.userID == user.id && $0.auctionID == auctionID }
+        if !hasHold, auction.deposit > 0 {
+            guard availableBalance >= auction.deposit else { throw BidError.insufficientDeposit(deposit: auction.deposit) }
+            holds.append(DepositHold(id: UUID(), userID: user.id, auctionID: auctionID, amount: auction.deposit, frozenAt: .now))
+        }
         let bid = Bid(id: UUID(), userID: user.id, bidderName: user.name, amount: amount, placedAt: .now)
         auctions[index].bids.insert(bid, at: 0)
     }
@@ -258,6 +276,53 @@ final class AppStore {
         guard let index = auctions.firstIndex(where: { $0.id == auctionID }) else { return }
         auctions[index].closedManually = true
         auctions[index].endsAt = min(auctions[index].endsAt, .now)
+        createWinningOrders()
+    }
+
+    // MARK: Auction deposits
+
+    /// Order the winner completes to unfreeze the deposit.
+    func winningOrder(for auction: Auction) -> PlateApplication? {
+        applications.first { $0.auctionID == auction.id }
+    }
+
+    func holdState(_ hold: DepositHold, at now: Date = .now) -> HoldState {
+        guard let auction = auction(hold.auctionID) else { return .released }
+        if auction.status(at: now) != .ended { return .bidding }
+        guard auction.leader?.userID == hold.userID else { return .released }
+        return winningOrder(for: auction)?.status == .completed ? .released : .wonAwaitingOrder
+    }
+
+    func hold(on auctionID: UUID) -> DepositHold? {
+        guard let user = currentUser else { return nil }
+        return holds.first { $0.userID == user.id && $0.auctionID == auctionID }
+    }
+
+    /// The signed-in user's deposits that are still frozen, newest first.
+    var myActiveHolds: [DepositHold] {
+        guard let user = currentUser else { return [] }
+        return holds.filter { $0.userID == user.id && holdState($0) != .released }.sorted { $0.frozenAt > $1.frozenAt }
+    }
+
+    var frozenAmount: Int { myActiveHolds.reduce(0) { $0 + $1.amount } }
+
+    /// Balance minus frozen deposits: what can be refunded or spent.
+    var availableBalance: Int { balance - frozenAmount }
+
+    /// Ended auctions with a winner get a BY buy order (once).
+    func createWinningOrders(at now: Date = .now) {
+        for auction in auctions where auction.status(at: now) == .ended && winningOrder(for: auction) == nil {
+            guard let leader = auction.leader, let userID = leader.userID, let winner = user(userID) else { continue }
+            let endedAt = min(auction.endsAt, now)
+            var order = PlateApplication(
+                id: UUID(), kind: .buy, status: .pending, plateNumber: auction.plateNumber, name: winner.name,
+                phone: winner.fullPhone, email: winner.email, amount: leader.amount, remark: "Auction win",
+                state: "", social: "", referrerCode: winner.referrerCode ?? "", attachments: [],
+                userID: winner.id, createdAt: endedAt)
+            order.auctionID = auction.id
+            order.orderNumber = nextOrderNumber(for: .buy, on: endedAt)
+            applications.insert(order, at: 0)
+        }
     }
 
     /// Auctions the signed-in user has bid on, with their best bid.
@@ -434,7 +499,7 @@ final class AppStore {
 
     @discardableResult
     func refund(_ amount: Int) -> WalletTransaction? {
-        guard amount > 0, amount <= balance, let wallet = currentUser?.walletID else { return nil }
+        guard amount > 0, amount <= availableBalance, let wallet = currentUser?.walletID else { return nil }
         return record(-amount, wallet: wallet, from: wallet, to: WalletID.bank, purpose: .refund, note: "")
     }
 

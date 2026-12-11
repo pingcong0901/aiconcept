@@ -433,6 +433,22 @@
         }
       }
     },
+    "Agent Invite Code": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod Jemputan Ejen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代理邀请码"
+          }
+        }
+      }
+    },
     "Agent Tools": {
       "localizations": {
         "ms": {
@@ -737,6 +753,22 @@
         }
       }
     },
+    "Auction deposits stay frozen until the auction ends. If you win, they stay frozen until the winning order is completed. Frozen amounts cannot be refunded.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deposit bidaan dibekukan sehingga bidaan tamat. Jika menang, ia kekal dibekukan sehingga pesanan selesai. Jumlah dibekukan tidak boleh dibayar balik."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "竞标保证金冻结至竞标结束；若中标，将继续冻结直到中标订单完成。冻结期间不可退款。"
+          }
+        }
+      }
+    },
     "Auctions": {
       "localizations": {
         "ms": {
@@ -765,6 +797,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "可售"
+          }
+        }
+      }
+    },
+    "Available %@ · Frozen %@": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tersedia %@ · Dibekukan %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可用 %@ · 冻结 %@"
           }
         }
       }
@@ -865,6 +913,22 @@
         }
       }
     },
+    "Bid Ongoing": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bidaan Berlangsung"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "竞标进行中"
+          }
+        }
+      }
+    },
     "Bid Records": {
       "localizations": {
         "ms": {
@@ -881,6 +945,22 @@
         }
       }
     },
+    "Bidders need this deposit available in their wallet. It is frozen until the auction ends; the winner's stays frozen until the order is completed.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pembida perlu deposit ini tersedia dalam dompet. Ia dibekukan sehingga bidaan tamat; deposit pemenang kekal dibekukan sehingga pesanan selesai."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出价者钱包可用余额需有此保证金。保证金冻结至竞标结束；中标者的保证金将继续冻结，直到订单完成。"
+          }
+        }
+      }
+    },
     "Bidding": {
       "localizations": {
         "ms": {
@@ -893,6 +973,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "竞标"
+          }
+        }
+      }
+    },
+    "Bidding freezes a deposit of %@ (available %@). It is released if you don't win.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membida akan membekukan deposit %@ (tersedia %@). Ia dilepaskan jika anda tidak menang."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出价将冻结保证金 %@（可用余额 %@），未中标将在竞标结束后解冻。"
           }
         }
       }
@@ -1713,6 +1809,22 @@
         }
       }
     },
+    "Customer Invite Code": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod Jemputan Pelanggan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "客户邀请码"
+          }
+        }
+      }
+    },
     "Customer service has contacted you about order %@.": {
       "localizations": {
         "ms": {
@@ -1821,6 +1933,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "演示账号"
+          }
+        }
+      }
+    },
+    "Deposit": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deposit"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保证金"
+          }
+        }
+      }
+    },
+    "Deposit of %@ already frozen for this auction.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deposit %@ telah dibekukan untuk bidaan ini."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本场竞标已冻结保证金 %@。"
           }
         }
       }
@@ -2525,6 +2669,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "车头照"
+          }
+        }
+      }
+    },
+    "Frozen Deposits": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deposit Dibekukan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冻结中的保证金"
           }
         }
       }
@@ -4721,6 +4881,38 @@
         }
       }
     },
+    "People who sign up with this code become agents and get their own agent ID.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengguna yang mendaftar dengan kod ini menjadi ejen dan mendapat ID ejen sendiri."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用此邀请码注册的用户将成为代理，并获得自己的代理 ID。"
+          }
+        }
+      }
+    },
+    "People who sign up with this code become customers.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengguna yang mendaftar dengan kod ini menjadi pelanggan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用此邀请码注册的用户将成为客户。"
+          }
+        }
+      }
+    },
     "Phone": {
       "localizations": {
         "ms": {
@@ -5693,6 +5885,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "已拒绝"
+          }
+        }
+      }
+    },
+    "Released": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dilepaskan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解冻"
           }
         }
       }
@@ -7633,6 +7841,22 @@
         }
       }
     },
+    "Won · Order Pending": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menang · Pesanan Belum Selesai"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已中标 · 待完成订单"
+          }
+        }
+      }
+    },
     "You": {
       "localizations": {
         "ms": {
@@ -7661,6 +7885,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "您已得标"
+          }
+        }
+      }
+    },
+    "You need at least %@ available in your wallet as a deposit to bid.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda perlu sekurang-kurangnya %@ baki tersedia dalam dompet sebagai deposit untuk membida."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "钱包可用余额需至少 %@ 作为保证金才可出价。"
           }
         }
       }

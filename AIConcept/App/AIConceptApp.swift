@@ -52,7 +52,7 @@ struct AIConceptApp: App {
 
 /// Screenshots: `-demoPage wallet` opens one page directly.
 private enum DemoPage: String {
-    case profile, wallet, transactions, transaction, notifications, bids, signIn, register, prizeEditor, participants, orders, inviteCodes, result, keepOrder, completedOrder, invoice
+    case profile, wallet, transactions, transaction, notifications, bids, signIn, register, prizeEditor, participants, orders, inviteCodes, result, keepOrder, completedOrder, invoice, legal, legalDoc, consent
 
     @MainActor @ViewBuilder
     func view(store: AppStore) -> some View {
@@ -108,6 +108,9 @@ private enum DemoPage: String {
                 }
                 .background(Color.gray.opacity(0.2))
             }
+        case .legal: LegalCenterView()
+        case .legalDoc: LegalDocumentView(doc: .terms)
+        case .consent: ConsentSheet(groups: ConsentGroup.account(for: .agent), dismissible: false) {}
         case .signIn, .register, .result: EmptyView()
         }
     }

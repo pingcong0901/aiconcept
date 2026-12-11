@@ -39,6 +39,7 @@ struct MainTabView: View {
         }
         .animation(.snappy, value: store.role)
         .resultNotices()
+        .accountConsentGate()
     }
 }
 

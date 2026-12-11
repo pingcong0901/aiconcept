@@ -19,6 +19,10 @@ final class AppStore {
 
     var currentUser: AppUser?
 
+    /// Legal consents: username → "doc@version" → time agreed (policy 20.1 record).
+    var consentLog: [String: [String: Date]] =
+        (UserDefaults.standard.dictionary(forKey: "consentLog") as? [String: [String: Date]]) ?? [:]
+
     // UI routing shared across tabs
     var selectedTab: AppTab = .home
     var marketPath: [MarketRoute] = []
@@ -118,7 +122,13 @@ final class AppStore {
         user.phoneCountry = country
         user.walletID = WalletID.make()
         users.append(user)
+        recordConsent(ConsentGroup.account(for: user.role), username: user.username)
         withAnimation(.snappy) { currentUser = user }
+    }
+
+    func isAgentInviteCode(_ code: String) -> Bool {
+        let code = code.trimmingCharacters(in: .whitespaces).uppercased()
+        return !code.isEmpty && users.contains { $0.agentInviteCode?.uppercased() == code }
     }
 
     func signOut() {
@@ -209,6 +219,38 @@ final class AppStore {
     }
 
     func user(_ id: UUID) -> AppUser? { users.first { $0.id == id } }
+
+    // MARK: Legal consents
+
+    private static func consentKey(_ doc: LegalDoc) -> String { "\(doc.rawValue)@\(LegalDoc.version)" }
+
+    func consentDate(_ doc: LegalDoc) -> Date? {
+        guard let user = currentUser else { return nil }
+        return consentLog[user.username.lowercased()]?[Self.consentKey(doc)]
+    }
+
+    func hasAccepted(_ groups: [ConsentGroup]) -> Bool {
+        groups.allSatisfy { $0.documents.allSatisfy { consentDate($0) != nil } }
+    }
+
+    func recordConsent(_ groups: [ConsentGroup], username: String? = nil) {
+        guard let name = (username ?? currentUser?.username)?.lowercased() else { return }
+        var log = consentLog[name] ?? [:]
+        for doc in groups.flatMap(\.documents) { log[Self.consentKey(doc)] = .now }
+        consentLog[name] = log
+        UserDefaults.standard.set(consentLog, forKey: "consentLog")
+    }
+
+    /// The account consents the signed-in user still has to give.
+    var missingAccountConsents: [ConsentGroup] {
+        guard let user = currentUser else { return [] }
+        return ConsentGroup.account(for: user.role).filter { !hasAccepted([$0]) }
+    }
+
+    /// Runs `action` now if already agreed, otherwise asks first.
+    func withConsent(_ groups: [ConsentGroup], request: inout ConsentRequest?, action: @escaping () -> Void) {
+        if hasAccepted(groups) { action() } else { request = ConsentRequest(groups: groups, action: action) }
+    }
 
     /// WhatsApp opener sent by admin / agent to a customer about an order.
     func staffWhatsAppURL(to phone: String, orderNumber: String?) -> URL? {

@@ -71,4 +71,9 @@ for r in auctionWon auctionLost prizeWon prizeLost; do
 done
 shot "admin-completed-order" light zh-Hans admin records "" "" completedOrder
 shot "invoice" light zh-Hans admin records "" "" invoice
+shot "legal-list" light zh-Hans customer me "" "" legal
+shot "legal-doc" light zh-Hans customer me "" "" legalDoc
+shot "legal-doc-en" light en customer me "" "" legalDoc
+shot "legal-doc-ms" light ms customer me "" "" legalDoc
+shot "legal-consent" light zh-Hans customer me "" "" consent
 shot "splash" light zh-Hans guest home "" "" "" -demoSplashHold YES

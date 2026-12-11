@@ -166,10 +166,7 @@ struct ApplicationFormView: View {
             .premiumRows()
 
             Section {
-                Toggle(isOn: $consent) {
-                    Text("I have read and agree to the Privacy Policy and Terms & Conditions.")
-                        .font(.subheadline)
-                }
+                ConsentCheckbox(group: .form(kind), isOn: $consent)
             } footer: {
                 Text("We collect your name, contact details and this form only to process your application and contact you about it. Your details are never shown publicly.")
             }
@@ -210,6 +207,7 @@ struct ApplicationFormView: View {
     }
 
     private func submit() {
+        store.recordConsent([.form(kind)])
         let application = PlateApplication(
             id: UUID(),
             kind: kind,

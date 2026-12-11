@@ -481,6 +481,54 @@
         }
       }
     },
+    "Agree": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setuju"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同意"
+          }
+        }
+      }
+    },
+    "Agree and Continue": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setuju dan Teruskan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同意并继续"
+          }
+        }
+      }
+    },
+    "Agreed on %@": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dipersetujui pada %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已于 %@ 同意"
+          }
+        }
+      }
+    },
     "All": {
       "localizations": {
         "ms": {
@@ -2929,6 +2977,22 @@
         }
       }
     },
+    "I have read and agree to %@": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saya telah membaca dan bersetuju dengan %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我已阅读并同意%@"
+          }
+        }
+      }
+    },
     "I have read and agree to the Privacy Policy and Terms & Conditions.": {
       "localizations": {
         "ms": {
@@ -3517,6 +3581,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "左侧照"
+          }
+        }
+      }
+    },
+    "Legal & Policies": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokumen Undang-undang & Polisi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "法律文件与政策"
           }
         }
       }
@@ -4577,6 +4657,22 @@
         }
       }
     },
+    "Notes & Appendices": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nota & Lampiran"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "说明与附录"
+          }
+        }
+      }
+    },
     "Nothing Here": {
       "localizations": {
         "ms": {
@@ -4621,6 +4717,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "好的"
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak dipilih"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未勾选"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dipilih"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已勾选"
           }
         }
       }
@@ -5393,6 +5521,22 @@
         }
       }
     },
+    "Please Read and Agree": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sila Baca dan Bersetuju"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请阅读并同意"
+          }
+        }
+      }
+    },
     "Please enter a valid email address.": {
       "localizations": {
         "ms": {
@@ -5437,6 +5581,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "请先登录再出价。"
+          }
+        }
+      }
+    },
+    "Policies & Agreements": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polisi & Perjanjian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "政策与协议"
           }
         }
       }
@@ -6961,6 +7121,22 @@
         }
       }
     },
+    "Tap a document's name to read it in full. Your agreement and its time are recorded.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ketik nama dokumen untuk membaca sepenuhnya. Persetujuan anda dan masanya akan direkodkan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击文件名称可阅读完整内容。您的同意及同意时间将被记录。"
+          }
+        }
+      }
+    },
     "Tell Us About Yourself": {
       "localizations": {
         "ms": {
@@ -7597,6 +7773,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "版本"
+          }
+        }
+      }
+    },
+    "Version %@": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versi %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %@"
           }
         }
       }

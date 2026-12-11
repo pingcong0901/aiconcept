@@ -8,6 +8,7 @@ struct PrizePoolView: View {
     @State private var copied = false
     @State private var joinError: LocalizedStringKey?
     @State private var isEditing = false
+    @State private var consent: ConsentRequest?
 
     var body: some View {
         Group {
@@ -22,6 +23,7 @@ struct PrizePoolView: View {
             }
         }
         .navigationDestination(isPresented: $isEditing) { PrizePoolEditorView() }
+        .consentSheet($consent)
         .alert(Text("Unable to Join"), isPresented: Binding(get: { joinError != nil }, set: { if !$0 { joinError = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -204,20 +206,24 @@ struct PrizePoolView: View {
         } else {
             Button {
                 guard store.requireSignIn() else { return }
-                do {
-                    let entry = try store.joinPrizePool(at: now)
-                    withAnimation(.snappy) { joinedEntry = entry }
-                } catch PrizePoolError.insufficientBalance(let fee) {
-                    joinError = "You need at least \(fee.ringgit) in your wallet to join. Please top up first."
-                } catch PrizePoolError.full {
-                    joinError = "This prize pool is full."
-                } catch {
-                    joinError = "Joining has closed."
-                }
+                store.withConsent([.prize], request: &consent) { join(at: now) }
             } label: {
                 Text("Join Now · \(pool.entryFee.ringgit)")
             }
             .buttonStyle(.capsulePrimary)
+        }
+    }
+
+    private func join(at now: Date) {
+        do {
+            let entry = try store.joinPrizePool(at: now)
+            withAnimation(.snappy) { joinedEntry = entry }
+        } catch PrizePoolError.insufficientBalance(let fee) {
+            joinError = "You need at least \(fee.ringgit) in your wallet to join. Please top up first."
+        } catch PrizePoolError.full {
+            joinError = "This prize pool is full."
+        } catch {
+            joinError = "Joining has closed."
         }
     }
 }

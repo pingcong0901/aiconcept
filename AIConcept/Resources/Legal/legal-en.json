@@ -1,0 +1,3192 @@
+{
+"language": "en",
+"documents": [
+{
+"id": "notes",
+"title": "Document Use and Important Notes",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"AI CONCEPT",
+true
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"PLATFORM LEGAL DOCUMENTS AND POLICY COMPENDIUM",
+true
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"English Version · Customer Review Draft",
+false
+]
+]
+},
+{
+"t": "table",
+"rows": [
+[
+"Platform Name",
+"AI Concept"
+],
+[
+"Platform Operator",
+"AI Concept Auto Sdn Bhd"
+],
+[
+"Company Registration No.",
+"[TO BE PROVIDED: SSM Registration No.]"
+],
+[
+"Registered / Business Address",
+"[TO BE PROVIDED]"
+],
+[
+"Document Version / Date",
+"English Review Draft · 11 December 2026"
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"IMPORTANT: This document is a draft for customer review and product configuration. It is not legal advice and does not confirm that any business activity has obtained a licence, approval or regulatory exemption.",
+true
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"This compendium has been prepared based on the AI Concept APP screenshots and business information provided to date. It is intended for review of the proposed rules, rights, responsibilities and processes applicable to the three platform roles: Customers, Agents and Administrators.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"The platform operator is AI Concept Auto Sdn Bhd (the “Platform” or “Platform Operator”). STELLAR TECH STUDIO is an independent software development and technical support service provider only. It is not the platform operator, plate-number seller, buyer, agent, custodian of user funds, payment service provider, prize-draw organiser or provider of plate safekeeping services. Its responsibilities are governed by the separate technical services agreement with the Platform and applicable law.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Items marked [TO BE CONFIRMED] must be completed or commercially decided by the Platform Operator. Features marked [DO NOT ENABLE UNTIL LEGAL REVIEW] must not be made available to the public, receive payments or be operated until a Malaysian practising lawyer has provided written advice on the actual business model and all applicable licences, approvals or legal conditions have been satisfied.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform must not rely on a user's acceptance of this document to exclude any liability that cannot lawfully be excluded. If any provision conflicts with mandatory Malaysian law, statutory consumer rights or regulatory requirements, the applicable law shall prevail.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "Company and Contact Details Required Before Launch"
+},
+{
+"t": "li",
+"s": [
+[
+"SSM company registration number: [TO BE CONFIRMED]",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Registered office and business address: [TO BE CONFIRMED]",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Official customer service WhatsApp: [TO BE CONFIRMED]",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Official customer service email: [TO BE CONFIRMED]",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Official website and complaint channel: [TO BE CONFIRMED]",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Privacy / data protection contact and Data Protection Officer (if legally required): [TO BE CONFIRMED]",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Payment institution's legal name, regulatory status and terms link (if Version B is selected): [TO BE CONFIRMED]",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Platform fee schedule, commission schedule, refund timelines, withdrawal fees and auction payment deadline: [TO BE CONFIRMED]",
+false
+]
+]
+}
+]
+},
+{
+"id": "terms",
+"title": "1. Platform Terms and Conditions",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"Effective Date: [TO BE CONFIRMED]    Last Updated: 11 December 2026 (Review Draft)",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.1 Contracting Parties and Scope"
+},
+{
+"t": "p",
+"s": [
+[
+"These Terms and Conditions (the “Terms”) are entered into between AI Concept Auto Sdn Bhd and any individual or entity that accesses, registers for or uses the AI Concept APP, website or related services (the “User”). These Terms apply to all platform users. The internal employment, appointment and authority of Administrators are additionally governed by the Platform's internal policies and authorisation documents.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.2 Acceptance of Terms"
+},
+{
+"t": "p",
+"s": [
+[
+"By registering an account, clicking “I Agree”, topping up funds, listing a number plate, participating in an auction, submitting a purchase request or otherwise using the Platform, the User confirms that they have read and accepted these Terms and the specific policies applicable to the relevant feature. If the User does not agree, they must stop registering for or using the Platform. The Platform should display the applicable terms in a form that can be saved and accessed before the User gives legally significant consent.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.3 Three Platform Roles"
+},
+{
+"t": "li",
+"s": [
+[
+"Customer: A User who browses, purchases, sells, consigns, participates in auctions or uses other services made available by the Platform.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Agent: A promotional or referral person approved to join through a valid Administrator invitation code. An invitation code is only a channel for application or onboarding. It does not automatically authorise the Agent to sign contracts, collect money, promise prices, amend rules or bind the Platform.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Administrator: A person authorised by the Platform Operator to manage the Platform, review information, process orders, provide customer service and maintain system operations. Administrators must act within their authority. The Platform should retain records of important administrative actions.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.4 Nature of Platform Services"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform may provide number plate information display, user submissions, transaction matching, sale and consignment applications, purchase applications, auction tools, orders and notifications, wallet interfaces and other features released from time to time. The actual services are determined by the features made available in the APP, order pages and specific policies. Depending on the relevant business, the Platform may act as an information platform, matching service provider, transaction-process administrator or in another capacity. The actual role, contracting party, payment recipient and responsibilities for each transaction must be clearly identified on the relevant confirmation page or specific agreement and must not be replaced by this general description.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.5 User Eligibility"
+},
+{
+"t": "p",
+"s": [
+[
+"A User must have legal capacity to enter into a binding contract and meet the minimum age required by applicable law. Minors must not use payment, auction or transaction features unless the required legal representative consent has been obtained and all legal requirements are met. The Platform may request identity, address, contact, company and other reasonably necessary verification information.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.6 User Information and Representations"
+},
+{
+"t": "p",
+"s": [
+[
+"The User warrants that all names, contact details, identity information, company information, vehicle information, number plate details, photographs, documents and payment information provided are true, accurate, complete, valid and up to date. The User must not impersonate another person, upload forged or unauthorised documents, or conceal material facts affecting the legality of a transaction. The User must promptly update any changed information.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.7 Order of Precedence"
+},
+{
+"t": "p",
+"s": [
+[
+"These Terms apply together with any transaction page, auction rules, wallet rules, seller agreement, consignment agreement, agent agreement or other specific agreement. In the event of a conflict, the specific agreement governing the relevant service takes precedence for that service, subject always to mandatory law.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.8 Amendments"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform may update these Terms due to business, technical, security or legal changes. Material changes should be notified through APP notifications, email or another reasonable channel, with the effective date stated. Where applicable law or these Terms require renewed consent, the Platform must obtain the User's confirmation before continuing to provide the affected feature. A User who does not accept an amendment may stop using the relevant service and request account closure and handling of undisputed balances in accordance with applicable policies.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.9 Electronic Notices and Records"
+},
+{
+"t": "p",
+"s": [
+[
+"The User agrees that the Platform may send order, payment, security, service and policy notices through APP notifications, the registered email address, SMS, WhatsApp (where selected by or provided by the User) or other reasonable electronic means. The User must keep contact details active and check them regularly. To the extent permitted by law, electronic records, system timestamps, transaction references and user confirmations may be used as transaction records and evidence in dispute handling.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.10 Service Availability"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform may suspend or restrict all or part of its services due to maintenance, upgrades, network interruptions, third-party service failures, regulatory requirements, security risks or force majeure events. The Platform will notify Users where reasonably practicable and take appropriate measures. The Platform does not warrant that the services will always be uninterrupted, error-free or compatible with every device.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.11 No Professional Advice"
+},
+{
+"t": "p",
+"s": [
+[
+"Number plate information, valuations, market information, promotional content and general explanations displayed by the Platform do not constitute legal, tax, financial, investment or official JPJ advice. Users must independently verify transaction eligibility and the legal status of vehicles and number plates, and obtain professional advice where necessary.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.12 Limitation of Liability"
+},
+{
+"t": "p",
+"s": [
+[
+"To the maximum extent permitted by applicable law, the Platform is not liable for losses arising from false information supplied by Users, private transactions conducted outside the Platform's process, failures of third-party payment or communication providers, User devices or networks, or events beyond the Platform's reasonable control. This clause does not exclude liability that the Platform cannot lawfully exclude, including liability for fraud, wilful misconduct or liability that applicable law expressly prohibits from being limited.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.13 Governing Law"
+},
+{
+"t": "p",
+"s": [
+[
+"These Terms are governed by the laws of Malaysia. The parties should first attempt to resolve disputes through the complaint and dispute-handling process in this compendium. If a dispute cannot be resolved, either party may commence proceedings before a court of competent jurisdiction in Malaysia or a legally established dispute-resolution body. Statutory consumer rights are not restricted by these Terms.",
+false
+]
+]
+}
+]
+},
+{
+"id": "privacy",
+"title": "2. Privacy Policy and Personal Data Protection Notice",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"Data Controller / Platform Operator: AI Concept Auto Sdn Bhd. The company number, address and privacy contact details are to be completed on the cover page.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.1 Purpose"
+},
+{
+"t": "p",
+"s": [
+[
+"This Policy explains how the Platform collects, uses, discloses, retains, protects and processes Users' personal data. The Platform must handle personal data in accordance with Malaysia's Personal Data Protection Act 2010 (Act 709), applicable amendments, regulations, standards and guidelines.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.2 Categories of Data That May Be Collected"
+},
+{
+"t": "li",
+"s": [
+[
+"Identity and account data: name, username, User ID, profile image, date of birth (if collected), identity card / passport information and verification results.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Contact details: telephone number, country code, email address, mailing address and communication channels selected by the User.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Vehicle and number plate data: number plate number, vehicle information, front / rear / left-side / right-side photographs, vehicle registration card, road tax, insurance documents and supporting evidence.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Transaction data: listings, consignments, purchases, auctions, orders, quotations, bids, completed transactions, cancellations, complaints and customer service communications.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Financial data: top-ups, refund requests, payment status, transaction histories, deposit holds / releases, payment references and necessary bank account details. In principle, the Platform should not independently collect or store full card passwords, CVVs or online banking login credentials.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Agent data: invitation codes, referral relationships, approval status, commission calculations and settlement records.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Technical data: IP address, device model, operating system, APP version, logs, error reports, login times and security incident records.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Other information voluntarily provided by Users and information the Platform is legally permitted or required to collect.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.3 Purposes of Collection"
+},
+{
+"t": "li",
+"s": [
+[
+"To create, verify and manage User accounts;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"To process number plate listings, consignments, purchases, auctions and related orders;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"To process payments, refunds, deposit holds / releases and account reconciliations;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"To verify sellers, number plates, vehicles and transaction information and prevent fraud, impersonation and unlawful activity;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"To handle customer service, complaints, disputes, appeals and User requests;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"To manage Agent invitation codes, referral relationships and commissions, where applicable;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"To send transaction, security, service and policy notices;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"To maintain the Platform, improve features, troubleshoot faults and protect system security;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"To comply with laws, court orders, regulatory requirements and lawful law-enforcement requests;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"To conduct marketing and service analytics where appropriate consent has been obtained or the law permits.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.4 Legal Basis and Consent"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform will obtain User consent where required by applicable law, or process data on the basis of contractual performance, legal obligations, legitimate interests or another applicable legal basis. Separate choices should be provided for non-essential marketing, certain sensitive personal data or processing activities for which separate consent is legally required. Users may request withdrawal of consent or restriction of processing under applicable law and this Policy, but withdrawal may affect the availability of related features.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.5 Disclosure and Recipients"
+},
+{
+"t": "p",
+"s": [
+[
+"Where necessary and lawful, the Platform may disclose data to the following categories of recipients: payment institutions and banks; identity verification and anti-fraud providers; cloud and software service providers; customer service and communications providers; legal, audit and professional advisers; transaction counterparties (only to the extent necessary to complete a transaction or as legally required); government departments; JPJ; and other authorities legally entitled to receive the information. The Platform should take reasonable steps to ensure service providers process data only for authorised purposes and are subject to appropriate confidentiality and security obligations.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.6 Technical Service Provider Role of STELLAR TECH STUDIO"
+},
+{
+"t": "p",
+"s": [
+[
+"STELLAR TECH STUDIO is an independent software development and technical support provider to the Platform. If it accesses personal data to provide maintenance, troubleshooting, hosting or technical support, it must do so only under the written instructions of AI Concept Auto Sdn Bhd, with necessary access permissions and within the scope of a data processing agreement between the parties. It must not use the data for its own marketing, sale, sharing or unrelated purposes. The Platform remains responsible for fulfilling its legal obligations based on the actual data-processing arrangements.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.7 Cross-Border Transfers"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform may use cloud, communication, analytics or technical services located outside Malaysia. If personal data is transferred overseas, the Platform must assess the level of protection in the recipient jurisdiction, applicable exceptions or safeguards in accordance with the applicable PDPA cross-border transfer requirements and regulatory guidance, and notify Users or obtain consent where legally required. Specific providers, countries and safeguards: [TO BE CONFIRMED AND INCLUDED IN THE DATA PROCESSING REGISTER].",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.8 Retention Period"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform retains personal data only for as long as necessary to fulfil the purposes for which it was collected, perform contracts, meet legal and regulatory retention obligations, handle disputes or protect legitimate interests. Electronic trade platform providers and transaction records may be legally required to be retained for at least three years; retention periods for other data must be determined separately by data category and applicable law. After the retention period expires, the Platform will take reasonable steps to delete, destroy or anonymise the data unless continued retention is permitted or required by law.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.9 Security Measures"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform should implement reasonable technical and organisational measures based on the sensitivity and risks of the data. Measures may include access controls, authentication, encryption or transmission protection, backups, log audits, employee confidentiality obligations, vendor management and security incident response. No security measure can guarantee absolute security.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.10 Data Breaches"
+},
+{
+"t": "p",
+"s": [
+[
+"If a personal data breach occurs or is suspected, the Platform must activate its incident response process, investigate the scope and impact, contain and remediate the incident, and make required notifications to the Personal Data Protection Commissioner and affected individuals within the periods required by applicable law and regulatory guidance.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.11 User Rights"
+},
+{
+"t": "p",
+"s": [
+[
+"Subject to applicable law, Users may request access, correction, updates, withdrawal of consent, restriction of processing, data portability (where applicable) or other statutory rights. The Platform may verify the User's identity and will handle requests in accordance with the law. Requests may be submitted to [PRIVACY CONTACT EMAIL TO BE PROVIDED].",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.12 Minors"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform is not specifically designed for minors. Minors are discouraged from registering or participating in payments, auctions and transactions. If the Platform discovers that a minor's data has been collected without appropriate authorisation, it will assess the matter and take appropriate action under applicable law.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.13 Policy Updates"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform may update this Policy due to legal, technical or business changes and will notify Users as required by applicable law.",
+false
+]
+]
+}
+]
+},
+{
+"id": "cookies",
+"title": "3. Cookies, Device and Tracking Technologies Policy",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"The Platform may use cookies, local storage, SDKs, pixels, logs and similar technologies to maintain login sessions, remember language preferences, protect security, analyse usage and improve services.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Essential technologies: Used for account login, session security, shopping / auction processes and fraud prevention. Disabling them may prevent some features from working properly.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Preference technologies: Used to remember language, region, interface and User settings.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Analytics technologies: Help the Platform understand page usage, errors and performance. Non-essential tracking must be handled in accordance with applicable law and the Platform's consent-management mechanism.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Marketing technologies: If the Platform uses advertising or cross-site tracking in the future, it must provide notices and choices where required by applicable law.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Users may manage certain cookies through device or browser settings, but disabling essential technologies may affect the services. Specific third-party SDKs, analytics providers and retention periods: [TO BE CONFIRMED]. This Policy applies together with the Privacy Policy.",
+false
+]
+]
+}
+]
+},
+{
+"id": "account",
+"title": "4. User Account and Identity Verification Policy",
+"blocks": [
+{
+"t": "h",
+"x": "4.1 Registration and Account Security"
+},
+{
+"t": "p",
+"s": [
+[
+"In principle, each User must create an account using genuine and verifiable personal or business information. The Platform may require verification of telephone number, email, identity documents, address or other reasonable information. Users must safeguard passwords, verification codes and devices and must not share accounts with others.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "4.2 Account Uniqueness and No Impersonation"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform may restrict duplicate, false, bulk or abnormal accounts. Users must not transfer, rent, sell or lend accounts without the Platform's written approval. Users must immediately report unauthorised logins or suspected account compromise.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "4.3 Identity and Transaction Reviews"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform may request additional information, repeat verification or conduct manual reviews during account opening, listing, auction, purchase, refund, withdrawal or when abnormal activity is detected. A review does not constitute an absolute guarantee by the Platform of the User's ownership, the legality of a number plate or the outcome of a transaction.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "4.4 Contact Details and Passwords"
+},
+{
+"t": "p",
+"s": [
+[
+"Users must maintain valid telephone numbers and email addresses. Password resets must be completed through the Platform's designated security process. Platform personnel will not ask Users to disclose their full passwords or one-time verification codes.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "4.5 Changes to Account Information"
+},
+{
+"t": "p",
+"s": [
+[
+"Users may update personal information through the features available in the APP. The Platform may request additional evidence for material changes involving names, identity, telephone numbers, bank accounts or transaction ownership.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "4.6 Failed Verification"
+},
+{
+"t": "p",
+"s": [
+[
+"If a User fails to provide reasonable verification information, the Platform may suspend relevant transaction features, reject listings or auction participation, temporarily hold disputed funds or terminate the account to the extent permitted by law. The Platform should explain the reason and provide an appeal channel where possible, except for anti-fraud or law-enforcement information that must not legally be disclosed.",
+false
+]
+]
+}
+]
+},
+{
+"id": "marketplace",
+"title": "5. Marketplace and Platform Transaction Policy",
+"blocks": [
+{
+"t": "h",
+"x": "5.1 Marketplace Information"
+},
+{
+"t": "p",
+"s": [
+[
+"Number plate numbers, prices, images, seller information, status and descriptions displayed in the Marketplace may be provided by the Platform, sellers or other authorised information sources. The Platform will take reasonable review measures according to its role and applicable law, but Users must still verify material information before transacting.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "5.2 Types of Number Plate Transactions"
+},
+{
+"t": "li",
+"s": [
+[
+"Sale: A seller submits number plate information and an expected sale price for Platform review and listing through the approved process.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Consignment: A seller authorises the Platform, under a separate consignment agreement, to assist with promotion, enquiries or transaction matching.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Purchase: A buyer browses number plates and submits a purchase request or order through the APP.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Auction: A User pays a deposit and submits bids under the specific auction terms.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Safekeeping: A User applies to place a relevant number plate, vehicle or document with the Platform or a designated party for safekeeping and receives corresponding funds. This business is subject to confirmation of its legal and commercial model and is not a Platform commitment before it is opened.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "5.3 Prices and Fees"
+},
+{
+"t": "p",
+"s": [
+[
+"All prices are the amounts displayed on the transaction confirmation page and accepted by the User. The current screenshots show a listing fee of RM30. Final fees, taxes, service charges, commissions, payment fees and other charges may only be collected after they are clearly disclosed by the Platform in the fee schedule and transaction confirmation page. The Platform must not arbitrarily add fees retrospectively if they were not published or confirmed.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "5.4 Formation of Orders"
+},
+{
+"t": "p",
+"s": [
+[
+"Unless expressly stated on the relevant page, an expression of interest, price enquiry or purchase request does not necessarily constitute an accepted order. The time an order is formed, contracting party, payment obligation, cancellation conditions and delivery / transfer steps are governed by the order confirmation page and applicable specific agreement.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "5.5 Number Plate Eligibility and Official Procedures"
+},
+{
+"t": "p",
+"s": [
+[
+"Any number plate displayed or transacted on the Platform must be allocated, registered, transferred or otherwise processed in accordance with applicable JPJ requirements and law. Payment, a successful auction or an order status on the Platform does not mean that JPJ has approved or completed a number plate / vehicle registration transfer. Users must not treat Platform orders or confirmations as official JPJ documents.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "5.6 Transaction Verification"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform may request registration information, authorisation letters, vehicle documents and other evidence from sellers and may verify them with relevant authorities or service providers. The Platform may reject listings with incomplete information, unclear ownership, suspected forgery, seizure, restrictions or potential illegality.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "5.7 Delisting and Transaction Suspension"
+},
+{
+"t": "p",
+"s": [
+[
+"If incorrect information, a dispute, suspected fraud, legal restriction, regulatory requirement or security risk is identified, the Platform may suspend, hide or delist the relevant listing and notify affected Users.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "5.8 Platform Matching and Relationship Between Parties"
+},
+{
+"t": "p",
+"s": [
+[
+"Whether the Platform is a party to a transaction contract must be stated on each transaction page. If the Platform only provides matching services, buyers and sellers remain responsible for their contractual obligations concerning ownership, price, delivery and official transfer procedures. If the Platform acts directly as buyer, seller or contracting payment recipient, it assumes the corresponding responsibilities under the relevant transaction documents.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "5.9 Misleading Listings Prohibited"
+},
+{
+"t": "p",
+"s": [
+[
+"Sellers must not publish false prices, fictitious number plates, exaggerated ownership claims, conceal restrictions or make promises they cannot substantiate. The Platform may require correction or removal of inaccurate advertisements.",
+false
+]
+]
+}
+]
+},
+{
+"id": "buyer",
+"title": "6. Buyer Rules and Purchase Agreement",
+"blocks": [
+{
+"t": "h",
+"x": "6.1 Buyer Confirmation"
+},
+{
+"t": "p",
+"s": [
+[
+"Before placing an order, the buyer must check the number plate number, price, seller or transaction party, fees, payment deadline, refund conditions, legal status of the number plate and official transfer requirements. By submitting an order, the buyer confirms their intention to transact on the conditions stated on the order page.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "6.2 Payment Obligations"
+},
+{
+"t": "p",
+"s": [
+[
+"The buyer must pay through the payment methods designated by the Platform within the period stated in the order. Payment deadline: [TO BE CONFIRMED]. Unless otherwise stated on the order page, a payment screenshot or a transfer made independently does not prove that the Platform has received the funds. The confirmed receipt status of the Platform or payment institution shall apply.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "6.3 Buyer Information and Cooperation"
+},
+{
+"t": "p",
+"s": [
+[
+"The buyer must provide accurate information required to complete the transaction, identity verification and JPJ procedures, and must sign documents, attend verification or complete official procedures on time. The buyer may bear the consequences under the order and applicable law if failure to cooperate causes delay or failure.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "6.4 Completion of Transaction"
+},
+{
+"t": "p",
+"s": [
+[
+"Whether a transaction is completed depends on the payment, document delivery and applicable official registration / transfer steps specified in the order. Payment alone, auction eligibility or receipt of a system notification does not automatically transfer legal rights to a number plate.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "6.5 Buyer Default"
+},
+{
+"t": "p",
+"s": [
+[
+"If a buyer pays late, provides false information, refuses to perform an accepted order or circumvents the Platform's transaction process, the Platform may suspend the order, restrict the account, deal with the deposit or recover losses legally recoverable under rules published in advance. Any deduction, forfeiture or penalty must have a clear contractual basis, be disclosed in advance and comply with applicable law.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "6.6 Buyer Inspection and Complaints"
+},
+{
+"t": "p",
+"s": [
+[
+"If the buyer discovers inconsistencies in number plate information, seller representations or transaction documents, the buyer should promptly submit the order number, evidence and specific request through the Platform's complaint channel. Statutory consumer rights are not affected by this Agreement.",
+false
+]
+]
+}
+]
+},
+{
+"id": "seller",
+"title": "7. Seller and Number Plate Listing Rules",
+"blocks": [
+{
+"t": "h",
+"x": "7.1 Listing Eligibility"
+},
+{
+"t": "p",
+"s": [
+[
+"A seller must be the lawful owner of the number plate / vehicle or hold valid authorisation sufficient to list, sell or consign it. The Platform may request identity documents, vehicle registration documents, proof of acquisition of the number plate, authorisation letters and other information.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "7.2 Accuracy of Information"
+},
+{
+"t": "p",
+"s": [
+[
+"The seller must ensure that the number plate number, vehicle information, price, status, images, ownership and any restrictions are true and accurate. A seller must not list a number or related right that they are not entitled to dispose of, that is stolen, seized, disputed or legally prohibited from being traded.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "7.3 Listing Fee"
+},
+{
+"t": "p",
+"s": [
+[
+"The current product screen shows a sale listing fee of RM30. Whether the fee is refundable, when it is charged, and whether it applies to consignments and relisting: [TO BE CONFIRMED]. The Platform must display the final fee and taxes before the seller confirms the listing.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "7.4 Review and Publication"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform may review documents, request additional materials, reject listings, restrict display or delist listings. A review only indicates that the Platform has completed its own process; it is not certification by a government authority of ownership or transfer eligibility.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "7.5 Price and Authority"
+},
+{
+"t": "p",
+"s": [
+[
+"The seller must provide an acceptable sale price or authorise the Platform to negotiate under the consignment agreement. Neither the Platform nor an Agent may reduce the price, promise a discount or accept other conditions on the seller's behalf without the seller's express authorisation.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "7.6 Duplicate Listings and Withdrawal"
+},
+{
+"t": "p",
+"s": [
+[
+"The same number plate must not be listed through multiple accounts or be subject to conflicting sale commitments. A seller requesting withdrawal must comply with existing order, auction and consignment obligations. Withdrawal fees and whether withdrawal is allowed after an auction begins: [TO BE CONFIRMED].",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "7.7 Completion and Delivery"
+},
+{
+"t": "p",
+"s": [
+[
+"The seller must provide original documents, sign transfer documents, cooperate with verification and complete applicable JPJ procedures as required by the order. The seller must not sell or otherwise dispose of the same number plate elsewhere before receiving Platform confirmation.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "7.8 Seller Liability"
+},
+{
+"t": "p",
+"s": [
+[
+"The seller is responsible under the contract and applicable law for losses caused by false representations, defective title, concealed restrictions, duplicate sale or failure to perform. The Platform may suspend the seller's account and related fund processing and cooperate with investigations as required by law.",
+false
+]
+]
+}
+]
+},
+{
+"id": "consign",
+"title": "8. Number Plate Consignment Agreement",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"This Agreement applies where a seller authorises AI Concept Auto Sdn Bhd to assist in displaying, promoting, handling enquiries or matching a transaction for a specified number plate on the Platform. The exact scope of services must be confirmed in each consignment order.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "8.1 Consignment Information"
+},
+{
+"t": "p",
+"s": [
+[
+"The consignor must provide their name / company name, contact details, number plate number, expected sale price, minimum acceptable price (if applicable), ownership evidence and authorisation documents. Consignment information form: [TO BE COMPLETED THROUGH THE APP FORM AND SUPPLEMENTARY AGREEMENT].",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "8.2 Scope of Authority"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform may publish information, respond to enquiries, arrange document viewing, assist with price negotiations or progress a transaction only within the scope expressly authorised by the consignor. Whether the Platform may accept an offer, sign documents or collect funds on the consignor's behalf must be separately authorised in writing for each matter. Without clear authority, the Platform has no power to make decisions on behalf of the consignor.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "8.3 Price and Fees"
+},
+{
+"t": "p",
+"s": [
+[
+"Expected sale price, minimum acceptable price, Platform service fee, completion commission, payment fees and tax treatment: [TO BE CONFIRMED]. The Platform must confirm these in writing or electronically before the consignment begins and must not unilaterally increase them afterwards.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "8.4 Documents and Accuracy"
+},
+{
+"t": "p",
+"s": [
+[
+"The consignor warrants that they are entitled to appoint the Platform and that all submitted documents are genuine, valid and not revoked. The Platform may verify documents and request additional materials. The consignor must promptly notify the Platform of any change in ownership, registration, seizure, loss or dispute.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "8.5 Buyer Communications and Offers"
+},
+{
+"t": "p",
+"s": [
+[
+"After receiving an offer, the Platform will notify the consignor in the manner authorised by the consignor. Unless expressly authorised, the Platform does not guarantee that an offer will be accepted and does not represent that the consignor has committed to sell.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "8.6 Term and Termination"
+},
+{
+"t": "p",
+"s": [
+[
+"Consignment period: [TO BE CONFIRMED]. The consignor may request termination under this Agreement, except in respect of accepted orders, auctions already commenced, third-party rights already created or matters that cannot legally be revoked. The Platform may suspend or terminate a consignment due to inaccurate information, suspected illegality or security concerns.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "8.7 Completion and Funds"
+},
+{
+"t": "p",
+"s": [
+[
+"Completion conditions, recipient of funds, settlement time, deductions and refund responsibilities must be stated in the specific consignment order. Until these matters are confirmed, this Agreement does not authorise the Platform to treat buyer funds as the Platform's own funds.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "8.8 Liability and Indemnity"
+},
+{
+"t": "p",
+"s": [
+[
+"The consignor is responsible for ownership, authority and submitted information. The Platform is responsible for the services it has actually undertaken to provide and liabilities imposed on it by law. Neither party may exclude liability that cannot legally be excluded.",
+false
+]
+]
+}
+]
+},
+{
+"id": "auction",
+"title": "9. Auction Terms and Conditions",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"These Rules apply to all number plate listings marked as auctions on the Platform. The specific auction page, starting price, bid increment, deposit, start time and end time form part of these Rules.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.1 Eligibility"
+},
+{
+"t": "p",
+"s": [
+[
+"Participants must have valid accounts and complete the identity verification required by the Platform. The Platform may set eligibility criteria, deposits and other conditions for a particular auction. Users must not use multiple accounts to circumvent restrictions or manipulate an auction.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.2 Deposit"
+},
+{
+"t": "p",
+"s": [
+[
+"A participant must pay the deposit shown on the auction page before placing a bid. Deposit amounts may differ between auctions and must be clearly displayed before participation. A deposit secures auction performance and does not constitute payment of the full number plate purchase price.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.3 Bidding"
+},
+{
+"t": "p",
+"s": [
+[
+"Participants must submit bids in accordance with the bid increments and minimum bid rules shown on the page. Only a valid bid successfully received and confirmed by the Platform server constitutes an official bid. The time displayed on a User's device, the time a request is sent over a network or a request not confirmed by the system does not constitute a valid bid.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.4 Highest Bid and Tied Bids"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform updates the highest bid according to valid bids recorded by the server and the rules published on the auction page. If bids of the same amount are received, the valid bid first successfully received and confirmed by the Platform server prevails. If the system cannot reliably determine the order, the Platform must suspend the auction and investigate and must not arbitrarily select a winner.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.5 Auction Closing"
+},
+{
+"t": "p",
+"s": [
+[
+"An auction closes automatically at the end time displayed on the page. The Platform server time applies. Whether the auction includes automatic extension in the final moments: [TO BE CONFIRMED]. If a system failure, cyberattack, data anomaly or other material event may affect fairness, the Platform may suspend, extend, cancel or reschedule the auction, record the reason and notify participants.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.6 Winning Bid Confirmation"
+},
+{
+"t": "p",
+"s": [
+[
+"After the auction ends, the system identifies the provisional highest bidder according to valid bids and the published rules. The Platform must conduct necessary transaction, identity and payment eligibility checks. A winning notification does not mean JPJ has completed the registration or transfer of the number plate.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.7 Payment Deadline for Winning Bidder"
+},
+{
+"t": "p",
+"s": [
+[
+"The winning bidder must pay the remaining purchase price and cooperate with transaction procedures within [TO BE CONFIRMED: PAYMENT PERIOD]. Late payment consequences, any grace period, substitution by the second-highest bidder and deposit consequences must be clearly published before that auction begins. Forfeiture or penalties must not be introduced retrospectively if they were not published.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.8 Deposits of Unsuccessful Bidders"
+},
+{
+"t": "p",
+"s": [
+[
+"Deposits of unsuccessful bidders should, in principle, be released / processed for refund within 24 hours after the auction ends. Actual receipt may be affected by banks, payment institutions and settlement processes. If an account security review, legal freeze, fraud investigation or funds dispute arises, the Platform may defer processing to the extent permitted by law and notify the User.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.9 Deposit of Winning Bidder"
+},
+{
+"t": "p",
+"s": [
+[
+"The winning bidder's deposit remains frozen until the order is performed and is applied, refunded or otherwise handled according to the rules published on the auction page. The specific application method and release time: [TO BE CONFIRMED].",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.10 Default and Deposit Handling"
+},
+{
+"t": "p",
+"s": [
+[
+"If the winning bidder refuses to pay, provides false information or refuses without reasonable cause to complete the transaction, the Platform may handle the deposit under default rules published in advance and compliant with law. The Platform must not arbitrarily forfeit a deposit. The basis, proportion, loss calculation and appeal channel for any deduction must be disclosed in advance.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.11 Seller Withdrawal and Platform Cancellation"
+},
+{
+"t": "p",
+"s": [
+[
+"Consequences where the seller withdraws before or during an auction, or the Platform cancels an auction due to information or legal issues, must be handled under the rules published for that auction in advance. If no rule has been stated, the guiding principles are fair treatment, return of undisputed funds and compliance with applicable law.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.12 Prohibition on Manipulation"
+},
+{
+"t": "p",
+"s": [
+[
+"False bidding, collusion, price inflation, price suppression, use of another person's account, system interference, exploitation of vulnerabilities or other conduct undermining auction fairness is prohibited. The Platform may investigate, suspend accounts, cancel abnormal bids or take other lawful measures and retain audit records.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.13 Auction Records"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform should retain auction IDs, participants, bid amounts, server timestamps, status changes, system incidents and Administrator action records for audit and dispute handling.",
+false
+]
+]
+}
+]
+},
+{
+"id": "wallet",
+"title": "10. Wallet, Top-Up and Funds Policy (Version A / Version B)",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"This section provides two mutually exclusive versions. Before launch, the Platform must select one version after legal review and publish only the version matching the actual funds structure. The Platform must not describe self-managed custody and a third-party payment account as the same arrangement.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "10.1 Common Rules"
+},
+{
+"t": "li",
+"s": [
+[
+"The wallet must separately display total balance, available balance and frozen balance. The total balance does not necessarily equal the amount immediately available for withdrawal or use.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"The minimum top-up amount is RM500. Maximum top-up amount: [TO BE CONFIRMED].",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Wallet balances may not be transferred, gifted, sold or privately exchanged between Users.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"The wallet may only be used for purposes expressly made available in the APP and legally reviewed. Current possible uses include number plate orders, auction deposits and Platform fees. Prize pool participation and safekeeping services may only be enabled after legal confirmation.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Users may apply for refunds of eligible unused top-up balances. Top-up refunds, transaction refunds, deposit releases and withdrawals are different processes.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"The Platform must not deduct, forfeit or convert User balances into Platform revenue without disclosed rules and a legal basis.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "10.2 Version A: Platform Collects and Holds User Funds Itself"
+},
+{
+"t": "p",
+"s": [
+[
+"[DO NOT ENABLE unless Malaysian legal counsel and relevant regulatory professionals confirm that the actual funds model may lawfully operate and all required licences, approvals or exemptions have been obtained.]",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Under Version A, AI Concept Auto Sdn Bhd directly receives User top-ups and manages the Platform ledger. Before launch, the Platform must determine whether this model constitutes regulated e-money issuance, payment services, customer-fund custody or another regulated activity. If licences, segregation of customer funds, trust accounts, capital requirements, redemption arrangements or other safeguards are required by law, the Platform must implement them first. This Policy does not replace regulatory authorisation.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform must clearly disclose to Users: the bank / account holder where funds are actually held; the nature of the account; whether funds are segregated; Users' legal rights to the funds; treatment if the Platform becomes insolvent or ceases business; refund and redemption procedures; the scope of fund protection; and risks that are not protected. All these details are currently [TO BE CONFIRMED].",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Under Version A, a User's balance is calculated only from funds actually received and confirmed by the Platform and the relevant transaction records. The Platform must maintain individual User ledgers, conduct regular reconciliations, monitor abnormal transactions, control access and establish procedures for resolving fund discrepancies.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "10.3 Version B: Funds Account Provided by a Licensed Payment Institution"
+},
+{
+"t": "p",
+"s": [
+[
+"[DO NOT ENABLE until a formal agreement has been signed with the payment institution and its service scope and funds arrangements have been confirmed.]",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Under Version B, the funds account or e-money is provided by [TO BE COMPLETED: PAYMENT INSTITUTION'S LEGAL NAME]. The payment institution is responsible for regulated payment / funds services within the scope of its licence and service agreement. AI Concept Auto Sdn Bhd is responsible for Platform orders, the User interface and Platform transaction records. Users must also read the payment institution's applicable terms, privacy policy and fee disclosures.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform must clearly state the payment institution's legal identity, regulatory status, customer-fund protection arrangements, refund and redemption mechanisms, complaint channel, service interruption handling and division of responsibilities. The Platform must not claim that the payment institution's licensed status means all Platform transactions or wallet functions are approved by regulators.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "10.4 Top-Ups"
+},
+{
+"t": "p",
+"s": [
+[
+"Users must top up through authorised payment methods displayed in the APP. The minimum top-up is RM500. The maximum top-up and daily / monthly limits are [TO BE CONFIRMED]. A top-up is successful only when confirmed by the Platform or payment institution. Users must not top up using another person's payment instrument, an unauthorised account or funds from an unknown source.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "10.5 Frozen Amounts"
+},
+{
+"t": "p",
+"s": [
+[
+"Balances frozen for auction deposits, pending orders, disputes or legal requirements are not available balances. Frozen amounts cannot be used for other orders, transfers or withdrawals. The reason, amount, linked order and expected release conditions should be shown in the APP records.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "10.6 No Transfers and Anti-Money Laundering"
+},
+{
+"t": "p",
+"s": [
+[
+"Users must not transfer wallet balances to other Users or buy, sell, exchange or use them for collection / payment on behalf of others. The Platform may review abnormal top-ups, frequent refunds, shared accounts, identity mismatches, unusual sources of funds or suspected fraud, and may request additional information, suspend transactions or report to competent authorities as required by law. The Platform must not arbitrarily forfeit funds merely by invoking “anti-money laundering”; restrictions must have a lawful basis and follow appropriate procedures.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "10.7 Transaction History"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform should provide an accessible transaction history showing at least the transaction date, transaction ID, transaction type, amount, currency, status, linked order or number plate, payment reference (if applicable) and relevant fees. Users should promptly report errors.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "10.8 Balance Errors and Disputes"
+},
+{
+"t": "p",
+"s": [
+[
+"If a User discovers a top-up not credited, duplicate deduction, incorrect amount or unauthorised transaction, the User should immediately submit the transaction ID and evidence through official customer service. The Platform should investigate and respond within a reasonable time. If a payment institution is involved, the Platform may refer the matter to it and assist with follow-up.",
+false
+]
+]
+}
+]
+},
+{
+"id": "refund",
+"title": "11. Refund, Withdrawal and Cancellation Policy",
+"blocks": [
+{
+"t": "h",
+"x": "11.1 Difference Between Refund and Withdrawal"
+},
+{
+"t": "p",
+"s": [
+[
+"A refund returns money due to a User because of unused top-ups, order cancellation or transaction adjustment. A withdrawal transfers an eligible withdrawable balance to a bank account held in the User's own name. These concepts must not be treated as interchangeable. The current APP button should be labelled “Refund Request” unless the Platform actually offers a withdrawal service and has confirmed it through legal review.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "11.2 Unused Top-Up Balance"
+},
+{
+"t": "p",
+"s": [
+[
+"A User may apply for the return of unused top-up balances that are not frozen, used for an accepted order or subject to another lawful deduction. Whether the refund is made to the original payment method, whether it may be transferred to the User's own bank account, the processing time and fees are [TO BE CONFIRMED]. These matters must be disclosed before top-up.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "11.3 Original Payment Method and Identity Verification"
+},
+{
+"t": "p",
+"s": [
+[
+"In principle, refunds should be made to the original payment channel to reduce fraud and money-laundering risks. If the original channel is unavailable, the Platform may, after verifying identity and account ownership, refund to an account in the User's own name in accordance with payment institution rules and applicable law. Refunds must not be made to unverified third-party accounts.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "11.4 Order Refunds"
+},
+{
+"t": "p",
+"s": [
+[
+"Refunds arising from order cancellation, seller non-performance, number plate ineligibility, duplicate payment or other circumstances are governed by the order and specific agreement. The Platform should explain the refund amount, deductions, basis and expected processing time.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "11.5 Amounts Not Immediately Refundable"
+},
+{
+"t": "p",
+"s": [
+[
+"Auction deposits that remain frozen, disputed amounts under review, amounts frozen by law or amounts already settled with the User's authorisation may not be immediately refundable. The Platform should explain the reason for the hold and the conditions for release.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "11.6 Refund Processing Time and Fees"
+},
+{
+"t": "p",
+"s": [
+[
+"Standard processing time: [TO BE CONFIRMED]. Refund fee: [TO BE CONFIRMED]. If a third-party payment institution or bank has a separate processing time, the Platform should state the estimated time on the transaction page and identify the parts outside the Platform's control.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "11.7 Rejected Refunds and Appeals"
+},
+{
+"t": "p",
+"s": [
+[
+"If a refund request is rejected, the Platform should, to the extent permitted by law, explain the reason, applicable rule and appeal channel. Internal policies must not exclude statutory consumer rights to refunds, returns or remedies.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "11.8 Withdrawals (If Enabled)"
+},
+{
+"t": "p",
+"s": [
+[
+"If the Platform enables withdrawals, it must separately disclose the definition of withdrawable balance, minimum / maximum amount, fees, processing time, account verification, reasons for rejection, withdrawal of a request and payment institution restrictions. Withdrawals may only be made to a verified account in the User's own name, unless otherwise required by law. Current withdrawal feature: [NOT CONFIRMED / NOT ENABLED].",
+false
+]
+]
+}
+]
+},
+{
+"id": "deposit",
+"title": "12. Deposits and Frozen Funds Policy",
+"blocks": [
+{
+"t": "h",
+"x": "12.1 Purpose of Deposits"
+},
+{
+"t": "p",
+"s": [
+[
+"A deposit secures a User's performance obligations in a particular auction or order. The deposit amount for each auction, payment time, whether wallet balance may be used and the entity holding the funds must be clearly displayed before participation.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "12.2 Hold and Release"
+},
+{
+"t": "p",
+"s": [
+[
+"After a deposit is successfully paid, the Platform marks the relevant amount as frozen. Deposits of unsuccessful bidders should, in principle, be processed for release within 24 hours after the auction ends; actual receipt is subject to the payment channel. Deposits of winning bidders are handled according to order performance and deduction rules.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "12.3 Deductions or Forfeiture"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform may deduct a deposit only within the scope permitted by clear rules accepted by the User in advance, a valid order and applicable law. Before deduction, the Platform should record the reason, amount, calculation, evidence and linked order, and notify the User and provide an appeal opportunity to the extent permitted by law.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "12.4 Disputed Funds"
+},
+{
+"t": "p",
+"s": [
+[
+"If there is a fraud investigation, duplicate payment, ownership dispute, court / regulatory direction or other reasonable circumstance supported by a legal basis, the Platform may temporarily restrict the disputed amount. The restriction should be limited to the relevant amount as far as possible and must not extend to all undisputed User balances without a proper basis.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "12.5 Records and Reconciliation"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform must retain complete records of deposits received, frozen, applied, released, refunded and adjusted, and ensure that wallet displays correspond with actual funds / payment institution records.",
+false
+]
+]
+}
+]
+},
+{
+"id": "agent",
+"title": "13. Agent Onboarding and Cooperation Rules",
+"blocks": [
+{
+"t": "h",
+"x": "13.1 Eligibility"
+},
+{
+"t": "p",
+"s": [
+[
+"An Agent may apply to join only through a valid Administrator invitation code. Invitation codes must not be publicly sold, transferred or misused. The Platform may review the applicant's identity, contact details, background and other reasonable information and may approve or reject the application.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "13.2 Agent Status"
+},
+{
+"t": "p",
+"s": [
+[
+"An Agent is an independent promotional / referral collaborator. Unless a separate written employment or agency agreement provides otherwise, joining the Platform does not make the Agent an employee, partner, legal agent or authorised signatory of the Platform. An Agent must not claim authority to make unauthorised commitments on behalf of the Platform.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "13.3 Code of Conduct"
+},
+{
+"t": "li",
+"s": [
+[
+"Do not make false promotions, guarantee returns, guarantee auction success or guarantee JPJ approval;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Do not privately collect money payable to the Platform or ask Users to pay into a personal account;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Do not change Platform prices, fees, refunds or transaction conditions without authority;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Do not use unapproved advertisements, trademarks, images or User information;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Do not impersonate an Administrator, government authority, JPJ or payment institution;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Do not induce Users to bypass Platform payments, falsify transactions or participate in unlawful activities;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Do not collect, retain or forward Users' identity documents, vehicle registration cards or bank information without authorisation.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "13.4 Referral Code and Attribution"
+},
+{
+"t": "p",
+"s": [
+[
+"An Agent referral code records the source of a referral. The method of confirming a referral relationship, attribution period, handling of duplicate referral conflicts and change rules are [TO BE CONFIRMED]. A referral code alone does not mean that a User has completed a transaction and does not automatically generate commission.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "13.5 Commission"
+},
+{
+"t": "p",
+"s": [
+[
+"Commission trigger, rate / amount, calculation basis, payment time, clawback for refunded orders, tax responsibility and dispute handling are [TO BE CONFIRMED]. The Platform must provide a commission schedule and written rules before an Agent begins promotion. Unpublished commissions must not be imposed retrospectively or used to unilaterally change commission rights already accrued.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "13.6 Suspension and Termination of Agents"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform may suspend or terminate an Agent's status for false promotion, fraud, unauthorised collection of funds, data disclosure, damage to the Platform's reputation or breach of these Rules. Earned but unsettled commissions must be calculated according to the contract, evidence and applicable law and must not be arbitrarily forfeited.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "13.7 Non-Exclusivity and Conflicts of Interest"
+},
+{
+"t": "p",
+"s": [
+[
+"Unless otherwise agreed in writing, an Agent must not claim exclusive rights over a particular territory or customer. An Agent must disclose any conflict of interest that may affect the impartiality of a referral.",
+false
+]
+]
+}
+]
+},
+{
+"id": "prize",
+"title": "14. Prize Pool and Paid Draw Rules",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"[DO NOT ENABLE UNTIL LEGAL REVIEW. This section does not confirm that the proposed activity is lawful. No payment or draw may be opened before written legal advice and any required approval are obtained.]",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.1 Nature of Activity and Conditions for Launch"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform proposes paid participation, with each User permitted to participate only once in each prize pool, and a system draw triggered when the participant cap is reached or the activity period expires. This model may involve a public lottery, gaming or another regulated activity. Before launch, a Malaysian practising lawyer must provide a written legal assessment of the complete mechanism and confirm the required licences, approvals or lawful basis. If lawful operation cannot be confirmed, the activity must not be launched.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.2 Mandatory Disclosures on the Activity Page"
+},
+{
+"t": "li",
+"s": [
+[
+"Prize pool ID, number plate prize and evidence of ownership of the prize;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Legal name and contact details of the organiser;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Participation fee per entry and applicable taxes;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Maximum number of participants and participation closing time;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"The rule limiting each User to one participation in each prize pool;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Draw trigger, draw time and randomisation mechanism;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Treatment if the time expires before the participant cap is reached;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Winner notification, identity verification and claim deadline;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Responsibility for JPJ procedures, taxes and other prize-related costs;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Cancellation, postponement, system failure and refund arrangements;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Activity complaint and appeal channels.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.3 Eligibility and One Participation Per User"
+},
+{
+"t": "p",
+"s": [
+[
+"Subject to the activity being legally authorised, a User must satisfy the eligibility requirements shown on the activity page and complete the required payment. Each User may successfully participate only once in the same prize pool. Different prize pools are separate activities and require separate participation and payment under their respective rules. The Platform must take reasonable measures to identify duplicate accounts and abnormal participation.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.4 Fees"
+},
+{
+"t": "p",
+"s": [
+[
+"All eligible participants in the same prize pool must pay the same participation fee. Fees may differ between prize pools. The specific fee for each prize pool must be clearly displayed before payment.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.5 Automated Draw"
+},
+{
+"t": "p",
+"s": [
+[
+"If the activity has been legally approved and formally launched, the draw must be triggered automatically according to the rules published in advance and must not involve an Administrator personally selecting the winner. The system should retain the participant-list lock time, participation records, random algorithm / service version, draw execution time, result and audit information. The Platform must take reasonable technical measures to prevent Administrators from changing participants or the result after the event.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.6 Participant Cap and Expiry of Time"
+},
+{
+"t": "p",
+"s": [
+[
+"Whether reaching the participant cap triggers an immediate draw, and whether expiry of the activity period before the cap is reached results in a draw, cancellation and refund or extension, is [TO BE CONFIRMED]. The Platform must select and display a clear arrangement before each prize pool begins. It must not change the arrangement retrospectively after payment.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.7 Winner and Prize Claim"
+},
+{
+"t": "p",
+"s": [
+[
+"The winner must complete identity verification, prize acceptance and relevant official number plate procedures within [TO BE CONFIRMED] period. Ownership, transferability, JPJ procedures, taxes and delivery arrangements for the prize must be verified and disclosed in advance. If the winner is ineligible or fails to claim within the prescribed period, subsequent handling must follow rules published before the activity and reviewed by legal counsel.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.8 Cancellation, Refunds and Failures"
+},
+{
+"t": "p",
+"s": [
+[
+"Handling of cancellation, postponement, failure to reach the participant cap, payment failure, duplicate deductions, system failure, draw-service abnormality and force majeure is [TO BE CONFIRMED]. If the activity cannot lawfully or contractually continue, the Platform must follow a legally reviewed refund arrangement.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.9 No Manipulation"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform personnel, Agents and Users must not alter participation records, manipulate draw parameters, disclose results prematurely or unfairly influence the result. Any abnormality must be recorded and investigated.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.10 No Guaranteed Return"
+},
+{
+"t": "p",
+"s": [
+[
+"Participation is not an investment, savings product or guaranteed return. The Platform must not advertise that a User will certainly win or is guaranteed to receive value exceeding the participation fee.",
+false
+]
+]
+}
+]
+},
+{
+"id": "keep",
+"title": "15. Number Plate Safekeeping Service Policy",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"[BUSINESS MODEL TO BE CONFIRMED. Do not enable collection of funds, cash advances, interest or redemption features before legal review is completed.]",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "15.1 Business Arrangement Requiring Confirmation"
+},
+{
+"t": "p",
+"s": [
+[
+"The current product description indicates that a User may hand a number plate or related vehicle documents to the Platform for safekeeping and receive cash; the User may return the same amount within an agreed period to retrieve the relevant item, and may be required to pay monthly interest during that period. This arrangement may involve lending, security, pawnbroking, asset custody or another regulated activity. The actual contract structure, nature of the asset, source of funds and Platform role must first be determined.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "15.2 Matters to Confirm Before Launch"
+},
+{
+"t": "li",
+"s": [
+[
+"Whether the item delivered is a physical number plate, vehicle, vehicle registration document, right relating to a number plate or another asset;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Whether cash is provided by AI Concept, a third party or a licensed institution;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Whether the Platform acts as lender, pawnbroker, secured party, custodian or introducer;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Valuation method, cash amount, interest rate, fees, term and calculation method;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Whether early redemption is permitted and whether a fee applies;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Overdue payment, default, disposal, notice and return of any surplus proceeds;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Insurance, damage, loss, theft and storage location of the asset;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Applicable licences, approvals, registrations and regulatory obligations.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "15.3 No Assumption Without Confirmation"
+},
+{
+"t": "p",
+"s": [
+[
+"This Policy does not constitute a commitment by the Platform to provide loans, pawnbroking, financing or any cash advance service, nor does it mean that a User has agreed to pay interest. All amounts, rates, terms, security arrangements and default provisions must be set out in a separate formal agreement reviewed by legal counsel.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "15.4 Document Uploads"
+},
+{
+"t": "p",
+"s": [
+[
+"The APP may request front, rear, left-side and right-side vehicle photographs, vehicle registration cards, road tax and insurance documents. The Platform should collect only information necessary for the approved business and protect and restrict access to it in accordance with the Privacy Policy.",
+false
+]
+]
+}
+]
+},
+{
+"id": "prohibited",
+"title": "16. Prohibited Activities, Anti-Fraud and Account Restriction Policy",
+"blocks": [
+{
+"t": "h",
+"x": "16.1 Prohibited Conduct"
+},
+{
+"t": "li",
+"s": [
+[
+"Submitting false identity information, impersonating a vehicle owner, or forging vehicle registration cards, insurance, road tax or other evidence;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Listing or trading number plates / vehicle rights that the User is not entitled to dispose of, are stolen, seized, of unclear ownership or legally restricted;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Malicious price inflation, false bidding, collusion, auction manipulation or draw manipulation;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Using multiple accounts to evade one-participation, deposit or transaction restrictions;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Using another person's card, bank account or payment instrument for unauthorised top-ups or refunds;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Money laundering, fraud, financing crime, sanctions evasion or other unlawful financial activity;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Bypassing Platform procedures to impersonate the Platform in collecting funds or asking Users to pay unauthorised personal accounts;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Abusing Administrator privileges, attacking systems, disrupting services, scraping or misusing other Users' information;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Harassment, threats, discrimination, defamation or infringement of others' rights;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Unauthorised use of Platform trademarks, content, photographs or intellectual property;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Any other conduct in breach of applicable law, court orders or regulatory requirements.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "16.2 Investigation and Measures"
+},
+{
+"t": "p",
+"s": [
+[
+"Depending on the risk, the Platform may issue warnings, request additional information, restrict listings, suspend bidding, temporarily hold relevant disputed amounts, cancel non-compliant orders, restrict certain features, suspend or terminate accounts, and report to relevant authorities to the extent permitted by law. Measures should be proportionate to the risk and recorded.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "16.3 Handling of Funds"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform must not arbitrarily forfeit all balances based solely on suspicion. Freezing, deduction or return of funds must have a contractual and legal basis and should, where possible, be limited to the relevant transaction or disputed amount. Investigation information that must legally remain confidential may be withheld from the User.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "16.4 Appeals"
+},
+{
+"t": "p",
+"s": [
+[
+"A User may request a review through [OFFICIAL COMPLAINT CHANNEL TO BE PROVIDED] and provide the order number, identity verification and evidence. The Platform will review the matter within a reasonable time. Where legal restrictions, law-enforcement requirements or payment institution decisions are involved, the Platform may explain only the information it is permitted to disclose.",
+false
+]
+]
+}
+]
+},
+{
+"id": "complaints",
+"title": "17. Complaints, Disputes and Private Transactions Policy",
+"blocks": [
+{
+"t": "h",
+"x": "17.1 Complaint Channels"
+},
+{
+"t": "p",
+"s": [
+[
+"Users may submit complaints through the in-APP complaint function, official WhatsApp [TO BE PROVIDED] or official email [TO BE PROVIDED]. A complaint should include the User ID, order number, number plate number, date and time of the event, description of the issue, relevant screenshots / documents and the requested resolution.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "17.2 Scope of Complaints"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform accepts complaints relating to Platform accounts, Platform orders, payments received by the Platform, Platform listing reviews, the auction system, Platform services and conduct of Platform personnel. The Platform should register the complaint, assess risks, investigate relevant records and provide a reasonable response.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "17.3 Private Transactions"
+},
+{
+"t": "p",
+"s": [
+[
+"A “Private Transaction” means a transaction independently agreed between Users or with a third party outside the APP's formal order process and designated Platform payment process. This includes private price negotiations, direct transfers, cash delivery or transactions completed through non-Platform channels. In principle, the Platform is not responsible for investigating, guaranteeing, enforcing or adjudicating contractual disputes arising from such Private Transactions and does not guarantee recovery of money paid privately by a User.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"However, if a complaint concerns the Platform's own unlawful conduct, Platform system security, misconduct by Platform employees, personal data breaches, matters the Platform is legally required to handle or matters for which the law expressly requires Platform action, the Platform will still act in accordance with law. This clause must not be interpreted as allowing the Platform to exclude its legal obligations.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "17.4 Disputes in Platform Transactions"
+},
+{
+"t": "p",
+"s": [
+[
+"For formal Platform orders, the Platform may coordinate based on order records, payment status, communications and documents. Whether the Platform has authority to decide on a refund, cancellation or other remedy depends on the specific order contract, the Platform's role and applicable law. The Platform does not replace a court or statutory consumer dispute-resolution body.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "17.5 Handling Time"
+},
+{
+"t": "p",
+"s": [
+[
+"Initial complaint acknowledgement time, target investigation period and escalation process: [TO BE CONFIRMED]. Complex matters, matters involving third parties or law-enforcement investigations may take longer. The Platform should provide progress updates where reasonably practicable.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "17.6 External Remedies"
+},
+{
+"t": "p",
+"s": [
+[
+"Users may seek remedies from relevant government departments, regulators, consumer dispute-resolution bodies or courts of competent jurisdiction as permitted by law. This Policy does not restrict statutory rights.",
+false
+]
+]
+}
+]
+},
+{
+"id": "risk",
+"title": "18. Risk Disclosures and Platform Disclaimer",
+"blocks": [
+{
+"t": "h",
+"x": "18.1 Number Plate and Vehicle Registration Risks"
+},
+{
+"t": "p",
+"s": [
+[
+"The acquisition, allocation, registration, transfer and use of number plates are subject to JPJ procedures and applicable law. A listing, auction, payment or completed order on the Platform does not guarantee that the relevant number can be transferred or registered as the User expects. Before payment, Users should verify the official feasibility of the specific number and transaction structure.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "18.2 Third-Party Information"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform may display information supplied by sellers, buyers, Agents or third parties. The Platform will take reasonable measures according to its role and applicable law, but unless expressly promised in writing, it does not guarantee that all third-party statements are error-free.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "18.3 Market Price Risk"
+},
+{
+"t": "p",
+"s": [
+[
+"Number plate market prices may fluctuate. Historical prices, seller expectations, Platform display prices and auction prices do not represent future value or resale prices. The Platform does not guarantee appreciation, a successful sale or investment returns.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "18.4 Payment and Banking Risks"
+},
+{
+"t": "p",
+"s": [
+[
+"Payment transactions may be affected by banks, payment institutions, networks, risk reviews and settlement times. Users must verify the recipient and payment page and must not pay unauthorised accounts.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "18.5 Network and Device Risks"
+},
+{
+"t": "p",
+"s": [
+[
+"Network latency, device failures, system maintenance, third-party service interruptions or malicious attacks may affect page displays, notifications, payments and bids. The Platform will take reasonable measures to maintain services but cannot guarantee that the internet environment is completely reliable.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "18.6 Conduct Between Users"
+},
+{
+"t": "p",
+"s": [
+[
+"Users should independently verify the identity and authority of their counterparties. The Platform does not guarantee performance of offline or private promises between Users.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "18.7 Non-Excludable Liability"
+},
+{
+"t": "p",
+"s": [
+[
+"Nothing in this section excludes or limits consumer rights, statutory obligations of the Platform, or liability for fraud or wilful misconduct where such exclusion or limitation is prohibited by applicable law.",
+false
+]
+]
+}
+]
+},
+{
+"id": "suspension",
+"title": "19. Account Suspension, Termination and Balance Handling Policy",
+"blocks": [
+{
+"t": "h",
+"x": "19.1 Voluntary Account Closure"
+},
+{
+"t": "p",
+"s": [
+[
+"A User may request account closure through the APP or official customer service. The Platform may require identity verification and may address incomplete orders, disputes, frozen deposits, refund requests and records required by law before closure.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "19.2 Platform Suspension"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform may suspend some or all features if it reasonably suspects account compromise, false information, fraud, rule violations, regulatory requirements or system security risks. To the extent permitted by law, the Platform should notify the User of the reason, additional information required and appeal method.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "19.3 Account Termination"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform may terminate an account if a User seriously or repeatedly breaches the rules, engages in unlawful activity, endangers other Users or Platform security, or where termination is required by law. Handling of incomplete orders and funds before and after termination must comply with applicable law and contracts.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "19.4 Balances and Frozen Amounts"
+},
+{
+"t": "p",
+"s": [
+[
+"Account closure does not automatically deprive a User of undisputed balances. The Platform should reconcile refundable balances and handle them under the Refund Policy. Frozen, disputed, legally restricted or incomplete-order-related amounts should be handled after the relevant restriction is lifted.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "19.5 Data Retention"
+},
+{
+"t": "p",
+"s": [
+[
+"After account termination, the Platform may retain relevant records for periods required for legal, tax, audit, anti-fraud, dispute or regulatory purposes. Other data should be deleted or anonymised in accordance with the Privacy Policy.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "19.6 Surviving Terms"
+},
+{
+"t": "p",
+"s": [
+[
+"Provisions concerning accrued payment obligations, refunds, disputes, data protection, intellectual property, limitation of liability and governing law continue to apply to the extent their nature or applicable law requires.",
+false
+]
+]
+}
+]
+},
+{
+"id": "consent",
+"title": "20. User Consent and Electronic Records Terms",
+"blocks": [
+{
+"t": "h",
+"x": "20.1 Electronic Acceptance"
+},
+{
+"t": "p",
+"s": [
+[
+"Users may accept these Terms and specific agreements by ticking a checkbox, clicking a button, electronic signature, one-time verification code or another verifiable electronic method. The Platform should record the accepting User, time, document name, version and appropriate technical evidence.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "20.2 Separate Consent"
+},
+{
+"t": "p",
+"s": [
+[
+"For the Privacy Policy, non-essential marketing, certain sensitive personal data, payment institution terms, auction rules and other matters requiring separate confirmation by law or business necessity, the Platform should provide a separate and clear consent step. All consents should not be hidden in one undifferentiated button.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "20.3 Version Control"
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform should retain each version's effective date, amendments and historical text, and obtain renewed consent where required by applicable law following material changes.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "20.4 User Copies"
+},
+{
+"t": "p",
+"s": [
+[
+"Users should be able to access and save the currently applicable Terms, order confirmations and important transaction records through the APP or another reasonable method.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "20.5 Language Versions"
+},
+{
+"t": "p",
+"s": [
+[
+"This document is currently the English review draft. Before formal launch, verified Chinese, English and Malay versions must be provided. If there is an inconsistency between the three language versions, the formal documents must specify the controlling language after review by Malaysian legal counsel, without affecting statutory consumer rights.",
+false
+]
+]
+}
+]
+},
+{
+"id": "appendixA",
+"title": "Appendix A: Matters Requiring Customer Confirmation and Items That Must Not Be Omitted Before Launch",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"The following matters have not yet received final instructions from the customer. They must not be displayed in the APP as definite rules, and the development team must not guess or decide them independently.",
+false
+]
+]
+},
+{
+"t": "table",
+"rows": [
+[
+"Item",
+"Matters to Be Confirmed"
+],
+[
+"Company details",
+"SSM registration number, registered / business address, customer service WhatsApp, email, website and privacy contact."
+],
+[
+"Operating fees",
+"Whether the sale listing fee is fixed at RM30; consignment fee, completion commission, buyer fee, cancellation fee, taxes and other charges."
+],
+[
+"Wallet structure",
+"Final selection of Version A or Version B; actual fund-holding arrangement, account holder, regulatory status, fund protection, maximum top-up and withdrawal arrangements."
+],
+[
+"Refunds",
+"Refund to original payment method or User's own bank account, fees, processing time, partial refund rules and handling of disputed funds."
+],
+[
+"Auctions",
+"Winning bidder payment deadline, consequences of non-payment, deposit deduction percentage, substitution by second-highest bidder, seller withdrawal, automatic extension and system-failure cancellation mechanism."
+],
+[
+"Agents",
+"Application review, referral attribution, commission trigger, commission rate, settlement cycle, clawback for refunded orders and settlement after Agent termination."
+],
+[
+"Prize pools",
+"Written legal opinion on legality of paid draws, required licences, rules if the participant cap is not reached, expiry rules, cancellation and refunds, prize claims and allocation of taxes."
+],
+[
+"Number plate safekeeping",
+"Actual asset, source of cash, Platform role, interest, term, redemption, default disposal, insurance and required licences."
+],
+[
+"JPJ procedures",
+"Official procedures, eligibility, documents and responsible party for each type of number plate source and transaction structure."
+],
+[
+"Complaints",
+"Complaint channel, initial response time, escalation officer and external dispute channels."
+],
+[
+"Privacy",
+"Cloud / payment / communication provider list, data hosting countries, retention periods, DPO assessment and data breach response process."
+],
+[
+"APP display",
+"Seller legal disclosures, mandatory Malay-language information, terms acceptance records, order downloads and User data request functions."
+]
+]
+}
+]
+},
+{
+"id": "appendixB",
+"title": "Appendix B: Platform Operator and Technical Service Provider Boundaries",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"AI Concept Auto Sdn Bhd is the operator of the APP and is responsible for determining and implementing the Platform's business model, user agreements, transaction processes, collection and handling of funds, customer service, supplier reviews, complaint handling and regulatory obligations imposed by law.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"STELLAR TECH STUDIO provides software development, system configuration, technical maintenance, troubleshooting and technical support within the scope agreed under a separate development and technical services agreement between the parties. The fact that STELLAR TECH STUDIO develops, deploys or maintains the APP does not make it the platform operator, number plate transaction party, Agent, custodian of user funds, e-money issuer, payment institution, prize draw organiser or safekeeping service provider.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"The Platform must independently control Administrator accounts, business approvals, prices, fees, funds accounts, User relationships and daily operational decisions. If the technical service provider accesses User data during maintenance in accordance with law or a data processing agreement, both parties must comply with confidentiality and data processing arrangements. Each party remains responsible for liabilities legally imposed on it.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"This Appendix only explains the user-facing Platform Operator and technical service provider roles. It does not replace the separate Software Development and Technical Support Agreement and Data Processing Agreement between AI Concept Auto Sdn Bhd and STELLAR TECH STUDIO.",
+false
+]
+]
+}
+]
+},
+{
+"id": "appendixC",
+"title": "Appendix C: Pre-Launch Legal Review Checklist",
+"blocks": [
+{
+"t": "li",
+"s": [
+[
+"Obtain confirmation from a Malaysian practising lawyer that each number plate transaction structure complies with JPJ requirements and other applicable laws.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Obtain a legal assessment of whether Wallet Version A involves e-money issuance, payment services or other regulated activities. If Version B is selected, verify the payment institution's identity and actual service scope.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Obtain written legal advice on paid prize pools / random draws, confirming legality, licensing requirements and activity restrictions. Do not enable the feature before confirmation.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Assess licensing and regulatory requirements for cash advances, monthly interest, safekeeping and redemption, including lending, pawnbroking, security and consumer credit requirements. Do not enable before confirmation.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Review requirements under the Personal Data Protection Act 2010 and Personal Data Protection (Amendment) Act 2024, including DPO, data breach notification, cross-border transfers and data processor contracts.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Review Platform and supplier disclosures, complaint channels and three-year record retention requirements under the Consumer Protection (Electronic Trade Transaction) Regulations 2024.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Check consistency among Chinese, English and Malay user terms and confirm mandatory Malay disclosures.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Ensure the fee schedule, refund schedule, auction rules, Agent commission schedule and order pages fully match this document.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Complete the company's SSM details, official customer service details and complaint channels.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Ensure the APP can retain records of consent versions, timestamps, orders, payments, auctions and Administrator action audits.",
+false
+]
+]
+}
+]
+},
+{
+"id": "appendixD",
+"title": "Appendix D: Legal and Official Reference Materials (For Review; Not Legal Advice)",
+"blocks": [
+{
+"t": "li",
+"s": [
+[
+"Malaysia Personal Data Protection Act and amendments: https://www.pdp.gov.my/en/akta/pdp-act-2010-en/",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Personal Data Protection (Amendment) Act 2024: https://www.pdp.gov.my/en/akta/personal-data-protection-amendment-act-2024/",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"BNM Policy Document on Electronic Money (31 January 2025): https://www.bnm.gov.my/-/pd-emoney25",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Consumer Protection (Electronic Trade Transaction) Regulations 2024 (P.U.(A) 449): https://repositori.kpdn.gov.my/bitstream/123456789/5299/1/PERATURAN%20URUSNIAGA%20PERDAGANGAN%20DALAM%20ELEKTRONIK%202024.pdf",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"JPJ Vehicle Registration Number Transfer Procedure: https://www.jpj.gov.my/en/vehicle-registration-number-transfer-procedure/",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Common Gaming Houses Act 1953 (Act 289): https://lom.agc.gov.my/act-detail.php?a=YWN0PTI4OSZsYW5nPUJJJmRhdGU9MDEtMDEtMjAwNnxlMGY0MDM4ODg1YWE3Y2U1ZjIxM2U0MzUxYjAxZThkZDYwYjA4N2QxNGIzNDIxY2JmNzFkM2M4MGI1NzJmNWE3",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"— END OF ENGLISH REVIEW DRAFT —",
+true
+]
+]
+}
+]
+}
+]
+}

@@ -142,9 +142,16 @@ struct RegisterView: View {
     @State private var confirm = ""
     @State private var inviteCode = ""
     @State private var error: LocalizedStringKey?
+    @State private var ticked: Set<String> = []
+
+    /// Agent invite codes also need the agent rules.
+    private var consentGroups: [ConsentGroup] {
+        ConsentGroup.account(for: store.isAgentInviteCode(inviteCode) ? .agent : .customer)
+    }
 
     private var isComplete: Bool {
         ![username, phone, email, password, confirm, inviteCode].contains { $0.trimmingCharacters(in: .whitespaces).isEmpty }
+            && consentGroups.allSatisfy { ticked.contains($0.id) }
     }
 
     var body: some View {
@@ -170,6 +177,16 @@ struct RegisterView: View {
                     .textContentType(.newPassword)
                 CapsuleField(title: "Invite Code", text: $inviteCode, symbol: "ticket")
                     .textInputAutocapitalization(.characters)
+
+                VStack(spacing: 14) {
+                    ForEach(consentGroups) { group in
+                        ConsentCheckbox(group: group, isOn: Binding(
+                            get: { ticked.contains(group.id) },
+                            set: { if $0 { ticked.insert(group.id) } else { ticked.remove(group.id) } }))
+                    }
+                }
+                .padding(.horizontal, 8)
+                .padding(.top, 8)
 
                 if let error {
                     Text(error)

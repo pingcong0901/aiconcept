@@ -4,6 +4,7 @@ import SwiftUI
 struct WalletView: View {
     @Environment(AppStore.self) private var store
     @State private var amountSheet: AmountSheet.Mode?
+    @State private var consent: ConsentRequest?
 
     var body: some View {
         if let user = store.currentUser {
@@ -19,8 +20,8 @@ struct WalletView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: 28) {
                 WalletCard(balance: store.balance, frozen: store.frozenAmount, walletID: user.walletID,
-                           onRefund: { amountSheet = .refund },
-                           onTopUp: { amountSheet = .topUp })
+                           onRefund: { store.withConsent([.refund], request: &consent) { amountSheet = .refund } },
+                           onTopUp: { store.withConsent([.wallet], request: &consent) { amountSheet = .topUp } })
 
                 if !store.myActiveHolds.isEmpty {
                     VStack(alignment: .leading, spacing: 4) {
@@ -73,6 +74,7 @@ struct WalletView: View {
                 .accessibilityLabel(Text("Transactions"))
             }
         }
+        .consentSheet($consent)
         .sheet(item: $amountSheet) { mode in
             AmountSheet(mode: mode)
         }

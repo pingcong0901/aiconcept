@@ -217,9 +217,11 @@ private struct PlateBuyAlert: ViewModifier {
     @Binding var selected: Plate?
     @Environment(AppStore.self) private var store
     @State private var order: OrderID?
+    @State private var consent: ConsentRequest?
 
     func body(content: Content) -> some View {
         content
+            .consentSheet($consent)
             .alert(Text(verbatim: selected?.number.uppercased() ?? ""),
                    isPresented: Binding(get: { selected != nil }, set: { if !$0 { selected = nil } }),
                    presenting: selected) { plate in
@@ -235,6 +237,10 @@ private struct PlateBuyAlert: ViewModifier {
 
     private func buy(_ plate: Plate) {
         guard store.requireSignIn() else { return }
+        store.withConsent([.buyer], request: &consent) { placeOrder(plate) }
+    }
+
+    private func placeOrder(_ plate: Plate) {
         let application = store.submit(PlateApplication(
             id: UUID(), kind: .buy, status: .pending, plateNumber: plate.number.uppercased(),
             name: "", phone: "", email: "", amount: plate.price, remark: "", state: "", social: "",

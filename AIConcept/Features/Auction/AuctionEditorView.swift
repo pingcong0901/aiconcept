@@ -9,6 +9,7 @@ struct AuctionEditorView: View {
     @State private var startingPrice = ""
     @State private var increment = "1000"
     @State private var deposit = "2000"
+    @State private var consent: ConsentRequest?
     @State private var startsAt = Date.now
     @State private var hours = 24
 
@@ -88,12 +89,13 @@ struct AuctionEditorView: View {
             .premiumList()
             .navigationTitle("New Auction")
             .navigationBarTitleDisplayMode(.inline)
+            .consentSheet($consent)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Create", action: save)
+                    Button("Create") { store.withConsent([.auction], request: &consent, action: save) }
                         .buttonStyle(.capsule(fullWidth: false, compact: true))
                         .disabled(!isValid)
                 }

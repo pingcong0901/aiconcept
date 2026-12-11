@@ -7,6 +7,7 @@ struct AuctionDetailView: View {
     @Environment(\.openURL) private var openURL
     @State private var isBidding = false
     @State private var isConfirmingClose = false
+    @State private var consent: ConsentRequest?
 
     var body: some View {
         if let auction = store.auction(auctionID) {
@@ -18,6 +19,7 @@ struct AuctionDetailView: View {
                     .presentationDetents([.medium])
                     .presentationCornerRadius(32)
             }
+            .consentSheet($consent)
             .confirmationDialog("End this auction now?", isPresented: $isConfirmingClose, titleVisibility: .visible) {
                 Button("End Auction", role: .destructive) {
                     withAnimation { store.closeAuction(auctionID) }
@@ -150,7 +152,7 @@ struct AuctionDetailView: View {
             switch status {
             case .live:
                 Button {
-                    if store.requireSignIn() { isBidding = true }
+                    if store.requireSignIn() { store.withConsent([.auction], request: &consent) { isBidding = true } }
                 } label: {
                     Text("Place Bid · \(auction.minimumNextBid.ringgit)")
                 }

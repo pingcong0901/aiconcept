@@ -17,6 +17,7 @@ struct PrizePoolEditorView: View {
     @State private var isConfirmingDraw = false
     @State private var winner: PrizeEntry?
     @State private var isShowingParticipants = false
+    @State private var consent: ConsentRequest?
 
     /// Editing the live pool, or starting a new one when there is none or it has been drawn.
     private var editing: PrizePool? {
@@ -101,11 +102,12 @@ struct PrizePoolEditorView: View {
         }
         .premiumList()
         .scrollDismissesKeyboard(.interactively)
+        .consentSheet($consent)
         .navigationTitle("Set Up Prize Pool")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button("Save", action: save)
+                Button("Save") { store.withConsent([.prize], request: &consent, action: save) }
                     .fontWeight(.semibold)
                     .disabled(!isValid)
             }

@@ -52,10 +52,13 @@ struct MeView: View {
                 } label: {
                     Label("Contact Us on WhatsApp", systemImage: "message")
                 }
-                NavigationLink { LegalView(document: .privacy) } label: {
+                NavigationLink { LegalCenterView() } label: {
+                    Label("Legal & Policies", systemImage: "building.columns")
+                }
+                NavigationLink { LegalDocumentView(doc: .privacy) } label: {
                     Label("Privacy Policy", systemImage: "hand.raised")
                 }
-                NavigationLink { LegalView(document: .terms) } label: {
+                NavigationLink { LegalDocumentView(doc: .terms) } label: {
                     Label("Terms & Conditions", systemImage: "doc.text")
                 }
                 LabeledContent {

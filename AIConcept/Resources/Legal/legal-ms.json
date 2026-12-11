@@ -1,0 +1,3206 @@
+{
+"language": "ms",
+"documents": [
+{
+"id": "notes",
+"title": "Panduan Penggunaan Dokumen dan Nota Penting",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"AI CONCEPT",
+true
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"HIMPUNAN DOKUMEN UNDANG-UNDANG DAN POLISI PLATFORM",
+true
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Versi Bahasa Melayu · Draf Semakan Pelanggan",
+false
+]
+]
+},
+{
+"t": "table",
+"rows": [
+[
+"Nama Platform",
+"AI Concept"
+],
+[
+"Pengendali Platform",
+"AI Concept Auto Sdn Bhd"
+],
+[
+"No. Pendaftaran Syarikat",
+"[AKAN DIBERIKAN: No. Pendaftaran SSM]"
+],
+[
+"Alamat Berdaftar / Perniagaan",
+"[UNTUK DISAHKAN]"
+],
+[
+"Versi / Tarikh Dokumen",
+"Draf Semakan Bahasa Melayu · 11 Disember 2026"
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"PERINGATAN PENTING: Dokumen ini ialah draf untuk semakan pelanggan dan konfigurasi produk. Dokumen ini bukan nasihat undang-undang dan tidak mengesahkan bahawa mana-mana aktiviti perniagaan telah memperoleh lesen, kelulusan atau pengecualian kawal selia.",
+true
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Himpunan ini disediakan berdasarkan tangkap layar AI Concept APP dan maklumat perniagaan yang diberikan setakat ini. Tujuannya adalah untuk membolehkan pelanggan menyemak peraturan, hak, tanggungjawab dan proses yang dicadangkan bagi tiga peranan platform: Pelanggan, Ejen dan Pentadbir.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Entiti pengendali platform ialah AI Concept Auto Sdn Bhd (selepas ini disebut sebagai “Platform” atau “Pengendali Platform”). STELLAR TECH STUDIO hanyalah pembekal perkhidmatan pembangunan perisian dan sokongan teknikal yang bebas. STELLAR TECH STUDIO bukan pengendali platform, penjual nombor pendaftaran kenderaan, pembeli, ejen, pemegang amanah atau penjaga dana pengguna, penyedia perkhidmatan pembayaran, penganjur cabutan hadiah atau penyedia perkhidmatan penyimpanan nombor pendaftaran. Tanggungjawabnya tertakluk kepada kontrak perkhidmatan teknikal berasingan dengan Platform dan undang-undang yang terpakai.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Perkara yang ditandakan sebagai [UNTUK DISAHKAN] hendaklah dilengkapkan atau diputuskan secara komersial oleh Pengendali Platform. Ciri yang ditandakan sebagai [JANGAN DIAKTIFKAN SEBELUM SEMAKAN UNDANG-UNDANG] tidak boleh dibuka kepada orang awam, menerima bayaran atau mula beroperasi sehingga peguam yang beramal di Malaysia memberikan nasihat bertulis berdasarkan model perniagaan sebenar dan semua lesen, kelulusan atau syarat undang-undang yang berkenaan telah dipenuhi.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Platform tidak boleh bergantung semata-mata pada persetujuan pengguna terhadap dokumen ini untuk mengecualikan liabiliti yang tidak boleh dikecualikan secara sah. Jika mana-mana peruntukan bercanggah dengan undang-undang mandatori Malaysia, hak berkanun pengguna atau keperluan kawal selia, undang-undang yang terpakai hendaklah mengatasi peruntukan tersebut.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "Maklumat Syarikat dan Hubungan yang Wajib Dilengkapkan Sebelum Pelancaran"
+},
+{
+"t": "li",
+"s": [
+[
+"Nombor pendaftaran syarikat SSM: [UNTUK DISAHKAN]",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Alamat pejabat berdaftar dan alamat perniagaan: [UNTUK DISAHKAN]",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"WhatsApp khidmat pelanggan rasmi: [UNTUK DISAHKAN]",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Emel khidmat pelanggan rasmi: [UNTUK DISAHKAN]",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Laman web rasmi dan saluran aduan: [UNTUK DISAHKAN]",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Pegawai perhubungan privasi / perlindungan data dan Pegawai Perlindungan Data (DPO), jika diwajibkan oleh undang-undang: [UNTUK DISAHKAN]",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Nama sah institusi pembayaran, status kawal selia / pelesenan dan pautan terma perkhidmatan (jika Versi B digunakan): [UNTUK DISAHKAN]",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Jadual fi platform, jadual komisen, tempoh pemulangan wang, fi pengeluaran dan tempoh pembayaran lelongan: [UNTUK DISAHKAN]",
+false
+]
+]
+}
+]
+},
+{
+"id": "terms",
+"title": "1. Terma dan Syarat Penggunaan Platform",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"Tarikh Kuat Kuasa: [UNTUK DISAHKAN]    Tarikh Kemas Kini Terakhir: 11 Disember 2026 (Draf Semakan)",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.1 Pihak yang Mengikat Kontrak dan Skop"
+},
+{
+"t": "p",
+"s": [
+[
+"Terma dan Syarat ini (“Terma”) dimeterai antara AI Concept Auto Sdn Bhd dengan mana-mana individu atau entiti yang mengakses, mendaftar atau menggunakan AI Concept APP, laman web atau perkhidmatan berkaitan (“Pengguna”). Terma ini terpakai kepada semua pengguna platform. Pekerjaan dalaman, pelantikan dan kuasa Pentadbir turut tertakluk kepada polisi dalaman serta dokumen pemberian kuasa Platform.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.2 Penerimaan Terma"
+},
+{
+"t": "p",
+"s": [
+[
+"Dengan mendaftar akaun, menekan “Saya Setuju”, menambah nilai, menyenaraikan nombor pendaftaran, menyertai lelongan, menghantar permohonan pembelian atau menggunakan Platform dengan apa-apa cara, Pengguna mengesahkan bahawa mereka telah membaca dan menerima Terma ini serta polisi khusus yang terpakai kepada ciri berkenaan. Jika Pengguna tidak bersetuju, mereka hendaklah berhenti mendaftar atau menggunakan Platform. Platform hendaklah memaparkan terma yang berkaitan dalam bentuk yang boleh disimpan dan dirujuk sebelum Pengguna memberikan persetujuan yang mempunyai kesan undang-undang.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.3 Tiga Peranan Platform"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform mempunyai tiga peranan pengguna seperti berikut:",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Pelanggan: Pengguna yang melayari, membeli, menjual, mengamanahkan secara konsainan, menyertai lelongan atau menggunakan perkhidmatan lain yang disediakan oleh Platform.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Ejen: Individu promosi atau rujukan yang diluluskan untuk menyertai melalui kod jemputan Pentadbir yang sah. Kod jemputan hanyalah saluran permohonan atau pendaftaran. Kod tersebut tidak secara automatik memberi kuasa kepada Ejen untuk menandatangani kontrak, mengutip wang, menjanjikan harga, mengubah peraturan atau mengikat Platform.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Pentadbir: Individu yang diberi kuasa oleh Pengendali Platform untuk mengurus Platform, menyemak maklumat, memproses pesanan, menyediakan khidmat pelanggan dan menyelenggara operasi sistem. Pentadbir hendaklah bertindak dalam lingkungan kuasanya. Platform hendaklah menyimpan rekod tindakan pentadbiran yang penting.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.4 Sifat Perkhidmatan Platform"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform boleh menyediakan paparan maklumat nombor pendaftaran, penyerahan maklumat pengguna, pemadanan transaksi, permohonan jualan dan konsainan, permohonan pembelian, alat lelongan, pesanan dan pemberitahuan, antara muka dompet serta ciri lain yang dikeluarkan dari semasa ke semasa. Perkhidmatan sebenar ditentukan oleh ciri yang tersedia dalam APP, halaman pesanan dan polisi khusus. Bergantung pada urus niaga berkenaan, Platform boleh bertindak sebagai platform maklumat, penyedia perkhidmatan pemadanan, pentadbir proses transaksi atau kapasiti lain. Peranan sebenar, pihak yang berkontrak, penerima bayaran dan tanggungjawab bagi setiap transaksi hendaklah dinyatakan dengan jelas pada halaman pengesahan atau perjanjian khusus yang berkaitan dan tidak boleh digantikan dengan penerangan umum ini.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.5 Kelayakan Pengguna"
+},
+{
+"t": "p",
+"s": [
+[
+"Pengguna mestilah mempunyai keupayaan undang-undang untuk memasuki kontrak yang mengikat dan memenuhi umur minimum yang ditetapkan oleh undang-undang terpakai. Individu bawah umur tidak boleh menggunakan ciri pembayaran, lelongan atau transaksi melainkan persetujuan wakil sah yang diperlukan telah diperoleh dan semua keperluan undang-undang dipenuhi. Platform boleh meminta pengesahan identiti, alamat, maklumat hubungan, syarikat dan maklumat lain yang munasabah.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.6 Maklumat dan Akuan Pengguna"
+},
+{
+"t": "p",
+"s": [
+[
+"Pengguna menjamin bahawa semua nama, butiran hubungan, maklumat identiti, maklumat syarikat, maklumat kenderaan, butiran nombor pendaftaran, gambar, dokumen dan maklumat pembayaran yang diberikan adalah benar, tepat, lengkap, sah dan terkini. Pengguna tidak boleh menyamar sebagai orang lain, memuat naik dokumen palsu atau tanpa kebenaran, atau menyembunyikan fakta penting yang menjejaskan kesahan transaksi. Pengguna hendaklah segera mengemas kini sebarang maklumat yang berubah.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.7 Keutamaan Dokumen"
+},
+{
+"t": "p",
+"s": [
+[
+"Terma ini hendaklah dibaca bersama mana-mana halaman transaksi, peraturan lelongan, peraturan dompet, perjanjian penjual, perjanjian konsainan, perjanjian ejen atau perjanjian khusus yang lain. Jika terdapat percanggahan, perjanjian khusus yang mengawal perkhidmatan berkenaan hendaklah diutamakan bagi perkhidmatan tersebut, tertakluk sentiasa kepada undang-undang mandatori.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.8 Pindaan"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform boleh mengemas kini Terma ini berikutan perubahan perniagaan, teknikal, keselamatan atau undang-undang. Perubahan penting hendaklah dimaklumkan melalui pemberitahuan APP, emel atau saluran munasabah yang lain, berserta tarikh kuat kuasa. Jika undang-undang atau Terma ini menghendaki persetujuan semula, Platform hendaklah mendapatkan pengesahan Pengguna sebelum meneruskan ciri yang terjejas. Pengguna yang tidak menerima pindaan boleh berhenti menggunakan perkhidmatan berkaitan dan memohon penutupan akaun serta pengendalian baki yang tidak dipertikaikan mengikut polisi yang terpakai.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.9 Notis dan Rekod Elektronik"
+},
+{
+"t": "p",
+"s": [
+[
+"Pengguna bersetuju bahawa Platform boleh menghantar notis pesanan, pembayaran, keselamatan, perkhidmatan dan polisi melalui pemberitahuan APP, alamat emel berdaftar, SMS, WhatsApp (jika dipilih atau diberikan oleh Pengguna) atau kaedah elektronik munasabah yang lain. Pengguna hendaklah memastikan butiran hubungan sentiasa aktif dan menyemaknya secara berkala. Setakat yang dibenarkan undang-undang, rekod elektronik, cap masa sistem, rujukan transaksi dan pengesahan pengguna boleh digunakan sebagai rekod transaksi serta bukti bagi pengendalian pertikaian.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.10 Ketersediaan Perkhidmatan"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform boleh menggantung atau mengehadkan semua atau sebahagian perkhidmatan kerana penyelenggaraan, naik taraf, gangguan rangkaian, kegagalan perkhidmatan pihak ketiga, keperluan kawal selia, risiko keselamatan atau keadaan di luar kawalan munasabah (force majeure). Platform akan memberikan notis apabila munasabah untuk berbuat demikian dan mengambil langkah sewajarnya. Platform tidak menjamin bahawa perkhidmatan sentiasa tersedia tanpa gangguan atau ralat, atau serasi dengan setiap peranti.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.11 Tiada Nasihat Profesional"
+},
+{
+"t": "p",
+"s": [
+[
+"Maklumat nombor pendaftaran, penilaian, maklumat pasaran, kandungan promosi dan penerangan umum yang dipaparkan oleh Platform bukan nasihat undang-undang, cukai, kewangan, pelaburan atau nasihat rasmi JPJ. Pengguna hendaklah mengesahkan sendiri kelayakan transaksi serta status undang-undang kenderaan dan nombor pendaftaran, dan mendapatkan nasihat profesional apabila perlu.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.12 Had Liabiliti"
+},
+{
+"t": "p",
+"s": [
+[
+"Setakat maksimum yang dibenarkan undang-undang terpakai, Platform tidak bertanggungjawab terhadap kerugian yang timbul daripada maklumat palsu yang diberikan oleh Pengguna, transaksi persendirian yang dijalankan di luar proses Platform, kegagalan penyedia pembayaran atau komunikasi pihak ketiga, peranti atau rangkaian Pengguna, atau peristiwa di luar kawalan munasabah Platform. Klausa ini tidak mengecualikan liabiliti yang tidak boleh dikecualikan secara sah, termasuk liabiliti bagi penipuan, salah laku sengaja atau liabiliti yang secara nyata tidak boleh dihadkan di bawah undang-undang terpakai.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "1.13 Undang-undang Mentadbir"
+},
+{
+"t": "p",
+"s": [
+[
+"Terma ini ditadbir oleh undang-undang Malaysia. Pihak-pihak hendaklah terlebih dahulu berusaha menyelesaikan pertikaian melalui proses aduan dan pengendalian pertikaian dalam himpunan ini. Jika pertikaian tidak dapat diselesaikan, mana-mana pihak boleh memulakan prosiding di mahkamah Malaysia yang mempunyai bidang kuasa atau badan penyelesaian pertikaian yang ditubuhkan secara sah. Hak pengguna yang diperuntukkan oleh undang-undang tidak dihadkan oleh Terma ini.",
+false
+]
+]
+}
+]
+},
+{
+"id": "privacy",
+"title": "2. Polisi Privasi dan Notis Perlindungan Data Peribadi",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"Pengawal Data / Pengendali Platform: AI Concept Auto Sdn Bhd. Nombor syarikat, alamat dan butiran hubungan privasi hendaklah dilengkapkan pada muka hadapan dokumen ini.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.1 Tujuan"
+},
+{
+"t": "p",
+"s": [
+[
+"Polisi ini menerangkan cara Platform mengumpul, menggunakan, mendedahkan, menyimpan, melindungi dan memproses data peribadi Pengguna. Platform hendaklah mengendalikan data peribadi selaras dengan Akta Perlindungan Data Peribadi 2010 Malaysia (Akta 709), pindaan, peraturan, piawaian dan garis panduan yang terpakai.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.2 Kategori Data yang Mungkin Dikumpulkan"
+},
+{
+"t": "li",
+"s": [
+[
+"Data identiti dan akaun: nama, nama pengguna, ID Pengguna, gambar profil, tarikh lahir (jika dikumpulkan), maklumat kad pengenalan / pasport dan keputusan pengesahan.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Butiran hubungan: nombor telefon, kod negara, alamat emel, alamat surat-menyurat dan saluran komunikasi yang dipilih Pengguna.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Data kenderaan dan nombor pendaftaran: nombor pendaftaran, maklumat kenderaan, gambar bahagian hadapan / belakang / sisi kiri / sisi kanan, kad pendaftaran kenderaan, cukai jalan, dokumen insurans dan bukti sokongan.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Data transaksi: penyenaraian, konsainan, pembelian, lelongan, pesanan, sebut harga, bidaan, transaksi selesai, pembatalan, aduan dan komunikasi khidmat pelanggan.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Data kewangan: tambah nilai, permohonan pemulangan wang, status pembayaran, sejarah transaksi, pegangan / pelepasan deposit, rujukan pembayaran dan butiran akaun bank yang diperlukan. Pada prinsipnya, Platform tidak sepatutnya mengumpul atau menyimpan sendiri kata laluan kad, CVV atau kelayakan log masuk perbankan dalam talian yang lengkap.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Data Ejen: kod jemputan, hubungan rujukan, status kelulusan, pengiraan komisen dan rekod penyelesaian bayaran.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Data teknikal: alamat IP, model peranti, sistem pengendalian, versi APP, log, laporan ralat, masa log masuk dan rekod insiden keselamatan.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Maklumat lain yang diberikan secara sukarela oleh Pengguna serta maklumat yang dibenarkan atau diwajibkan untuk dikumpulkan oleh undang-undang.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.3 Tujuan Pengumpulan"
+},
+{
+"t": "li",
+"s": [
+[
+"Mewujudkan, mengesahkan dan mengurus akaun Pengguna;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Memproses penyenaraian nombor pendaftaran, konsainan, pembelian, lelongan dan pesanan berkaitan;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Melaksanakan pembayaran, pemulangan wang, pegangan / pelepasan deposit dan penyelarasan akaun;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Mengesahkan penjual, nombor pendaftaran, kenderaan dan maklumat transaksi serta mencegah penipuan, penyamaran dan aktiviti menyalahi undang-undang;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Mengendalikan khidmat pelanggan, aduan, pertikaian, rayuan dan permintaan Pengguna;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Mengurus kod jemputan Ejen, hubungan rujukan dan komisen, jika berkenaan;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Menghantar notis transaksi, keselamatan, perkhidmatan dan polisi;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Menyelenggara Platform, menambah baik ciri, menyelesaikan masalah dan melindungi keselamatan sistem;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Mematuhi undang-undang, perintah mahkamah, keperluan kawal selia dan permintaan penguatkuasaan undang-undang yang sah;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Menjalankan pemasaran dan analisis perkhidmatan apabila persetujuan sewajarnya diperoleh atau dibenarkan oleh undang-undang.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.4 Asas Pemprosesan dan Persetujuan"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform akan mendapatkan persetujuan Pengguna apabila dikehendaki oleh undang-undang terpakai, atau memproses data berdasarkan pelaksanaan kontrak, kewajipan undang-undang, kepentingan sah atau asas undang-undang lain yang terpakai. Pilihan berasingan hendaklah disediakan bagi pemasaran bukan keperluan, data peribadi sensitif tertentu atau aktiviti pemprosesan yang memerlukan persetujuan berasingan di sisi undang-undang. Pengguna boleh memohon penarikan persetujuan atau sekatan pemprosesan menurut undang-undang dan Polisi ini, tetapi penarikan tersebut mungkin menjejaskan ketersediaan ciri berkaitan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.5 Pendedahan dan Penerima Data"
+},
+{
+"t": "p",
+"s": [
+[
+"Apabila perlu dan sah, Platform boleh mendedahkan data kepada kategori penerima berikut: institusi pembayaran dan bank; penyedia pengesahan identiti dan pencegahan penipuan; penyedia perkhidmatan awan dan perisian; penyedia khidmat pelanggan dan komunikasi; penasihat undang-undang, audit dan profesional; pihak lawan transaksi (hanya setakat yang diperlukan untuk menyelesaikan transaksi atau sebagaimana diwajibkan undang-undang); jabatan kerajaan; JPJ; dan pihak berkuasa lain yang berhak menerima maklumat di sisi undang-undang. Platform hendaklah mengambil langkah munasabah untuk memastikan penyedia perkhidmatan memproses data hanya bagi tujuan yang dibenarkan dan tertakluk kepada kewajipan kerahsiaan serta keselamatan yang sewajarnya.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.6 Peranan Pembekal Perkhidmatan Teknikal STELLAR TECH STUDIO"
+},
+{
+"t": "p",
+"s": [
+[
+"STELLAR TECH STUDIO ialah pembekal bebas perkhidmatan pembangunan perisian dan sokongan teknikal kepada Platform. Jika STELLAR TECH STUDIO mengakses data peribadi untuk penyelenggaraan, penyelesaian masalah, pengehosan atau sokongan teknikal, pemprosesan tersebut hendaklah dibuat hanya berdasarkan arahan bertulis AI Concept Auto Sdn Bhd, kebenaran akses yang diperlukan dan skop perjanjian pemprosesan data antara pihak-pihak. Data tidak boleh digunakan untuk pemasaran sendiri, penjualan, perkongsian atau tujuan lain yang tidak berkaitan. Platform kekal bertanggungjawab memenuhi kewajipan undang-undangnya berdasarkan aturan pemprosesan data sebenar.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.7 Pemindahan Rentas Sempadan"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform mungkin menggunakan perkhidmatan awan, komunikasi, analitik atau teknikal yang terletak di luar Malaysia. Jika data peribadi dipindahkan ke luar negara, Platform hendaklah menilai tahap perlindungan di bidang kuasa penerima, pengecualian atau perlindungan yang terpakai mengikut keperluan pemindahan rentas sempadan PDPA dan panduan kawal selia, serta memaklumkan Pengguna atau mendapatkan persetujuan apabila diwajibkan undang-undang. Penyedia, negara dan perlindungan khusus: [UNTUK DISAHKAN DAN DIMASUKKAN DALAM DAFTAR PEMPROSESAN DATA].",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.8 Tempoh Penyimpanan"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform hanya menyimpan data peribadi selama yang diperlukan untuk memenuhi tujuan pengumpulan, melaksanakan kontrak, memenuhi kewajipan penyimpanan undang-undang dan kawal selia, mengendalikan pertikaian atau melindungi kepentingan sah. Penyedia platform perdagangan elektronik dan rekod transaksi mungkin diwajibkan undang-undang untuk disimpan sekurang-kurangnya tiga tahun; tempoh penyimpanan kategori data lain hendaklah ditentukan secara berasingan mengikut jenis data dan undang-undang terpakai. Selepas tempoh penyimpanan tamat, Platform akan mengambil langkah munasabah untuk memadam, memusnahkan atau menganonimkan data melainkan penyimpanan lanjut dibenarkan atau diwajibkan oleh undang-undang.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.9 Langkah Keselamatan"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform hendaklah melaksanakan langkah teknikal dan organisasi yang munasabah berdasarkan sensitiviti dan risiko data. Langkah tersebut boleh termasuk kawalan akses, pengesahan identiti, penyulitan atau perlindungan penghantaran, sandaran, audit log, kewajipan kerahsiaan pekerja, pengurusan vendor dan tindak balas insiden keselamatan. Tiada langkah keselamatan yang boleh menjamin keselamatan mutlak.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.10 Kebocoran Data"
+},
+{
+"t": "p",
+"s": [
+[
+"Jika kebocoran data peribadi berlaku atau disyaki berlaku, Platform hendaklah mengaktifkan proses tindak balas insiden, menyiasat skop dan kesan, membendung serta membetulkan insiden, dan membuat pemberitahuan yang diwajibkan kepada Pesuruhjaya Perlindungan Data Peribadi serta individu yang terjejas dalam tempoh yang ditetapkan undang-undang dan panduan kawal selia.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.11 Hak Pengguna"
+},
+{
+"t": "p",
+"s": [
+[
+"Tertakluk kepada undang-undang terpakai, Pengguna boleh memohon akses, pembetulan, pengemaskinian, penarikan persetujuan, sekatan pemprosesan, kebolehportabilitian data (jika berkenaan) atau hak berkanun yang lain. Platform boleh mengesahkan identiti Pengguna dan akan mengendalikan permintaan mengikut undang-undang. Permintaan boleh dihantar ke [EMEL PERHUBUNGAN PRIVASI UNTUK DIBERIKAN].",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.12 Individu Bawah Umur"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform tidak direka khusus untuk individu bawah umur. Individu bawah umur tidak digalakkan mendaftar atau menyertai pembayaran, lelongan dan transaksi. Jika Platform mendapati data individu bawah umur dikumpulkan tanpa kebenaran sewajarnya, Platform akan menilai perkara tersebut dan mengambil tindakan yang sesuai menurut undang-undang terpakai.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "2.13 Kemas Kini Polisi"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform boleh mengemas kini Polisi ini disebabkan perubahan undang-undang, teknikal atau perniagaan dan akan memaklumkan Pengguna sebagaimana dikehendaki undang-undang terpakai.",
+false
+]
+]
+}
+]
+},
+{
+"id": "cookies",
+"title": "3. Polisi Kuki, Peranti dan Teknologi Penjejakan",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"Platform mungkin menggunakan kuki, storan setempat, SDK, piksel, log dan teknologi seumpamanya untuk mengekalkan sesi log masuk, mengingati pilihan bahasa, melindungi keselamatan, menganalisis penggunaan dan menambah baik perkhidmatan.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Teknologi penting: Digunakan untuk log masuk akaun, keselamatan sesi, proses pembelian / lelongan dan pencegahan penipuan. Jika dinyahaktifkan, sesetengah ciri mungkin tidak berfungsi dengan baik.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Teknologi keutamaan: Mengingati bahasa, wilayah, antara muka dan tetapan Pengguna.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Teknologi analitik: Membantu Platform memahami penggunaan halaman, ralat dan prestasi. Penjejakan bukan keperluan hendaklah dikendalikan mengikut undang-undang terpakai dan mekanisme pengurusan persetujuan Platform.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Teknologi pemasaran: Jika Platform menggunakan pengiklanan atau penjejakan merentas laman pada masa hadapan, notis dan pilihan hendaklah disediakan apabila dikehendaki undang-undang terpakai.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Pengguna boleh mengurus sebahagian kuki melalui tetapan peranti atau pelayar, tetapi penyahaktifan teknologi penting mungkin menjejaskan perkhidmatan. SDK pihak ketiga, penyedia analitik dan tempoh penyimpanan khusus: [UNTUK DISAHKAN]. Polisi ini terpakai bersama Polisi Privasi.",
+false
+]
+]
+}
+]
+},
+{
+"id": "account",
+"title": "4. Polisi Akaun Pengguna dan Pengesahan Identiti",
+"blocks": [
+{
+"t": "h",
+"x": "4.1 Pendaftaran dan Keselamatan Akaun"
+},
+{
+"t": "p",
+"s": [
+[
+"Pada prinsipnya, setiap Pengguna hendaklah membuka akaun menggunakan maklumat peribadi atau perniagaan yang tulen dan boleh disahkan. Platform boleh meminta pengesahan nombor telefon, emel, dokumen identiti, alamat atau maklumat munasabah yang lain. Pengguna hendaklah menjaga kata laluan, kod pengesahan dan peranti dengan selamat serta tidak berkongsi akaun dengan orang lain.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "4.2 Keunikan Akaun dan Larangan Menyamar"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform boleh mengehadkan akaun pendua, palsu, pukal atau luar biasa. Tanpa kelulusan bertulis Platform, Pengguna tidak boleh memindah milik, menyewakan, menjual atau meminjamkan akaun. Pengguna hendaklah segera melaporkan log masuk tanpa kebenaran atau akaun yang disyaki telah diceroboh.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "4.3 Semakan Identiti dan Transaksi"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform boleh meminta maklumat tambahan, pengesahan semula atau menjalankan semakan manual semasa pembukaan akaun, penyenaraian, lelongan, pembelian, pemulangan wang, pengeluaran atau apabila aktiviti luar biasa dikesan. Semakan tersebut tidak merupakan jaminan mutlak Platform tentang pemilikan Pengguna, kesahan nombor pendaftaran atau hasil transaksi.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "4.4 Butiran Hubungan dan Kata Laluan"
+},
+{
+"t": "p",
+"s": [
+[
+"Pengguna hendaklah mengekalkan nombor telefon dan alamat emel yang sah. Tetapan semula kata laluan hendaklah dibuat melalui proses keselamatan yang ditetapkan Platform. Kakitangan Platform tidak akan meminta Pengguna mendedahkan kata laluan penuh atau kod pengesahan sekali guna.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "4.5 Perubahan Maklumat Akaun"
+},
+{
+"t": "p",
+"s": [
+[
+"Pengguna boleh mengemas kini maklumat peribadi melalui ciri yang tersedia dalam APP. Platform boleh meminta bukti tambahan bagi perubahan penting yang melibatkan nama, identiti, nombor telefon, akaun bank atau pemilikan transaksi.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "4.6 Kegagalan Pengesahan"
+},
+{
+"t": "p",
+"s": [
+[
+"Jika Pengguna gagal memberikan maklumat pengesahan yang munasabah, Platform boleh menggantung ciri transaksi berkaitan, menolak penyenaraian atau penyertaan lelongan, menangguhkan sementara pemprosesan dana yang dipertikaikan atau menamatkan akaun setakat yang dibenarkan undang-undang. Platform hendaklah menerangkan sebab dan menyediakan saluran rayuan jika boleh, kecuali maklumat pencegahan penipuan atau penguatkuasaan undang-undang yang tidak boleh didedahkan di sisi undang-undang.",
+false
+]
+]
+}
+]
+},
+{
+"id": "marketplace",
+"title": "5. Polisi Pasaran dan Transaksi Platform",
+"blocks": [
+{
+"t": "h",
+"x": "5.1 Maklumat Pasaran"
+},
+{
+"t": "p",
+"s": [
+[
+"Nombor pendaftaran, harga, imej, maklumat penjual, status dan keterangan yang dipaparkan di Pasaran mungkin dibekalkan oleh Platform, penjual atau sumber maklumat lain yang dibenarkan. Platform akan mengambil langkah semakan yang munasabah mengikut peranannya dan undang-undang terpakai, namun Pengguna tetap hendaklah mengesahkan maklumat penting sebelum melakukan transaksi.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"5.2 Jenis Transaksi Nombor Pendaftaran ",
+true
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Jualan: Penjual menyerahkan maklumat nombor pendaftaran dan harga jualan yang dijangka untuk semakan Platform dan penyenaraian melalui proses yang diluluskan.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Konsainan: Penjual memberi kuasa kepada Platform, di bawah perjanjian konsainan berasingan, untuk membantu promosi, pertanyaan atau pemadanan transaksi.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Pembelian: Pembeli melayari nombor pendaftaran dan menghantar permohonan pembelian atau pesanan melalui APP.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Lelongan: Pengguna membayar deposit dan mengemukakan bidaan mengikut terma lelongan khusus.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Penyimpanan: Pengguna memohon supaya nombor pendaftaran, kenderaan atau dokumen berkaitan disimpan oleh Platform atau pihak yang ditetapkan dan menerima dana yang berkaitan. Perniagaan ini tertakluk kepada pengesahan model undang-undang dan komersial dan bukan komitmen Platform sebelum dibuka.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "5.3 Harga dan Fi"
+},
+{
+"t": "p",
+"s": [
+[
+"Semua harga ialah amaun yang dipaparkan pada halaman pengesahan transaksi dan diterima oleh Pengguna. Tangkapan skrin produk semasa menunjukkan fi penyenaraian sebanyak RM30. Fi akhir, cukai, caj perkhidmatan, komisen, fi pembayaran dan caj lain hanya boleh dikutip selepas didedahkan dengan jelas oleh Platform dalam jadual fi dan halaman pengesahan transaksi. Platform tidak boleh menambah fi secara sewenang-wenangnya selepas transaksi jika fi tersebut tidak diterbitkan atau disahkan terlebih dahulu.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "5.4 Pembentukan Pesanan"
+},
+{
+"t": "p",
+"s": [
+[
+"Melainkan dinyatakan secara jelas pada halaman berkaitan, pernyataan minat, pertanyaan harga atau permohonan pembelian tidak semestinya membentuk pesanan yang telah diterima. Masa pembentukan pesanan, pihak yang berkontrak, kewajipan pembayaran, syarat pembatalan dan langkah penghantaran / pemindahan adalah tertakluk kepada halaman pengesahan pesanan dan perjanjian khusus yang berkenaan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "5.5 Kelayakan Nombor Pendaftaran dan Prosedur Rasmi"
+},
+{
+"t": "p",
+"s": [
+[
+"Mana-mana nombor pendaftaran yang dipaparkan atau diniagakan di Platform hendaklah diperuntukkan, didaftarkan, dipindahkan atau diproses mengikut keperluan JPJ dan undang-undang terpakai. Pembayaran, kejayaan lelongan atau status pesanan di Platform tidak bermaksud JPJ telah meluluskan atau menyelesaikan pemindahan pendaftaran nombor / kenderaan. Pengguna tidak boleh menganggap pesanan atau pengesahan Platform sebagai dokumen rasmi JPJ.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "5.6 Pengesahan Transaksi"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform boleh meminta maklumat pendaftaran, surat kebenaran, dokumen kenderaan dan bukti lain daripada penjual serta mengesahkannya dengan pihak berkuasa atau penyedia perkhidmatan berkaitan. Platform boleh menolak penyenaraian yang mempunyai maklumat tidak lengkap, pemilikan tidak jelas, disyaki dipalsukan, disita, tertakluk kepada sekatan atau berkemungkinan menyalahi undang-undang.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "5.7 Penyahsenaraian dan Penggantungan Transaksi"
+},
+{
+"t": "p",
+"s": [
+[
+"Jika maklumat tidak tepat, pertikaian, petunjuk penipuan, sekatan undang-undang, keperluan kawal selia atau risiko keselamatan dikenal pasti, Platform boleh menggantung, menyembunyikan atau menyahsenaraikan penyenaraian berkaitan dan memaklumkan Pengguna yang terjejas.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "5.8 Pemadanan Platform dan Hubungan antara Pihak"
+},
+{
+"t": "p",
+"s": [
+[
+"Sama ada Platform menjadi pihak kepada kontrak transaksi hendaklah dinyatakan pada setiap halaman transaksi. Jika Platform hanya menyediakan perkhidmatan pemadanan, pembeli dan penjual kekal bertanggungjawab terhadap kewajipan kontrak berkaitan pemilikan, harga, penghantaran dan prosedur pemindahan rasmi. Jika Platform bertindak secara langsung sebagai pembeli, penjual atau penerima bayaran yang menjadi pihak kontrak, Platform menanggung tanggungjawab yang berkaitan di bawah dokumen transaksi berkenaan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "5.9 Larangan Maklumat Mengelirukan"
+},
+{
+"t": "p",
+"s": [
+[
+"Penjual tidak boleh menerbitkan harga palsu, nombor pendaftaran rekaan, dakwaan pemilikan yang dibesar-besarkan, menyembunyikan sekatan atau membuat janji yang tidak dapat dibuktikan. Platform boleh meminta pembetulan atau penyingkiran iklan yang tidak tepat.",
+false
+]
+]
+}
+]
+},
+{
+"id": "buyer",
+"title": "6. Peraturan Pembeli dan Perjanjian Pembelian",
+"blocks": [
+{
+"t": "h",
+"x": "6.1 Pengesahan Pembeli"
+},
+{
+"t": "p",
+"s": [
+[
+"Sebelum membuat pesanan, pembeli hendaklah menyemak nombor pendaftaran, harga, penjual atau pihak transaksi, fi, tarikh akhir pembayaran, syarat pemulangan wang, status undang-undang nombor pendaftaran dan syarat pemindahan rasmi. Dengan menghantar pesanan, pembeli mengesahkan hasrat untuk bertransaksi berdasarkan syarat yang dinyatakan pada halaman pesanan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "6.2 Kewajipan Pembayaran"
+},
+{
+"t": "p",
+"s": [
+[
+"Pembeli hendaklah membuat pembayaran melalui kaedah yang ditetapkan Platform dalam tempoh yang dinyatakan pada pesanan. Tempoh pembayaran: [UNTUK DISAHKAN]. Melainkan halaman pesanan menyatakan sebaliknya, tangkap layar pembayaran atau pindahan yang dibuat sendiri tidak membuktikan bahawa Platform telah menerima dana. Status penerimaan yang disahkan oleh Platform atau institusi pembayaran hendaklah terpakai.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "6.3 Maklumat dan Kerjasama Pembeli"
+},
+{
+"t": "p",
+"s": [
+[
+"Pembeli hendaklah memberikan maklumat yang tepat untuk menyelesaikan transaksi, pengesahan identiti dan prosedur JPJ, serta menandatangani dokumen, menghadiri pengesahan atau melengkapkan prosedur rasmi tepat pada masanya. Pembeli boleh menanggung akibat menurut pesanan dan undang-undang terpakai jika kegagalan bekerjasama menyebabkan kelewatan atau kegagalan transaksi.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "6.4 Penyelesaian Transaksi"
+},
+{
+"t": "p",
+"s": [
+[
+"Sama ada transaksi telah selesai bergantung pada pembayaran, penyerahan dokumen dan langkah pendaftaran / pemindahan rasmi yang terpakai sebagaimana dinyatakan dalam pesanan. Pembayaran semata-mata, kelayakan menyertai lelongan atau penerimaan pemberitahuan sistem tidak secara automatik memindahkan hak undang-undang terhadap nombor pendaftaran.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "6.5 Keingkaran Pembeli"
+},
+{
+"t": "p",
+"s": [
+[
+"Jika pembeli lewat membayar, memberikan maklumat palsu, enggan melaksanakan pesanan yang telah diterima atau memintas proses transaksi Platform, Platform boleh menggantung pesanan, mengehadkan akaun, mengendalikan deposit atau menuntut kerugian yang boleh dituntut di sisi undang-undang mengikut peraturan yang diterbitkan terlebih dahulu. Sebarang potongan, pelucuthakan atau penalti mestilah mempunyai asas kontrak yang jelas, didedahkan lebih awal dan mematuhi undang-undang terpakai.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "6.6 Pemeriksaan dan Aduan Pembeli"
+},
+{
+"t": "p",
+"s": [
+[
+"Jika pembeli mendapati ketidakselarasan dalam maklumat nombor pendaftaran, representasi penjual atau dokumen transaksi, pembeli hendaklah segera mengemukakan nombor pesanan, bukti dan permintaan khusus melalui saluran aduan Platform. Hak pengguna berkanun tidak terjejas oleh Perjanjian ini.",
+false
+]
+]
+}
+]
+},
+{
+"id": "seller",
+"title": "7. Peraturan Penjual dan Penyenaraian Nombor Pendaftaran",
+"blocks": [
+{
+"t": "h",
+"x": "7.1 Kelayakan Penyenaraian"
+},
+{
+"t": "p",
+"s": [
+[
+"Penjual mestilah pemilik sah nombor pendaftaran / kenderaan atau memegang kebenaran sah yang mencukupi untuk menyenaraikan, menjual atau mengamanahkan nombor tersebut secara konsainan. Platform boleh meminta dokumen identiti, dokumen pendaftaran kenderaan, bukti pemerolehan nombor pendaftaran, surat kebenaran dan maklumat lain.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "7.2 Ketepatan Maklumat"
+},
+{
+"t": "p",
+"s": [
+[
+"Penjual hendaklah memastikan nombor pendaftaran, maklumat kenderaan, harga, status, imej, pemilikan dan apa-apa sekatan adalah benar dan tepat. Penjual tidak boleh menyenaraikan nombor atau hak berkaitan yang tidak berhak dilupuskannya, yang dicuri, disita, dipertikaikan atau dilarang diniagakan oleh undang-undang.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "7.3 Fi Penyenaraian"
+},
+{
+"t": "p",
+"s": [
+[
+"Paparan produk semasa menunjukkan fi penyenaraian jualan sebanyak RM30. Sama ada fi boleh dipulangkan, bila fi dikenakan dan sama ada ia terpakai kepada konsainan serta penyenaraian semula: [UNTUK DISAHKAN]. Platform hendaklah memaparkan fi akhir dan cukai sebelum penjual mengesahkan penyenaraian.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "7.4 Semakan dan Penerbitan"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform boleh menyemak dokumen, meminta bahan tambahan, menolak penyenaraian, mengehadkan paparan atau menyahsenarai penyenaraian. Semakan hanya menunjukkan bahawa Platform telah melengkapkan prosesnya sendiri; ia bukan pengesahan oleh pihak berkuasa kerajaan mengenai pemilikan atau kelayakan pemindahan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "7.5 Harga dan Kebenaran"
+},
+{
+"t": "p",
+"s": [
+[
+"Penjual hendaklah memberikan harga jualan yang boleh diterima atau memberi kuasa kepada Platform untuk berunding di bawah perjanjian konsainan. Tanpa kebenaran nyata penjual, Platform dan Ejen tidak boleh mengurangkan harga, menjanjikan diskaun atau menerima syarat lain bagi pihak penjual.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "7.6 Penyenaraian Berganda dan Penarikan Balik"
+},
+{
+"t": "p",
+"s": [
+[
+"Nombor pendaftaran yang sama tidak boleh disenaraikan melalui beberapa akaun atau tertakluk kepada komitmen jualan yang bercanggah. Penjual yang memohon penarikan balik hendaklah mematuhi kewajipan pesanan, lelongan dan konsainan yang telah wujud. Fi penarikan balik dan sama ada penarikan dibenarkan selepas lelongan bermula: [UNTUK DISAHKAN].",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "7.7 Penyelesaian dan Penyerahan"
+},
+{
+"t": "p",
+"s": [
+[
+"Penjual hendaklah menyediakan dokumen asal, menandatangani dokumen pemindahan, bekerjasama dalam pengesahan dan melengkapkan prosedur JPJ yang terpakai sebagaimana dikehendaki pesanan. Penjual tidak boleh menjual atau melupuskan nombor pendaftaran yang sama di tempat lain sebelum menerima pengesahan Platform.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "7.8 Liabiliti Penjual"
+},
+{
+"t": "p",
+"s": [
+[
+"Penjual bertanggungjawab menurut kontrak dan undang-undang terpakai terhadap kerugian yang disebabkan oleh representasi palsu, kecacatan hak milik, sekatan yang disembunyikan, jualan berganda atau kegagalan melaksanakan kewajipan. Platform boleh menggantung akaun penjual dan pemprosesan dana berkaitan serta bekerjasama dengan siasatan sebagaimana dikehendaki undang-undang.",
+false
+]
+]
+}
+]
+},
+{
+"id": "consign",
+"title": "8. Perjanjian Konsainan Nombor Pendaftaran",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"Perjanjian ini terpakai apabila penjual memberi kuasa kepada AI Concept Auto Sdn Bhd untuk membantu memaparkan, mempromosikan, mengendalikan pertanyaan atau memadankan transaksi bagi nombor pendaftaran tertentu di Platform. Skop perkhidmatan yang tepat hendaklah disahkan dalam setiap pesanan konsainan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "8.1 Maklumat Konsainan"
+},
+{
+"t": "p",
+"s": [
+[
+"Pemberi konsainan hendaklah memberikan nama / nama syarikat, butiran hubungan, nombor pendaftaran, harga jualan yang dijangka, harga minimum yang boleh diterima (jika berkenaan), bukti pemilikan dan dokumen kebenaran. Borang maklumat konsainan: [DIISI MELALUI BORANG APP DAN PERJANJIAN TAMBAHAN].",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "8.2 Skop Kuasa"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform hanya boleh menerbitkan maklumat, menjawab pertanyaan, mengatur semakan dokumen, membantu rundingan harga atau memajukan transaksi dalam skop yang dibenarkan secara nyata oleh pemberi konsainan. Sama ada Platform boleh menerima tawaran, menandatangani dokumen atau mengutip dana bagi pihak pemberi konsainan hendaklah diberikan kuasa secara berasingan dan bertulis bagi setiap perkara. Tanpa kuasa yang jelas, Platform tidak mempunyai kuasa membuat keputusan bagi pihak pemberi konsainan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "8.3 Harga dan Fi"
+},
+{
+"t": "p",
+"s": [
+[
+"Harga jualan yang dijangka, harga minimum yang boleh diterima, fi perkhidmatan Platform, komisen penyelesaian, fi pembayaran dan layanan cukai: [UNTUK DISAHKAN]. Platform hendaklah mengesahkan perkara ini secara bertulis atau elektronik sebelum konsainan bermula dan tidak boleh menaikkannya secara unilateral selepas itu.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "8.4 Dokumen dan Ketepatan"
+},
+{
+"t": "p",
+"s": [
+[
+"Pemberi konsainan menjamin bahawa mereka berhak melantik Platform dan semua dokumen yang diserahkan adalah tulen, sah dan belum dibatalkan. Platform boleh mengesahkan dokumen dan meminta bahan tambahan. Pemberi konsainan hendaklah segera memaklumkan Platform tentang sebarang perubahan pemilikan, pendaftaran, penyitaan, kehilangan atau pertikaian.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "8.5 Komunikasi dan Tawaran Pembeli"
+},
+{
+"t": "p",
+"s": [
+[
+"Selepas menerima tawaran, Platform akan memaklumkan pemberi konsainan mengikut kaedah yang dibenarkan. Melainkan diberi kuasa secara nyata, Platform tidak menjamin bahawa tawaran akan diterima dan tidak mewakili bahawa pemberi konsainan telah berkomitmen untuk menjual.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "8.6 Tempoh dan Penamatan"
+},
+{
+"t": "p",
+"s": [
+[
+"Tempoh konsainan: [UNTUK DISAHKAN]. Pemberi konsainan boleh memohon penamatan menurut Perjanjian ini, kecuali bagi pesanan yang telah diterima, lelongan yang telah bermula, hak pihak ketiga yang telah diwujudkan atau perkara yang tidak boleh dibatalkan di sisi undang-undang. Platform boleh menggantung atau menamatkan konsainan kerana maklumat tidak tepat, disyaki menyalahi undang-undang atau kebimbangan keselamatan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "8.7 Penyelesaian dan Dana"
+},
+{
+"t": "p",
+"s": [
+[
+"Syarat penyelesaian, penerima dana, masa penyelesaian bayaran, potongan dan tanggungjawab pemulangan wang hendaklah dinyatakan dalam pesanan konsainan khusus. Sehingga perkara ini disahkan, Perjanjian ini tidak memberi kuasa kepada Platform untuk menganggap dana pembeli sebagai dana milik Platform.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "8.8 Liabiliti dan Ganti Rugi"
+},
+{
+"t": "p",
+"s": [
+[
+"Pemberi konsainan bertanggungjawab terhadap pemilikan, kuasa dan maklumat yang diserahkan. Platform bertanggungjawab terhadap perkhidmatan yang benar-benar dipersetujui untuk disediakan dan liabiliti yang dikenakan ke atasnya oleh undang-undang. Tiada pihak boleh mengecualikan liabiliti yang tidak boleh dikecualikan secara sah.",
+false
+]
+]
+}
+]
+},
+{
+"id": "auction",
+"title": "9. Terma dan Syarat Lelongan",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"Peraturan ini terpakai kepada semua item nombor pendaftaran yang ditandakan sebagai lelongan di Platform. Halaman khusus setiap lelongan, harga permulaan, kenaikan bidaan, deposit, masa mula dan masa tamat menjadi sebahagian daripada Peraturan ini.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.1 Kelayakan"
+},
+{
+"t": "p",
+"s": [
+[
+"Peserta hendaklah mempunyai akaun yang sah dan melengkapkan pengesahan identiti yang dikehendaki Platform. Platform boleh menetapkan kriteria kelayakan, deposit dan syarat lain bagi lelongan tertentu. Pengguna tidak boleh menggunakan beberapa akaun untuk mengelakkan sekatan atau memanipulasi lelongan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.2 Deposit"
+},
+{
+"t": "p",
+"s": [
+[
+"Peserta hendaklah membayar deposit yang dipaparkan pada halaman lelongan sebelum membuat bidaan. Jumlah deposit boleh berbeza antara lelongan dan mesti dipaparkan dengan jelas sebelum penyertaan. Deposit menjamin pelaksanaan kewajipan lelongan dan bukan pembayaran penuh harga pembelian nombor pendaftaran.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.3 Bidaan"
+},
+{
+"t": "p",
+"s": [
+[
+"Peserta hendaklah mengemukakan bidaan mengikut kenaikan bidaan dan peraturan bidaan minimum yang dipaparkan. Hanya bidaan sah yang berjaya diterima dan disahkan oleh pelayan Platform menjadi bidaan rasmi. Masa yang dipaparkan pada peranti Pengguna, masa permintaan dihantar melalui rangkaian atau permintaan yang tidak disahkan sistem tidak menjadi bidaan sah.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.4 Bidaan Tertinggi dan Bidaan Sama Nilai"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform mengemas kini bidaan tertinggi berdasarkan bidaan sah yang direkodkan oleh pelayan dan peraturan yang diterbitkan pada halaman lelongan. Jika bidaan dengan jumlah yang sama diterima, bidaan sah yang pertama kali berjaya diterima dan disahkan oleh pelayan Platform akan diutamakan. Jika sistem tidak dapat menentukan turutan dengan boleh dipercayai, Platform hendaklah menggantung lelongan dan menyiasat, dan tidak boleh memilih pemenang secara sewenang-wenangnya.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.5 Penutupan Lelongan"
+},
+{
+"t": "p",
+"s": [
+[
+"Lelongan tamat secara automatik pada masa tamat yang dipaparkan pada halaman. Masa pelayan Platform akan digunakan. Sama ada lelongan mempunyai lanjutan automatik pada saat akhir: [UNTUK DISAHKAN]. Jika kegagalan sistem, serangan siber, anomali data atau peristiwa penting lain mungkin menjejaskan keadilan, Platform boleh menggantung, melanjutkan, membatalkan atau menjadualkan semula lelongan, merekodkan sebab dan memaklumkan peserta.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.6 Pengesahan Bidaan Berjaya"
+},
+{
+"t": "p",
+"s": [
+[
+"Selepas lelongan tamat, sistem mengenal pasti pembida tertinggi sementara mengikut bidaan sah dan peraturan yang diterbitkan. Platform hendaklah menjalankan semakan transaksi, identiti dan kelayakan pembayaran yang diperlukan. Notis kemenangan tidak bermaksud JPJ telah menyelesaikan pendaftaran atau pemindahan nombor pendaftaran.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.7 Tarikh Akhir Pembayaran Pembida Berjaya"
+},
+{
+"t": "p",
+"s": [
+[
+"Pembida yang berjaya hendaklah membayar baki harga pembelian dan bekerjasama dalam prosedur transaksi dalam tempoh [UNTUK DISAHKAN: TEMPOH PEMBAYARAN]. Akibat pembayaran lewat, tempoh ihsan, penggantian oleh pembida kedua tertinggi dan akibat terhadap deposit hendaklah diterbitkan dengan jelas sebelum lelongan bermula. Pelucuthakan atau penalti tidak boleh diperkenalkan secara retrospektif jika tidak diterbitkan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.8 Deposit Pembida yang Tidak Berjaya"
+},
+{
+"t": "p",
+"s": [
+[
+"Deposit pembida yang tidak berjaya pada prinsipnya hendaklah diproses untuk pelepasan / pemulangan dalam tempoh 24 jam selepas lelongan tamat. Penerimaan sebenar mungkin dipengaruhi oleh bank, institusi pembayaran dan proses penyelesaian. Jika semakan keselamatan akaun, pembekuan undang-undang, siasatan penipuan atau pertikaian dana berlaku, Platform boleh menangguhkan pemprosesan setakat yang dibenarkan undang-undang dan memaklumkan Pengguna.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.9 Deposit Pembida yang Berjaya"
+},
+{
+"t": "p",
+"s": [
+[
+"Deposit pembida yang berjaya kekal dibekukan sehingga pesanan dilaksanakan dan digunakan, dipulangkan atau dikendalikan mengikut peraturan yang diterbitkan pada halaman lelongan. Kaedah penggunaan dan masa pelepasan khusus: [UNTUK DISAHKAN].",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.10 Keingkaran dan Pengendalian Deposit"
+},
+{
+"t": "p",
+"s": [
+[
+"Jika pembida yang berjaya enggan membayar, memberikan maklumat palsu atau tanpa sebab munasabah enggan menyelesaikan transaksi, Platform boleh mengendalikan deposit menurut peraturan keingkaran yang diterbitkan terlebih dahulu dan mematuhi undang-undang. Platform tidak boleh melucutkan deposit secara sewenang-wenangnya. Asas, kadar, pengiraan kerugian dan saluran rayuan bagi sebarang potongan hendaklah didedahkan terlebih dahulu.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.11 Penarikan Balik Penjual dan Pembatalan Platform"
+},
+{
+"t": "p",
+"s": [
+[
+"Akibat jika penjual menarik balik sebelum atau semasa lelongan, atau Platform membatalkan lelongan kerana isu maklumat atau undang-undang, hendaklah dikendalikan menurut peraturan yang diterbitkan untuk lelongan tersebut terlebih dahulu. Jika tiada peraturan dinyatakan, prinsip layanan adil, pemulangan dana yang tidak dipertikaikan dan pematuhan undang-undang terpakai hendaklah digunakan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.12 Larangan Manipulasi"
+},
+{
+"t": "p",
+"s": [
+[
+"Bidaan palsu, pakatan sulit, menaikkan harga, menekan harga, penggunaan akaun orang lain, gangguan sistem, eksploitasi kelemahan atau kelakuan lain yang menjejaskan keadilan lelongan adalah dilarang. Platform boleh menyiasat, menggantung akaun, membatalkan bidaan luar biasa atau mengambil langkah sah yang lain serta menyimpan rekod audit.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "9.13 Rekod Lelongan"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform hendaklah menyimpan ID lelongan, peserta, jumlah bidaan, cap masa pelayan, perubahan status, insiden sistem dan rekod tindakan Pentadbir untuk tujuan audit dan pengendalian pertikaian.",
+false
+]
+]
+}
+]
+},
+{
+"id": "wallet",
+"title": "10. Polisi Dompet, Tambah Nilai dan Dana (Versi A / Versi B)",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"Bahagian ini menyediakan dua versi yang saling eksklusif. Sebelum pelancaran, Platform hendaklah memilih satu versi selepas semakan undang-undang dan hanya menerbitkan versi yang sepadan dengan struktur dana sebenar. Platform tidak boleh menggambarkan penjagaan dana sendiri dan akaun pembayaran pihak ketiga sebagai aturan yang sama.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "10.1 Peraturan Bersama"
+},
+{
+"t": "li",
+"s": [
+[
+"Dompet hendaklah memaparkan baki keseluruhan, baki tersedia dan baki dibekukan secara berasingan. Baki keseluruhan tidak semestinya sama dengan amaun yang boleh dikeluarkan atau digunakan serta-merta.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Jumlah tambah nilai minimum ialah RM500. Jumlah tambah nilai maksimum: [UNTUK DISAHKAN].",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Baki dompet tidak boleh dipindahkan, dihadiahkan, dijual atau ditukar secara persendirian antara Pengguna.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Dompet hanya boleh digunakan bagi tujuan yang dinyatakan secara jelas dalam APP dan telah disemak dari segi undang-undang. Penggunaan yang mungkin termasuk pesanan nombor pendaftaran, deposit lelongan dan fi Platform. Penyertaan kumpulan hadiah dan perkhidmatan penyimpanan hanya boleh diaktifkan selepas pengesahan undang-undang.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Pengguna boleh memohon pemulangan baki tambah nilai yang belum digunakan dan layak. Pemulangan tambah nilai, pemulangan transaksi, pelepasan deposit dan pengeluaran ialah proses yang berbeza.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Platform tidak boleh memotong, melucutkan atau menukar baki Pengguna menjadi hasil Platform tanpa peraturan yang didedahkan dan asas undang-undang.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "10.2 Versi A: Platform Mengutip dan Menyimpan Dana Pengguna Sendiri"
+},
+{
+"t": "p",
+"s": [
+[
+"[JANGAN DIAKTIFKAN melainkan peguam Malaysia dan profesional kawal selia berkaitan mengesahkan bahawa model dana sebenar boleh beroperasi secara sah dan semua lesen, kelulusan atau pengecualian yang diperlukan telah diperoleh.]",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Di bawah Versi A, AI Concept Auto Sdn Bhd menerima terus tambah nilai Pengguna dan mengurus lejar Platform. Sebelum pelancaran, Platform hendaklah menentukan sama ada model ini merupakan pengeluaran wang elektronik, perkhidmatan pembayaran, penjagaan dana pelanggan atau aktiviti lain yang dikawal selia. Jika undang-undang menghendaki lesen, pengasingan dana pelanggan, akaun amanah, keperluan modal, aturan penebusan atau perlindungan lain, Platform hendaklah melaksanakannya terlebih dahulu. Polisi ini tidak menggantikan kebenaran kawal selia.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Platform hendaklah mendedahkan dengan jelas kepada Pengguna: bank / pemegang akaun tempat dana sebenarnya disimpan; sifat akaun; sama ada dana diasingkan; hak undang-undang Pengguna terhadap dana; pengendalian jika Platform menjadi insolven atau menghentikan perniagaan; prosedur pemulangan dan penebusan; skop perlindungan dana; serta risiko yang tidak dilindungi. Semua butiran ini kini [UNTUK DISAHKAN].",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Di bawah Versi A, baki Pengguna dikira hanya berdasarkan dana yang benar-benar diterima dan disahkan oleh Platform serta rekod transaksi berkaitan. Platform hendaklah menyelenggara lejar individu Pengguna, membuat penyelarasan berkala, memantau transaksi luar biasa, mengawal akses dan mewujudkan prosedur untuk menyelesaikan perbezaan dana.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "10.3 Versi B: Akaun Dana Disediakan oleh Institusi Pembayaran Berlesen"
+},
+{
+"t": "p",
+"s": [
+[
+"[JANGAN DIAKTIFKAN sehingga perjanjian rasmi ditandatangani dengan institusi pembayaran dan skop perkhidmatan serta aturan dana disahkan.]",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Di bawah Versi B, akaun dana atau wang elektronik disediakan oleh [UNTUK DILENGKAPKAN: NAMA SAH INSTITUSI PEMBAYARAN]. Institusi pembayaran bertanggungjawab terhadap perkhidmatan pembayaran / dana terkawal dalam skop lesen dan perjanjian perkhidmatannya. AI Concept Auto Sdn Bhd bertanggungjawab terhadap pesanan Platform, antara muka Pengguna dan rekod transaksi Platform. Pengguna hendaklah turut membaca terma, polisi privasi dan pendedahan fi institusi pembayaran yang terpakai.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Platform hendaklah menyatakan identiti undang-undang institusi pembayaran, status kawal selia, aturan perlindungan dana pelanggan, mekanisme pemulangan dan penebusan, saluran aduan, pengendalian gangguan perkhidmatan dan pembahagian tanggungjawab. Platform tidak boleh mendakwa bahawa status berlesen institusi pembayaran bermaksud semua transaksi atau fungsi dompet Platform telah diluluskan oleh pengawal selia.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "10.4 Tambah Nilai"
+},
+{
+"t": "p",
+"s": [
+[
+"Pengguna hendaklah menambah nilai melalui kaedah pembayaran yang dibenarkan dan dipaparkan dalam APP. Jumlah minimum tambah nilai ialah RM500. Jumlah maksimum dan had harian / bulanan: [UNTUK DISAHKAN]. Tambah nilai hanya berjaya apabila disahkan oleh Platform atau institusi pembayaran. Pengguna tidak boleh menambah nilai menggunakan instrumen pembayaran orang lain, akaun tanpa kebenaran atau dana daripada sumber yang tidak diketahui.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "10.5 Amaun Dibekukan"
+},
+{
+"t": "p",
+"s": [
+[
+"Baki yang dibekukan untuk deposit lelongan, pesanan belum selesai, pertikaian atau keperluan undang-undang bukan baki tersedia. Amaun yang dibekukan tidak boleh digunakan untuk pesanan lain, pemindahan atau pengeluaran. Sebab, amaun, pesanan berkaitan dan syarat jangkaan pelepasan hendaklah dipaparkan dalam rekod APP.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "10.6 Tiada Pemindahan dan Pencegahan Pengubahan Wang Haram"
+},
+{
+"t": "p",
+"s": [
+[
+"Pengguna tidak boleh memindahkan baki dompet kepada Pengguna lain atau membeli, menjual, menukar atau menggunakannya untuk kutipan / pembayaran bagi pihak orang lain. Platform boleh menyemak tambah nilai luar biasa, pemulangan wang yang kerap, akaun dikongsi, ketidakpadanan identiti, sumber dana luar biasa atau penipuan yang disyaki, dan boleh meminta maklumat tambahan, menggantung transaksi atau membuat laporan kepada pihak berkuasa yang kompeten sebagaimana dikehendaki undang-undang. Platform tidak boleh melucutkan dana secara sewenang-wenangnya hanya dengan alasan “pencegahan pengubahan wang haram”; sekatan hendaklah mempunyai asas undang-undang dan mengikut prosedur sewajarnya.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "10.7 Sejarah Transaksi"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform hendaklah menyediakan sejarah transaksi yang boleh diakses dan sekurang-kurangnya menunjukkan tarikh transaksi, ID transaksi, jenis transaksi, amaun, mata wang, status, pesanan atau nombor pendaftaran berkaitan, rujukan pembayaran (jika berkenaan) dan fi berkaitan. Pengguna hendaklah segera melaporkan kesilapan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "10.8 Kesilapan Baki dan Pertikaian"
+},
+{
+"t": "p",
+"s": [
+[
+"Jika Pengguna mendapati tambah nilai tidak dikreditkan, potongan berganda, amaun salah atau transaksi tanpa kebenaran, Pengguna hendaklah segera mengemukakan ID transaksi dan bukti melalui khidmat pelanggan rasmi. Platform hendaklah menyiasat dan menjawab dalam tempoh yang munasabah. Jika institusi pembayaran terlibat, Platform boleh merujuk perkara tersebut kepada institusi itu dan membantu tindakan susulan.",
+false
+]
+]
+}
+]
+},
+{
+"id": "refund",
+"title": "11. Polisi Pemulangan Wang, Pengeluaran dan Pembatalan",
+"blocks": [
+{
+"t": "h",
+"x": "11.1 Perbezaan antara Pemulangan Wang dan Pengeluaran"
+},
+{
+"t": "p",
+"s": [
+[
+"Pemulangan wang (Refund) ialah pemulangan wang kepada Pengguna disebabkan tambah nilai yang belum digunakan, pembatalan pesanan atau pelarasan transaksi. Pengeluaran (Withdrawal) ialah pemindahan baki yang layak dikeluarkan ke akaun bank atas nama Pengguna sendiri. Kedua-dua konsep ini tidak boleh dianggap sama. Butang APP semasa disyorkan menggunakan label “Permohonan Pemulangan Wang” melainkan Platform benar-benar menawarkan perkhidmatan pengeluaran dan telah mengesahkannya melalui semakan undang-undang.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "11.2 Baki Tambah Nilai yang Belum Digunakan"
+},
+{
+"t": "p",
+"s": [
+[
+"Pengguna boleh memohon pemulangan baki tambah nilai yang belum digunakan, tidak dibekukan, tidak digunakan untuk pesanan yang telah diterima dan tidak tertakluk kepada potongan sah lain. Sama ada pemulangan dibuat ke kaedah pembayaran asal, sama ada boleh dipindahkan ke akaun bank Pengguna sendiri, masa pemprosesan dan fi: [UNTUK DISAHKAN]. Perkara ini hendaklah didedahkan sebelum tambah nilai.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "11.3 Kaedah Pembayaran Asal dan Pengesahan Identiti"
+},
+{
+"t": "p",
+"s": [
+[
+"Pada prinsipnya, pemulangan wang hendaklah dibuat melalui saluran pembayaran asal bagi mengurangkan risiko penipuan dan pengubahan wang haram. Jika saluran asal tidak tersedia, Platform boleh, selepas mengesahkan identiti dan pemilikan akaun, memulangkan wang ke akaun atas nama Pengguna sendiri mengikut peraturan institusi pembayaran dan undang-undang terpakai. Pemulangan tidak boleh dibuat ke akaun pihak ketiga yang belum disahkan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "11.4 Pemulangan Wang Pesanan"
+},
+{
+"t": "p",
+"s": [
+[
+"Pemulangan wang akibat pembatalan pesanan, kegagalan penjual melaksanakan kewajipan, ketidaklayakan nombor pendaftaran, pembayaran berganda atau keadaan lain tertakluk kepada pesanan dan perjanjian khusus. Platform hendaklah menerangkan amaun pemulangan, potongan, asas dan jangkaan masa pemprosesan kepada Pengguna.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "11.5 Amaun yang Tidak Boleh Dipulangkan Serta-merta"
+},
+{
+"t": "p",
+"s": [
+[
+"Deposit lelongan yang masih dibekukan, amaun yang dipertikaikan dan sedang disemak, amaun yang dibekukan oleh undang-undang atau amaun yang telah diselesaikan dengan kebenaran Pengguna mungkin tidak boleh dipulangkan serta-merta. Platform hendaklah menerangkan sebab pegangan dan syarat pelepasan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "11.6 Tempoh Pemprosesan dan Fi Pemulangan"
+},
+{
+"t": "p",
+"s": [
+[
+"Tempoh pemprosesan standard: [UNTUK DISAHKAN]; fi pemulangan wang: [UNTUK DISAHKAN]. Jika institusi pembayaran atau bank pihak ketiga mempunyai tempoh pemprosesan berasingan, Platform hendaklah menyatakan anggaran masa pada halaman transaksi dan mengenal pasti bahagian yang berada di luar kawalan Platform.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "11.7 Penolakan Pemulangan dan Rayuan"
+},
+{
+"t": "p",
+"s": [
+[
+"Jika permohonan pemulangan wang ditolak, Platform hendaklah, setakat yang dibenarkan undang-undang, menerangkan sebab, peraturan yang terpakai dan saluran rayuan. Polisi dalaman tidak boleh mengecualikan hak pengguna berkanun terhadap pemulangan wang, pemulangan barang atau remedi.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "11.8 Pengeluaran (Jika Diaktifkan)"
+},
+{
+"t": "p",
+"s": [
+[
+"Jika Platform mengaktifkan pengeluaran, Platform hendaklah mendedahkan secara berasingan takrif baki yang boleh dikeluarkan, amaun minimum / maksimum, fi, masa pemprosesan, pengesahan akaun, sebab penolakan, penarikan permohonan dan sekatan institusi pembayaran. Pengeluaran hanya boleh dibuat ke akaun yang disahkan atas nama Pengguna sendiri, melainkan undang-undang menghendaki sebaliknya. Status fungsi pengeluaran semasa: [BELUM DISAHKAN / BELUM DIAKTIFKAN].",
+false
+]
+]
+}
+]
+},
+{
+"id": "deposit",
+"title": "12. Polisi Deposit dan Dana yang Dibekukan",
+"blocks": [
+{
+"t": "h",
+"x": "12.1 Tujuan Deposit"
+},
+{
+"t": "p",
+"s": [
+[
+"Deposit digunakan untuk menjamin kewajipan pelaksanaan Pengguna dalam lelongan atau pesanan tertentu. Jumlah deposit bagi setiap lelongan, masa pembayaran, sama ada baki dompet boleh digunakan dan entiti yang memegang dana hendaklah dipaparkan dengan jelas sebelum penyertaan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "12.2 Pegangan dan Pelepasan"
+},
+{
+"t": "p",
+"s": [
+[
+"Selepas deposit berjaya dibayar, Platform menandakan amaun berkaitan sebagai dibekukan. Deposit pembida yang tidak berjaya pada prinsipnya hendaklah diproses untuk pelepasan dalam tempoh 24 jam selepas lelongan tamat; penerimaan sebenar tertakluk kepada saluran pembayaran. Deposit pembida yang berjaya dikendalikan mengikut peraturan pelaksanaan pesanan dan potongan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "12.3 Potongan atau Pelucuthakan"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform hanya boleh memotong deposit dalam skop yang dibenarkan oleh peraturan jelas yang telah diterima Pengguna terlebih dahulu, pesanan yang sah dan undang-undang terpakai. Sebelum potongan, Platform hendaklah merekodkan sebab, amaun, pengiraan, bukti dan pesanan berkaitan, serta memaklumkan Pengguna dan menyediakan peluang rayuan setakat yang dibenarkan undang-undang.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "12.4 Dana yang Dipertikaikan"
+},
+{
+"t": "p",
+"s": [
+[
+"Jika terdapat siasatan penipuan, pembayaran berganda, pertikaian pemilikan, arahan mahkamah / pengawal selia atau keadaan munasabah lain yang disokong asas undang-undang, Platform boleh mengehadkan sementara amaun yang dipertikaikan. Sekatan hendaklah dihadkan kepada amaun berkaitan setakat yang boleh dilakukan dan tidak boleh meliputi semua baki Pengguna yang tidak dipertikaikan tanpa asas sewajarnya.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "12.5 Rekod dan Penyelarasan"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform hendaklah menyimpan rekod lengkap deposit yang diterima, dibekukan, digunakan, dilepaskan, dipulangkan dan dilaraskan, serta memastikan paparan dompet sepadan dengan dana sebenar / rekod institusi pembayaran.",
+false
+]
+]
+}
+]
+},
+{
+"id": "agent",
+"title": "13. Peraturan Penyertaan dan Kerjasama Ejen",
+"blocks": [
+{
+"t": "h",
+"x": "13.1 Kelayakan"
+},
+{
+"t": "p",
+"s": [
+[
+"Ejen hanya boleh memohon untuk menyertai melalui kod jemputan Pentadbir yang sah. Kod jemputan tidak boleh dijual secara terbuka, dipindahkan atau disalahgunakan. Platform boleh menyemak identiti, butiran hubungan, latar belakang dan maklumat munasabah lain pemohon serta berhak meluluskan atau menolak permohonan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "13.2 Status Ejen"
+},
+{
+"t": "p",
+"s": [
+[
+"Ejen ialah rakan kerjasama promosi / rujukan yang bebas. Melainkan perjanjian pekerjaan atau agensi bertulis yang berasingan menyatakan sebaliknya, penyertaan dalam Platform tidak menjadikan Ejen pekerja, rakan kongsi, ejen undang-undang atau wakil yang diberi kuasa menandatangani bagi pihak Platform. Ejen tidak boleh mendakwa mempunyai kuasa membuat komitmen tanpa kebenaran bagi pihak Platform.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "13.3 Tatakelakuan"
+},
+{
+"t": "li",
+"s": [
+[
+"Jangan membuat promosi palsu, menjamin pulangan, menjamin kejayaan lelongan atau menjamin kelulusan JPJ;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Jangan mengutip secara persendirian wang yang perlu dibayar kepada Platform atau meminta Pengguna membayar ke akaun peribadi;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Jangan mengubah harga, fi, pemulangan wang atau syarat transaksi Platform tanpa kuasa;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Jangan menggunakan iklan, tanda dagangan, imej atau maklumat Pengguna yang tidak diluluskan;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Jangan menyamar sebagai Pentadbir, pihak berkuasa kerajaan, JPJ atau institusi pembayaran;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Jangan mendorong Pengguna memintas pembayaran Platform, memalsukan transaksi atau menyertai aktiviti menyalahi undang-undang;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Jangan mengumpul, menyimpan atau menghantar dokumen identiti, kad pendaftaran kenderaan atau maklumat bank Pengguna tanpa kebenaran.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "13.4 Kod Rujukan dan Atribusi"
+},
+{
+"t": "p",
+"s": [
+[
+"Kod rujukan Ejen digunakan untuk merekodkan sumber rujukan. Kaedah mengesahkan hubungan rujukan, tempoh atribusi, pengendalian konflik rujukan berganda dan peraturan perubahan: [UNTUK DISAHKAN]. Kod rujukan semata-mata tidak bermaksud Pengguna telah menyelesaikan transaksi dan tidak secara automatik menghasilkan komisen.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "13.5 Komisen"
+},
+{
+"t": "p",
+"s": [
+[
+"Pencetus komisen, kadar / amaun, asas pengiraan, masa pembayaran, penarikan balik komisen bagi pesanan yang dipulangkan, tanggungjawab cukai dan pengendalian pertikaian: [UNTUK DISAHKAN]. Platform hendaklah memberikan jadual komisen dan peraturan bertulis sebelum Ejen memulakan promosi. Komisen yang belum diterbitkan tidak boleh dikenakan secara retrospektif atau digunakan untuk mengubah secara unilateral hak komisen yang telah terakru.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "13.6 Penggantungan dan Penamatan Ejen"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform boleh menggantung atau menamatkan status Ejen kerana promosi palsu, penipuan, kutipan dana tanpa kebenaran, pendedahan data, tindakan yang merosakkan reputasi Platform atau pelanggaran Peraturan ini. Komisen yang telah diperoleh tetapi belum diselesaikan hendaklah dikira mengikut kontrak, bukti dan undang-undang terpakai dan tidak boleh dilucutkan secara sewenang-wenangnya.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "13.7 Tiada Eksklusiviti dan Konflik Kepentingan"
+},
+{
+"t": "p",
+"s": [
+[
+"Melainkan dipersetujui secara bertulis, Ejen tidak boleh mendakwa mempunyai hak eksklusif bagi wilayah atau pelanggan tertentu. Ejen hendaklah mendedahkan sebarang konflik kepentingan yang boleh menjejaskan ketidakberpihakan rujukan.",
+false
+]
+]
+}
+]
+},
+{
+"id": "prize",
+"title": "14. Peraturan Kumpulan Hadiah dan Cabutan Berbayar",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"[JANGAN DIAKTIFKAN SEBELUM SEMAKAN UNDANG-UNDANG. Bahagian ini tidak mengesahkan kesahan aktiviti yang dicadangkan. Tiada pembayaran atau cabutan boleh dibuka sebelum nasihat undang-undang bertulis dan apa-apa kelulusan yang diperlukan diperoleh.]",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.1 Sifat Aktiviti dan Syarat Pelancaran"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform bercadang menyediakan penyertaan berbayar, dengan setiap Pengguna dibenarkan menyertai sekali sahaja bagi setiap kumpulan hadiah, dan cabutan sistem dicetuskan apabila had maksimum peserta dicapai atau tempoh aktiviti tamat. Model ini mungkin melibatkan loteri awam, perjudian atau aktiviti lain yang dikawal selia. Sebelum pelancaran, peguam yang beramal di Malaysia hendaklah menyediakan penilaian undang-undang bertulis terhadap mekanisme lengkap dan mengesahkan lesen, kelulusan atau asas sah yang diperlukan. Jika operasi yang sah tidak dapat disahkan, aktiviti tersebut tidak boleh dilancarkan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.2 Pendedahan Wajib pada Halaman Aktiviti"
+},
+{
+"t": "li",
+"s": [
+[
+"ID kumpulan hadiah, hadiah nombor pendaftaran dan bukti pemilikan hadiah;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Nama sah dan butiran hubungan penganjur;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Fi penyertaan bagi setiap penyertaan dan cukai yang terpakai;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Bilangan maksimum peserta dan masa tutup penyertaan;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Peraturan yang mengehadkan setiap Pengguna kepada satu penyertaan bagi setiap kumpulan hadiah;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Syarat pencetus cabutan, masa cabutan dan mekanisme rawak;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Pengendalian jika tempoh tamat sebelum had peserta dicapai;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Pemberitahuan pemenang, pengesahan identiti dan tarikh akhir tuntutan hadiah;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Tanggungjawab terhadap prosedur JPJ, cukai dan kos lain berkaitan hadiah;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Aturan pembatalan, penangguhan, kegagalan sistem dan pemulangan wang;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Saluran aduan dan rayuan aktiviti.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.3 Kelayakan dan Satu Penyertaan bagi Setiap Pengguna"
+},
+{
+"t": "p",
+"s": [
+[
+"Tertakluk kepada aktiviti yang dibenarkan di sisi undang-undang, Pengguna hendaklah memenuhi syarat kelayakan pada halaman aktiviti dan menyelesaikan pembayaran yang diperlukan. Setiap Pengguna hanya boleh berjaya menyertai sekali dalam kumpulan hadiah yang sama. Kumpulan hadiah yang berlainan ialah aktiviti berasingan dan memerlukan penyertaan serta pembayaran berasingan mengikut peraturannya masing-masing. Platform hendaklah mengambil langkah munasabah untuk mengenal pasti akaun pendua dan penyertaan luar biasa.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.4 Fi"
+},
+{
+"t": "p",
+"s": [
+[
+"Semua peserta yang layak dalam kumpulan hadiah yang sama hendaklah membayar fi penyertaan yang sama. Fi boleh berbeza antara kumpulan hadiah. Fi khusus setiap kumpulan hadiah hendaklah dipaparkan dengan jelas sebelum pembayaran.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.5 Cabutan Automatik"
+},
+{
+"t": "p",
+"s": [
+[
+"Jika aktiviti telah diluluskan dari segi undang-undang dan dilancarkan secara rasmi, cabutan hendaklah dicetuskan secara automatik mengikut peraturan sistem yang diterbitkan terlebih dahulu dan bukan melalui pemilihan pemenang secara peribadi oleh Pentadbir. Sistem hendaklah menyimpan masa senarai peserta dikunci, rekod penyertaan, versi algoritma / perkhidmatan rawak, masa pelaksanaan cabutan, keputusan dan maklumat audit. Platform hendaklah mengambil langkah teknikal munasabah untuk menghalang Pentadbir daripada mengubah peserta atau keputusan selepas cabutan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.6 Had Peserta dan Tamat Tempoh"
+},
+{
+"t": "p",
+"s": [
+[
+"Sama ada pencapaian had peserta mencetuskan cabutan serta-merta, dan sama ada tamat tempoh aktiviti sebelum had dicapai menyebabkan cabutan diteruskan, pembatalan dan pemulangan wang atau lanjutan, masih [UNTUK DISAHKAN]. Platform hendaklah memilih dan memaparkan aturan yang jelas sebelum setiap kumpulan hadiah bermula. Aturan tersebut tidak boleh diubah secara retrospektif selepas pembayaran.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.7 Pemenang dan Tuntutan Hadiah"
+},
+{
+"t": "p",
+"s": [
+[
+"Pemenang hendaklah melengkapkan pengesahan identiti, pengesahan penerimaan hadiah dan prosedur rasmi berkaitan nombor pendaftaran dalam tempoh [UNTUK DISAHKAN]. Pemilikan, kebolehpindahan, prosedur JPJ, cukai dan aturan penyerahan hadiah hendaklah disahkan serta didedahkan terlebih dahulu. Jika pemenang tidak layak atau gagal menuntut dalam tempoh yang ditetapkan, pengendalian seterusnya hendaklah mengikut peraturan yang diterbitkan sebelum aktiviti dan disemak oleh peguam.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.8 Pembatalan, Pemulangan Wang dan Kegagalan"
+},
+{
+"t": "p",
+"s": [
+[
+"Pengendalian pembatalan, penangguhan, kegagalan mencapai had peserta, kegagalan pembayaran, potongan berganda, kegagalan sistem, ketidaknormalan perkhidmatan cabutan dan force majeure: [UNTUK DISAHKAN]. Jika aktiviti tidak dapat diteruskan secara sah atau menurut peraturan, Platform hendaklah mengikut aturan pemulangan wang yang telah disemak dari segi undang-undang.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.9 Tiada Manipulasi"
+},
+{
+"t": "p",
+"s": [
+[
+"Kakitangan Platform, Ejen dan Pengguna tidak boleh mengubah rekod penyertaan, memanipulasi parameter cabutan, mendedahkan keputusan lebih awal atau mempengaruhi keputusan secara tidak adil. Sebarang ketidaknormalan hendaklah direkodkan dan disiasat.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "14.10 Tiada Pulangan Terjamin"
+},
+{
+"t": "p",
+"s": [
+[
+"Penyertaan dalam aktiviti bukan pelaburan, produk simpanan atau pulangan terjamin. Platform tidak boleh mengiklankan bahawa Pengguna pasti menang atau dijamin menerima nilai yang melebihi fi penyertaan.",
+false
+]
+]
+}
+]
+},
+{
+"id": "keep",
+"title": "15. Polisi Perkhidmatan Penyimpanan Nombor Pendaftaran",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"[MODEL PERNIAGAAN UNTUK DISAHKAN. Jangan aktifkan kutipan dana, pendahuluan tunai, faedah atau ciri penebusan sebelum semakan undang-undang selesai.]",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "15.1 Aturan Perniagaan yang Memerlukan Pengesahan"
+},
+{
+"t": "p",
+"s": [
+[
+"Penerangan produk semasa menunjukkan bahawa Pengguna mungkin menyerahkan nombor pendaftaran atau dokumen kenderaan berkaitan kepada Platform untuk disimpan dan menerima wang tunai; Pengguna kemudian memulangkan jumlah yang sama dalam tempoh dipersetujui untuk mengambil semula item berkenaan, dan mungkin perlu membayar faedah bulanan sepanjang tempoh tersebut. Aturan ini mungkin melibatkan pinjaman, cagaran, pajak gadai, penjagaan aset atau aktiviti lain yang dikawal selia. Struktur kontrak sebenar, sifat aset, sumber dana dan peranan Platform hendaklah ditentukan terlebih dahulu.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "15.2 Perkara yang Wajib Disahkan Sebelum Pelancaran"
+},
+{
+"t": "li",
+"s": [
+[
+"Sama ada item yang diserahkan ialah nombor pendaftaran fizikal, kenderaan, dokumen pendaftaran kenderaan, hak berkaitan nombor pendaftaran atau aset lain;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Sama ada wang tunai disediakan oleh AI Concept, pihak ketiga atau institusi berlesen;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Sama ada Platform bertindak sebagai pemberi pinjaman, pengusaha pajak gadai, pihak bercagar, penjaga aset atau pengantara;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Kaedah penilaian, jumlah tunai, kadar faedah, fi, tempoh dan kaedah pengiraan;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Sama ada penebusan awal dibenarkan dan sama ada fi dikenakan;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Tunggakan, keingkaran, pelupusan, notis dan pemulangan lebihan hasil;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Insurans, kerosakan, kehilangan, kecurian dan lokasi penyimpanan aset;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Lesen, kelulusan, pendaftaran dan kewajipan kawal selia yang terpakai.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "15.3 Tiada Andaian Tanpa Pengesahan"
+},
+{
+"t": "p",
+"s": [
+[
+"Polisi ini tidak merupakan komitmen Platform untuk menyediakan pinjaman, pajak gadai, pembiayaan atau apa-apa perkhidmatan pendahuluan tunai, dan tidak bermaksud Pengguna telah bersetuju membayar faedah. Semua amaun, kadar, tempoh, aturan cagaran / jaminan dan peruntukan keingkaran hendaklah dinyatakan dalam perjanjian rasmi berasingan yang disemak oleh peguam.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "15.4 Muat Naik Dokumen"
+},
+{
+"t": "p",
+"s": [
+[
+"APP mungkin meminta gambar bahagian hadapan, belakang, sisi kiri dan sisi kanan kenderaan, kad pendaftaran kenderaan, cukai jalan dan dokumen insurans. Platform hendaklah mengumpul hanya maklumat yang diperlukan untuk perniagaan yang telah diluluskan serta melindungi dan mengehadkan akses kepadanya menurut Polisi Privasi.",
+false
+]
+]
+}
+]
+},
+{
+"id": "prohibited",
+"title": "16. Polisi Aktiviti Dilarang, Pencegahan Penipuan dan Sekatan Akaun",
+"blocks": [
+{
+"t": "h",
+"x": "16.1 Kelakuan yang Dilarang"
+},
+{
+"t": "li",
+"s": [
+[
+"Menyerahkan maklumat identiti palsu, menyamar sebagai pemilik kenderaan atau memalsukan kad pendaftaran kenderaan, insurans, cukai jalan atau bukti lain;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Menyenaraikan atau memperdagangkan nombor pendaftaran / hak kenderaan yang Pengguna tidak berhak melupuskannya, yang dicuri, disita, tidak jelas pemilikannya atau tertakluk kepada sekatan undang-undang;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Menaikkan harga secara berniat jahat, bidaan palsu, pakatan sulit, manipulasi lelongan atau manipulasi cabutan;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Menggunakan beberapa akaun untuk mengelakkan had satu penyertaan, deposit atau transaksi;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Menggunakan kad, akaun bank atau instrumen pembayaran orang lain bagi tambah nilai atau pemulangan wang tanpa kebenaran;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Pengubahan wang haram, penipuan, pembiayaan jenayah, pengelakan sekatan atau aktiviti kewangan menyalahi undang-undang yang lain;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Memintas prosedur Platform untuk menyamar sebagai Platform bagi mengutip dana atau meminta Pengguna membayar ke akaun peribadi yang tidak dibenarkan;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Menyalahgunakan keistimewaan Pentadbir, menyerang sistem, mengganggu perkhidmatan, mengikis data atau menyalahgunakan maklumat Pengguna lain;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Gangguan, ugutan, diskriminasi, fitnah atau pelanggaran hak orang lain;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Penggunaan tanpa kebenaran terhadap tanda dagangan, kandungan, gambar atau harta intelek Platform;",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Sebarang kelakuan lain yang melanggar undang-undang terpakai, perintah mahkamah atau keperluan kawal selia.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "16.2 Siasatan dan Langkah"
+},
+{
+"t": "p",
+"s": [
+[
+"Bergantung pada risiko, Platform boleh mengeluarkan amaran, meminta maklumat tambahan, mengehadkan penyenaraian, menggantung bidaan, memegang sementara amaun yang dipertikaikan, membatalkan pesanan yang tidak mematuhi peraturan, mengehadkan ciri tertentu, menggantung atau menamatkan akaun, serta membuat laporan kepada pihak berkuasa berkaitan setakat yang dibenarkan undang-undang. Langkah hendaklah seimbang dengan risiko dan direkodkan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "16.3 Pengendalian Dana"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform tidak boleh melucutkan semua baki secara sewenang-wenangnya hanya berdasarkan syak wasangka. Pembekuan, potongan atau pemulangan dana hendaklah mempunyai asas kontrak dan undang-undang serta, jika boleh, dihadkan kepada transaksi atau amaun yang dipertikaikan. Maklumat siasatan yang diwajibkan kekal sulit oleh undang-undang boleh tidak didedahkan kepada Pengguna.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "16.4 Rayuan"
+},
+{
+"t": "p",
+"s": [
+[
+"Pengguna boleh memohon semakan melalui [SALURAN ADUAN RASMI UNTUK DIBERIKAN] dan mengemukakan nombor pesanan, pengesahan identiti serta bukti. Platform akan menyemak perkara tersebut dalam tempoh munasabah. Jika sekatan undang-undang, keperluan penguatkuasaan undang-undang atau keputusan institusi pembayaran terlibat, Platform hanya boleh menerangkan maklumat yang dibenarkan untuk didedahkan.",
+false
+]
+]
+}
+]
+},
+{
+"id": "complaints",
+"title": "17. Polisi Aduan, Pertikaian dan Transaksi Persendirian",
+"blocks": [
+{
+"t": "h",
+"x": "17.1 Saluran Aduan"
+},
+{
+"t": "p",
+"s": [
+[
+"Pengguna boleh mengemukakan aduan melalui fungsi aduan dalam APP, WhatsApp rasmi [UNTUK DIBERIKAN] atau emel rasmi [UNTUK DIBERIKAN]. Aduan hendaklah mengandungi ID Pengguna, nombor pesanan, nombor pendaftaran, tarikh dan masa kejadian, penerangan isu, tangkap layar / dokumen berkaitan dan penyelesaian yang diminta.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "17.2 Skop Aduan"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform menerima aduan berkaitan akaun Platform, pesanan Platform, pembayaran yang diterima Platform, semakan penyenaraian Platform, sistem lelongan, perkhidmatan Platform dan kelakuan kakitangan Platform. Platform hendaklah mendaftarkan aduan, menilai risiko, menyiasat rekod berkaitan dan memberikan jawapan yang munasabah kepada Pengguna.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "17.3 Transaksi Persendirian"
+},
+{
+"t": "p",
+"s": [
+[
+"“Transaksi Persendirian” bermaksud transaksi yang dipersetujui secara bebas antara Pengguna atau dengan pihak ketiga di luar proses pesanan rasmi APP dan proses pembayaran yang ditetapkan Platform. Ini termasuk rundingan harga persendirian, pindahan terus, penyerahan wang tunai atau transaksi yang diselesaikan melalui saluran bukan Platform. Pada prinsipnya, Platform tidak bertanggungjawab menyiasat, menjamin, menguatkuasakan atau mengadili pertikaian kontrak yang timbul daripada Transaksi Persendirian tersebut dan tidak menjamin bahawa wang yang dibayar secara persendirian oleh Pengguna dapat diperoleh semula.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Walau bagaimanapun, jika aduan melibatkan perbuatan menyalahi undang-undang oleh Platform sendiri, keselamatan sistem Platform, salah laku kakitangan Platform, kebocoran data peribadi, perkara yang diwajibkan undang-undang untuk dikendalikan oleh Platform atau perkara yang undang-undang secara nyata menghendaki Platform mengambil tindakan, Platform tetap akan bertindak mengikut undang-undang. Klausa ini tidak boleh ditafsirkan sebagai membenarkan Platform mengecualikan kewajipan undang-undangnya.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "17.4 Pertikaian dalam Transaksi Platform"
+},
+{
+"t": "p",
+"s": [
+[
+"Bagi pesanan rasmi Platform, Platform boleh menyelaras berdasarkan rekod pesanan, status pembayaran, komunikasi dan dokumen. Sama ada Platform mempunyai kuasa memutuskan pemulangan wang, pembatalan atau remedi lain bergantung pada kontrak pesanan khusus, peranan Platform dan undang-undang terpakai. Platform tidak menggantikan mahkamah atau badan penyelesaian pertikaian pengguna berkanun.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "17.5 Tempoh Pengendalian"
+},
+{
+"t": "p",
+"s": [
+[
+"Masa pengesahan awal aduan, tempoh sasaran siasatan dan proses eskalasi: [UNTUK DISAHKAN]. Perkara rumit, perkara yang melibatkan pihak ketiga atau siasatan penguatkuasaan undang-undang mungkin mengambil masa lebih lama. Platform hendaklah memberikan kemas kini perkembangan apabila munasabah untuk berbuat demikian.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "17.6 Remedi Luaran"
+},
+{
+"t": "p",
+"s": [
+[
+"Pengguna boleh mendapatkan remedi daripada jabatan kerajaan, pengawal selia, badan penyelesaian pertikaian pengguna atau mahkamah yang mempunyai bidang kuasa sebagaimana dibenarkan undang-undang. Polisi ini tidak mengehadkan hak berkanun Pengguna.",
+false
+]
+]
+}
+]
+},
+{
+"id": "risk",
+"title": "18. Pendedahan Risiko dan Penafian Platform",
+"blocks": [
+{
+"t": "h",
+"x": "18.1 Risiko Nombor Pendaftaran dan Pendaftaran Kenderaan"
+},
+{
+"t": "p",
+"s": [
+[
+"Pemerolehan, peruntukan, pendaftaran, pemindahan dan penggunaan nombor pendaftaran tertakluk kepada prosedur JPJ dan undang-undang terpakai. Penyenaraian, lelongan, pembayaran atau pesanan selesai di Platform tidak menjamin bahawa nombor berkenaan boleh dipindahkan atau didaftarkan seperti yang dijangkakan Pengguna. Sebelum membayar, Pengguna hendaklah mengesahkan kebolehlaksanaan rasmi bagi nombor dan struktur transaksi tertentu.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "18.2 Maklumat Pihak Ketiga"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform mungkin memaparkan maklumat yang diberikan oleh penjual, pembeli, Ejen atau pihak ketiga. Platform akan mengambil langkah munasabah mengikut peranannya dan undang-undang terpakai, tetapi melainkan dijanjikan secara nyata dan bertulis, Platform tidak menjamin bahawa semua kenyataan pihak ketiga bebas daripada kesilapan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "18.3 Risiko Harga Pasaran"
+},
+{
+"t": "p",
+"s": [
+[
+"Harga pasaran nombor pendaftaran mungkin berubah-ubah. Harga sejarah, jangkaan penjual, harga paparan Platform dan harga lelongan tidak mewakili nilai masa hadapan atau harga jualan semula. Platform tidak menjamin kenaikan nilai, kejayaan jualan atau pulangan pelaburan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "18.4 Risiko Pembayaran dan Perbankan"
+},
+{
+"t": "p",
+"s": [
+[
+"Transaksi pembayaran mungkin dipengaruhi oleh bank, institusi pembayaran, rangkaian, semakan risiko dan masa penyelesaian. Pengguna hendaklah mengesahkan penerima dan halaman pembayaran serta tidak membayar ke akaun yang tidak dibenarkan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "18.5 Risiko Rangkaian dan Peranti"
+},
+{
+"t": "p",
+"s": [
+[
+"Kelewatan rangkaian, kegagalan peranti, penyelenggaraan sistem, gangguan perkhidmatan pihak ketiga atau serangan berniat jahat mungkin menjejaskan paparan halaman, pemberitahuan, pembayaran dan bidaan. Platform akan mengambil langkah munasabah untuk mengekalkan perkhidmatan tetapi tidak dapat menjamin persekitaran internet benar-benar boleh dipercayai.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "18.6 Kelakuan antara Pengguna"
+},
+{
+"t": "p",
+"s": [
+[
+"Pengguna hendaklah mengesahkan sendiri identiti dan kuasa pihak lawan transaksi. Platform tidak menjamin pelaksanaan janji luar talian atau persendirian antara Pengguna.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "18.7 Liabiliti yang Tidak Boleh Dikecualikan"
+},
+{
+"t": "p",
+"s": [
+[
+"Tiada apa-apa dalam bahagian ini mengecualikan atau mengehadkan hak pengguna, kewajipan berkanun Platform atau liabiliti bagi penipuan atau salah laku sengaja apabila pengecualian atau had sedemikian dilarang oleh undang-undang terpakai.",
+false
+]
+]
+}
+]
+},
+{
+"id": "suspension",
+"title": "19. Polisi Penggantungan, Penamatan Akaun dan Pengendalian Baki",
+"blocks": [
+{
+"t": "h",
+"x": "19.1 Penutupan Akaun secara Sukarela"
+},
+{
+"t": "p",
+"s": [
+[
+"Pengguna boleh memohon penutupan akaun melalui APP atau khidmat pelanggan rasmi. Platform boleh meminta pengesahan identiti dan mengendalikan pesanan belum selesai, pertikaian, deposit dibekukan, permohonan pemulangan wang serta rekod yang diwajibkan undang-undang sebelum penutupan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "19.2 Penggantungan oleh Platform"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform boleh menggantung sebahagian atau semua ciri jika Platform mempunyai syak wasangka munasabah tentang pencerobohan akaun, maklumat palsu, penipuan, pelanggaran peraturan, keperluan kawal selia atau risiko keselamatan sistem. Setakat yang dibenarkan undang-undang, Platform hendaklah memaklumkan Pengguna tentang sebab, maklumat tambahan yang diperlukan dan kaedah rayuan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "19.3 Penamatan Akaun"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform boleh menamatkan akaun jika Pengguna melakukan pelanggaran serius atau berulang terhadap peraturan, menjalankan aktiviti menyalahi undang-undang, membahayakan Pengguna lain atau keselamatan Platform, atau jika penamatan diwajibkan undang-undang. Pengendalian pesanan belum selesai dan dana sebelum serta selepas penamatan hendaklah mematuhi undang-undang dan kontrak yang terpakai.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "19.4 Baki dan Amaun Dibekukan"
+},
+{
+"t": "p",
+"s": [
+[
+"Penutupan akaun tidak secara automatik melucutkan baki Pengguna yang tidak dipertikaikan. Platform hendaklah menyelaraskan baki yang boleh dipulangkan dan mengendalikannya menurut Polisi Pemulangan Wang. Amaun yang dibekukan, dipertikaikan, dihadkan oleh undang-undang atau berkaitan pesanan belum selesai hendaklah dikendalikan selepas sekatan berkaitan ditarik balik.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "19.5 Penyimpanan Data"
+},
+{
+"t": "p",
+"s": [
+[
+"Selepas akaun ditamatkan, Platform boleh menyimpan rekod berkaitan untuk tempoh yang diperlukan bagi tujuan undang-undang, cukai, audit, pencegahan penipuan, pertikaian atau kawal selia. Data lain hendaklah dipadam atau dianonimkan mengikut Polisi Privasi.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "19.6 Terma yang Terus Berkuat Kuasa"
+},
+{
+"t": "p",
+"s": [
+[
+"Peruntukan berkaitan kewajipan pembayaran yang telah terakru, pemulangan wang, pertikaian, perlindungan data, harta intelek, had liabiliti dan undang-undang mentadbir terus terpakai setakat yang diperlukan oleh sifatnya atau undang-undang terpakai.",
+false
+]
+]
+}
+]
+},
+{
+"id": "consent",
+"title": "20. Terma Persetujuan Pengguna dan Rekod Elektronik",
+"blocks": [
+{
+"t": "h",
+"x": "20.1 Penerimaan Elektronik"
+},
+{
+"t": "p",
+"s": [
+[
+"Pengguna boleh menerima Terma ini dan perjanjian khusus dengan menandakan kotak pilihan, menekan butang, tandatangan elektronik, kod pengesahan sekali guna atau kaedah elektronik lain yang boleh disahkan. Platform hendaklah merekodkan Pengguna yang menerima, masa, nama dokumen, versi dan bukti teknikal yang bersesuaian.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "20.2 Persetujuan Berasingan"
+},
+{
+"t": "p",
+"s": [
+[
+"Bagi Polisi Privasi, pemasaran bukan keperluan, data peribadi sensitif tertentu, terma institusi pembayaran, peraturan lelongan dan perkara lain yang memerlukan pengesahan berasingan di sisi undang-undang atau keperluan perniagaan, Platform hendaklah menyediakan langkah persetujuan yang berasingan dan jelas. Semua persetujuan tidak boleh disembunyikan dalam satu butang yang tidak membezakan jenis persetujuan.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "20.3 Kawalan Versi"
+},
+{
+"t": "p",
+"s": [
+[
+"Platform hendaklah menyimpan tarikh kuat kuasa, pindaan dan teks sejarah bagi setiap versi, serta mendapatkan persetujuan semula apabila diwajibkan undang-undang berikutan perubahan penting.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "20.4 Salinan untuk Pengguna"
+},
+{
+"t": "p",
+"s": [
+[
+"Pengguna hendaklah boleh mengakses dan menyimpan Terma yang sedang berkuat kuasa, pengesahan pesanan dan rekod transaksi penting melalui APP atau kaedah munasabah yang lain.",
+false
+]
+]
+},
+{
+"t": "h",
+"x": "20.5 Versi Bahasa"
+},
+{
+"t": "p",
+"s": [
+[
+"Dokumen ini ialah draf semakan Bahasa Melayu. Sebelum pelancaran rasmi, versi Bahasa Cina, Bahasa Inggeris dan Bahasa Melayu yang telah disemak hendaklah disediakan. Jika terdapat percanggahan antara ketiga-tiga versi bahasa, dokumen rasmi hendaklah menetapkan bahasa yang mengawal selepas semakan peguam Malaysia, tanpa menjejaskan hak pengguna berkanun.",
+false
+]
+]
+}
+]
+},
+{
+"id": "appendixA",
+"title": "Lampiran A: Perkara yang Memerlukan Pengesahan Pelanggan dan Perkara yang Tidak Boleh Tertinggal Sebelum Pelancaran",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"Perkara berikut belum menerima arahan muktamad daripada pelanggan. Perkara tersebut tidak boleh dipaparkan dalam APP sebagai peraturan yang telah diputuskan, dan pasukan pembangunan tidak boleh membuat andaian atau keputusan sendiri.",
+false
+]
+]
+},
+{
+"t": "table",
+"rows": [
+[
+"Perkara",
+"Perkara yang Perlu Disahkan"
+],
+[
+"Maklumat syarikat",
+"Nombor pendaftaran SSM, alamat pejabat berdaftar / perniagaan, WhatsApp khidmat pelanggan, emel, laman web dan pegawai perhubungan privasi."
+],
+[
+"Fi operasi",
+"Sama ada fi penyenaraian jualan kekal RM30; fi konsainan, komisen penyelesaian, fi pembeli, fi pembatalan, cukai dan caj lain."
+],
+[
+"Struktur dompet",
+"Pilihan akhir Versi A atau Versi B; aturan pemegangan dana sebenar, pemegang akaun, status kawal selia, perlindungan dana, tambah nilai maksimum dan aturan pengeluaran."
+],
+[
+"Pemulangan wang",
+"Pemulangan ke kaedah pembayaran asal atau akaun bank sendiri Pengguna, fi, masa pemprosesan, peraturan pemulangan separa dan pengendalian dana yang dipertikaikan."
+],
+[
+"Lelongan",
+"Tarikh akhir pembayaran pembida berjaya, akibat tidak membayar, kadar potongan deposit, penggantian oleh pembida kedua tertinggi, penarikan balik penjual, lanjutan automatik dan mekanisme pembatalan akibat kegagalan sistem."
+],
+[
+"Ejen",
+"Semakan permohonan, atribusi rujukan, pencetus komisen, kadar komisen, kitaran penyelesaian, penarikan balik komisen bagi pesanan dipulangkan dan penyelesaian selepas penamatan Ejen."
+],
+[
+"Kumpulan hadiah",
+"Pendapat undang-undang bertulis tentang kesahan cabutan berbayar, lesen yang diperlukan, peraturan jika had peserta tidak dicapai, peraturan tamat tempoh, pembatalan dan pemulangan wang, tuntutan hadiah dan pembahagian cukai."
+],
+[
+"Penyimpanan nombor pendaftaran",
+"Aset sebenar, sumber tunai, peranan Platform, faedah, tempoh, penebusan, pelupusan akibat keingkaran, insurans dan lesen yang diperlukan."
+],
+[
+"Prosedur JPJ",
+"Prosedur rasmi, kelayakan, dokumen dan pihak yang bertanggungjawab bagi setiap jenis sumber nombor pendaftaran dan struktur transaksi."
+],
+[
+"Aduan",
+"Saluran aduan, masa respons awal, pegawai eskalasi dan saluran pertikaian luaran."
+],
+[
+"Privasi",
+"Senarai penyedia awan / pembayaran / komunikasi, negara pengehosan data, tempoh penyimpanan, penilaian DPO dan proses tindak balas kebocoran data."
+],
+[
+"Paparan APP",
+"Pendedahan undang-undang penjual, maklumat wajib dalam Bahasa Melayu, rekod penerimaan terma, muat turun pesanan dan fungsi permintaan data Pengguna."
+]
+]
+}
+]
+},
+{
+"id": "appendixB",
+"title": "Lampiran B: Sempadan Peranan Pengendali Platform dan Pembekal Perkhidmatan Teknikal",
+"blocks": [
+{
+"t": "p",
+"s": [
+[
+"AI Concept Auto Sdn Bhd ialah pengendali APP dan bertanggungjawab menentukan serta melaksanakan model perniagaan Platform, perjanjian pengguna, proses transaksi, kutipan dan pengendalian dana, khidmat pelanggan, semakan pembekal, pengendalian aduan dan kewajipan kawal selia yang dikenakan oleh undang-undang.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"STELLAR TECH STUDIO menyediakan pembangunan perisian, konfigurasi sistem, penyelenggaraan teknikal, penyelesaian masalah dan sokongan teknikal dalam skop yang dipersetujui di bawah perjanjian pembangunan dan perkhidmatan teknikal berasingan antara pihak-pihak. Hakikat bahawa STELLAR TECH STUDIO membangunkan, menggunakan atau menyelenggara APP tidak menjadikannya pengendali platform, pihak transaksi nombor pendaftaran, Ejen, penjaga dana pengguna, penerbit wang elektronik, institusi pembayaran, penganjur cabutan hadiah atau penyedia perkhidmatan penyimpanan.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Platform hendaklah mengawal secara bebas akaun Pentadbir, kelulusan perniagaan, harga, fi, akaun dana, hubungan Pengguna dan keputusan operasi harian. Jika pembekal perkhidmatan teknikal mengakses data Pengguna semasa penyelenggaraan mengikut undang-undang atau perjanjian pemprosesan data, kedua-dua pihak hendaklah mematuhi aturan kerahsiaan dan pemprosesan data. Setiap pihak kekal bertanggungjawab terhadap liabiliti yang dikenakan ke atasnya oleh undang-undang.",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"Lampiran ini hanya menerangkan peranan Pengendali Platform dan pembekal perkhidmatan teknikal dari sudut pengguna. Lampiran ini tidak menggantikan Perjanjian Pembangunan Perisian dan Sokongan Teknikal serta Perjanjian Pemprosesan Data yang berasingan antara AI Concept Auto Sdn Bhd dan STELLAR TECH STUDIO.",
+false
+]
+]
+}
+]
+},
+{
+"id": "appendixC",
+"title": "Lampiran C: Senarai Semak Semakan Undang-undang Sebelum Pelancaran",
+"blocks": [
+{
+"t": "li",
+"s": [
+[
+"Dapatkan pengesahan peguam yang beramal di Malaysia bahawa setiap struktur transaksi nombor pendaftaran mematuhi keperluan JPJ dan undang-undang lain yang terpakai.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Dapatkan penilaian undang-undang sama ada Dompet Versi A melibatkan pengeluaran wang elektronik, perkhidmatan pembayaran atau aktiviti terkawal yang lain. Jika Versi B dipilih, sahkan identiti institusi pembayaran dan skop perkhidmatan sebenar.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Dapatkan nasihat undang-undang bertulis mengenai kumpulan hadiah / cabutan rawak berbayar, yang mengesahkan kesahan, keperluan pelesenan dan sekatan aktiviti. Jangan aktifkan ciri sebelum pengesahan.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Nilai keperluan lesen dan kawal selia bagi pendahuluan tunai, faedah bulanan, penyimpanan dan penebusan, termasuk keperluan pinjaman, pajak gadai, cagaran dan kredit pengguna. Jangan aktifkan sebelum pengesahan.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Semak keperluan di bawah Akta Perlindungan Data Peribadi 2010 dan Akta Perlindungan Data Peribadi (Pindaan) 2024, termasuk DPO, pemberitahuan kebocoran data, pemindahan rentas sempadan dan kontrak pemproses data.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Semak pendedahan Platform dan pembekal, saluran aduan serta keperluan penyimpanan rekod selama tiga tahun di bawah Peraturan-Peraturan Perlindungan Pengguna (Urus Niaga Perdagangan Elektronik) 2024.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Semak keseragaman terma pengguna dalam Bahasa Cina, Bahasa Inggeris dan Bahasa Melayu serta sahkan pendedahan mandatori Bahasa Melayu.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Pastikan jadual fi, jadual pemulangan wang, peraturan lelongan, jadual komisen Ejen dan halaman pesanan sepadan sepenuhnya dengan dokumen ini.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Lengkapkan butiran SSM syarikat, butiran khidmat pelanggan rasmi dan saluran aduan.",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Pastikan APP boleh menyimpan rekod versi persetujuan, cap masa, pesanan, pembayaran, lelongan dan audit tindakan Pentadbir.",
+false
+]
+]
+}
+]
+},
+{
+"id": "appendixD",
+"title": "Lampiran D: Rujukan Undang-undang dan Sumber Rasmi (Untuk Semakan; Bukan Nasihat Undang-undang)",
+"blocks": [
+{
+"t": "li",
+"s": [
+[
+"Akta Perlindungan Data Peribadi Malaysia dan pindaan: https://www.pdp.gov.my/en/akta/pdp-act-2010-en/",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Akta Perlindungan Data Peribadi (Pindaan) 2024: https://www.pdp.gov.my/en/akta/personal-data-protection-amendment-act-2024/",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Dokumen Polisi Bank Negara Malaysia mengenai Wang Elektronik (31 Januari 2025): https://www.bnm.gov.my/-/pd-emoney25",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Peraturan-Peraturan Perlindungan Pengguna (Urus Niaga Perdagangan Elektronik) 2024 (P.U.(A) 449): https://repositori.kpdn.gov.my/bitstream/123456789/5299/1/PERATURAN%20URUSNIAGA%20PERDAGANGAN%20DALAM%20ELEKTRONIK%202024.pdf",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Prosedur Pemindahan Nombor Pendaftaran Kenderaan JPJ: https://www.jpj.gov.my/en/vehicle-registration-number-transfer-procedure/",
+false
+]
+]
+},
+{
+"t": "li",
+"s": [
+[
+"Akta Rumah Perjudian Terbuka 1953 (Akta 289): https://lom.agc.gov.my/act-detail.php?a=YWN0PTI4OSZsYW5nPUJJJmRhdGU9MDEtMDEtMjAwNnxlMGY0MDM4ODg1YWE3Y2U1ZjIxM2U0MzUxYjAxZThkZDYwYjA4N2QxNGIzNDIxY2JmNzFkM2M4MGI1NzJmNWE3",
+false
+]
+]
+},
+{
+"t": "p",
+"s": [
+[
+"— TAMAT DRAF SEMAKAN BAHASA MELAYU —",
+true
+]
+]
+}
+]
+}
+]
+}

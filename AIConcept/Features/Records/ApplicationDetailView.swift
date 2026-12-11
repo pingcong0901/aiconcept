@@ -69,7 +69,7 @@ struct ApplicationDetailView: View {
                         InfoRow(title: "Referral Code", value: app.referrerCode)
                     }
                     Divider()
-                    InfoRow(title: "Submitted", value: app.createdAt.formatted(date: .abbreviated, time: .shortened))
+                    DateInfoRow(title: "Submitted", date: app.createdAt)
                 }
                 .card()
 

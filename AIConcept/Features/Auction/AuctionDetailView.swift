@@ -86,7 +86,7 @@ struct AuctionDetailView: View {
                     Divider()
                     InfoRow(title: "Total Bids", value: "\(auction.bids.count)")
                     Divider()
-                    InfoRow(title: "Ends", value: auction.endsAt.formatted(date: .abbreviated, time: .shortened))
+                    DateInfoRow(title: "Ends", date: auction.endsAt)
                 }
                 .card()
 

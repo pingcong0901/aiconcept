@@ -129,9 +129,9 @@ struct PrizePoolView: View {
                 VStack(spacing: 14) {
                     InfoRow(title: "Entry Amount", value: pool.entryFee.ringgit)
                     Divider()
-                    InfoRow(title: "Last Join Time", value: pool.lastJoinAt.formatted(date: .abbreviated, time: .shortened))
+                    dateRow("Last Join Time", pool.lastJoinAt)
                     Divider()
-                    InfoRow(title: "Draw Time", value: pool.drawAt.formatted(date: .abbreviated, time: .shortened))
+                    dateRow("Draw Time", pool.drawAt)
                 }
                 .card(padding: 20)
             }
@@ -141,6 +141,17 @@ struct PrizePoolView: View {
         .navigationTitle("Plate Prize Pool")
         .navigationBarTitleDisplayMode(.inline)
         .bottomBar { bottomButton(pool, now: now) }
+    }
+
+    /// Uses the app language (Date.formatted would follow the system language).
+    private func dateRow(_ title: LocalizedStringKey, _ date: Date) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(title).foregroundStyle(.secondary)
+            Spacer(minLength: 16)
+            Text(date, format: .dateTime.year().month().day().hour().minute())
+                .fontWeight(.medium)
+        }
+        .font(.subheadline)
     }
 
     @ViewBuilder

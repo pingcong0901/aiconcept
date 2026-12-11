@@ -256,3 +256,26 @@ extension UIImage {
         }
     }
 }
+
+/// InfoRow for a date, formatted in the app language.
+struct DateInfoRow: View {
+    let title: LocalizedStringKey
+    let date: Date
+    var showsTime = true
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(title).foregroundStyle(.secondary)
+            Spacer(minLength: 16)
+            Group {
+                if showsTime {
+                    Text(date, format: .dateTime.year().month().day().hour().minute())
+                } else {
+                    Text(date, format: .dateTime.year().month().day())
+                }
+            }
+            .fontWeight(.medium)
+        }
+        .font(.subheadline)
+    }
+}

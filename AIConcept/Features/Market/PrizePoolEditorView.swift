@@ -103,15 +103,11 @@ struct PrizePoolEditorView: View {
         }
         .bottomBar {
             HStack(spacing: 12) {
-                Button { isShowingParticipants = true } label: {
-                    Label("View Participants", systemImage: "person.3")
-                }
+                Button("View Participants") { isShowingParticipants = true }
                 .buttonStyle(.capsuleSecondary)
                 .disabled(store.prizePool == nil)
 
-                Button { isConfirmingDraw = true } label: {
-                    Label("Draw", systemImage: "sparkles")
-                }
+                Button("Draw") { isConfirmingDraw = true }
                 .buttonStyle(.capsulePrimary)
                 .disabled(!canDraw)
             }

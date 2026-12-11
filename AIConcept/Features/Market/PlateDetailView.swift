@@ -45,7 +45,7 @@ struct PlateDetailView: View {
                     Divider()
                     InfoRow(title: "Prefix", value: plate.prefix.isEmpty ? "—" : plate.prefix)
                     Divider()
-                    InfoRow(title: "Listed", value: plate.listedAt.formatted(date: .abbreviated, time: .omitted))
+                    DateInfoRow(title: "Listed", date: plate.listedAt, showsTime: false)
                     Divider()
                     InfoRow(title: "Views", value: plate.views.formatted())
                 }

@@ -69,4 +69,6 @@ shot "admin-keep-order" light zh-Hans admin records "" "" keepOrder
 for r in auctionWon auctionLost prizeWon prizeLost; do
   shot "result-$r" light zh-Hans customer bidding "" "" result -demoResult "$r"
 done
+shot "admin-completed-order" light zh-Hans admin records "" "" completedOrder
+shot "invoice" light zh-Hans admin records "" "" invoice
 shot "splash" light zh-Hans guest home "" "" "" -demoSplashHold YES

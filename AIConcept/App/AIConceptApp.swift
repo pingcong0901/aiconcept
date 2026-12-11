@@ -52,7 +52,7 @@ struct AIConceptApp: App {
 
 /// Screenshots: `-demoPage wallet` opens one page directly.
 private enum DemoPage: String {
-    case profile, wallet, transactions, transaction, notifications, bids, signIn, register, prizeEditor, participants, orders, inviteCodes, result, keepOrder
+    case profile, wallet, transactions, transaction, notifications, bids, signIn, register, prizeEditor, participants, orders, inviteCodes, result, keepOrder, completedOrder, invoice
 
     @MainActor @ViewBuilder
     func view(store: AppStore) -> some View {
@@ -93,6 +93,21 @@ private enum DemoPage: String {
         case .inviteCodes: if let admin = store.currentUser { InviteCodesView(admin: admin) }
         case .keepOrder:
             if let app = store.applications.first(where: { $0.kind == .keep }) { ApplicationDetailView(applicationID: app.id) }
+        case .completedOrder:
+            if let app = store.applications.first(where: { $0.status == .completed && $0.kind != .agent }) {
+                ApplicationDetailView(applicationID: app.id)
+            }
+        case .invoice:
+            if let app = store.applications.first(where: { $0.status == .completed && $0.kind != .agent }) {
+                ScrollView([.horizontal, .vertical]) {
+                    InvoiceDocument(app: app)
+                        .frame(width: 595, height: 842)
+                        .background(Color.white)
+                        .scaleEffect(0.66, anchor: .topLeading)
+                        .frame(width: 393, height: 556, alignment: .topLeading)
+                }
+                .background(Color.gray.opacity(0.2))
+            }
         case .signIn, .register, .result: EmptyView()
         }
     }

@@ -3,6 +3,7 @@ import SwiftUI
 /// 车牌奖盘: current plate, participants vs limit, plate value, join → participation code → draw countdown.
 struct PrizePoolView: View {
     @Environment(AppStore.self) private var store
+    @Environment(\.openURL) private var openURL
     @State private var joinedEntry: PrizeEntry?
     @State private var copied = false
     @State private var joinError: LocalizedStringKey?
@@ -113,16 +114,27 @@ struct PrizePoolView: View {
                 }
 
                 if let winner = pool.winner {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Winning Code").font(.subheadline).foregroundStyle(.secondary)
-                        Text(verbatim: winner.code)
-                            .font(.system(size: 24, weight: .heavy, design: .monospaced))
-                        if store.role == .admin, let user = store.user(winner.userID) {
-                            Text(verbatim: "\(user.name) · \(user.fullPhone)")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                    HStack(spacing: 12) {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Winning Code").font(.subheadline).foregroundStyle(.secondary)
+                            Text(verbatim: winner.code)
+                                .font(.system(size: 24, weight: .heavy, design: .monospaced))
+                            if store.role == .admin, let user = store.user(winner.userID) {
+                                Text(verbatim: "\(user.name) · \(user.fullPhone)")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        Spacer(minLength: 0)
+                        if store.role != .customer, let user = store.user(winner.userID) {
+                            Button {
+                                if let url = store.staffWhatsAppURL(to: user.fullPhone, orderNumber: pool.winnerOrderNumber) { openURL(url) }
+                            } label: { Image(systemName: "message.fill") }
+                            .buttonStyle(.circle(size: 52, prominent: true))
+                            .accessibilityLabel(Text(verbatim: "WhatsApp"))
                         }
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .card(padding: 20)
                 }
 
@@ -245,7 +257,7 @@ private struct JoinedSheet: View {
                 }
                 .buttonStyle(.capsuleSecondary)
                 Button("Done") { dismiss() }
-                    .buttonStyle(.capsulePrimary)
+                    .buttonStyle(.capsule(.accent))
             }
         }
         .padding(24)

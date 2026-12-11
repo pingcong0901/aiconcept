@@ -40,6 +40,9 @@ final class AppStore {
         where applications[index].orderNumber.isEmpty {
             applications[index].orderNumber = nextOrderNumber(for: applications[index].kind, on: applications[index].createdAt)
         }
+        for index in applications.indices.reversed() where applications[index].status == .completed {
+            issueInvoice(at: index, on: applications[index].createdAt)
+        }
         createWinningOrders()
     }
 
@@ -206,6 +209,15 @@ final class AppStore {
     }
 
     func user(_ id: UUID) -> AppUser? { users.first { $0.id == id } }
+
+    /// WhatsApp opener sent by admin / agent to a customer about an order.
+    func staffWhatsAppURL(to phone: String, orderNumber: String?) -> URL? {
+        guard let me = currentUser else { return AppConfig.whatsappURL(phone: phone) }
+        let role = AppLanguage.localized(me.role == .admin ? "Admin" : "Agent")
+        let format = AppLanguage.localized("Hello, I am the %@ of AI Concept Auto Sdn Bhd. You can call me %@. I am here to help you complete your transaction *%@*.")
+        let message = String(format: format, role, me.username, orderNumber ?? "—")
+        return AppConfig.whatsappURL(phone: phone, message: message)
+    }
 
     private static func makeParticipationCode() -> String {
         let characters = Array("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")
@@ -388,6 +400,17 @@ final class AppStore {
     func setStatus(_ status: ApplicationStatus, for applicationID: UUID) {
         guard let index = applications.firstIndex(where: { $0.id == applicationID }) else { return }
         applications[index].status = status
+        if status == .completed { issueInvoice(at: index) }
+    }
+
+    /// Completed orders get an invoice number (once): INV-2026-0001, running per year.
+    private func issueInvoice(at index: Int, on date: Date = .now) {
+        guard applications[index].invoiceNumber == nil else { return }
+        let year = Calendar(identifier: .gregorian).component(.year, from: date)
+        let prefix = "INV-\(year)-"
+        let used = applications.filter { $0.invoiceNumber?.hasPrefix(prefix) == true }.count
+        applications[index].invoiceNumber = prefix + String(format: "%04d", used + 1)
+        applications[index].completedAt = date
     }
 
     /// Approved sell application → new market listing.
@@ -397,6 +420,7 @@ final class AppStore {
         save(Plate(id: UUID(), number: app.plateNumber.uppercased(), price: app.amount ?? 0, status: .available,
                    isFeatured: false, listedAt: .now, views: 0, note: ""))
         applications[index].status = .completed
+        issueInvoice(at: index)
     }
 
     /// Approved agent application → agent account with a fresh agent code.

@@ -21,6 +21,20 @@ enum OrderExporter {
         return urls
     }
 
+    /// Each uploaded photo / file written out on its own, so tapping it can share just that one.
+    static func attachmentFiles(for app: PlateApplication) -> [UUID: URL] {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("Files-\(app.id.uuidString)", isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let baseName = app.orderNumber.isEmpty ? "Order" : app.orderNumber
+        var urls: [UUID: URL] = [:]
+        for (index, attachment) in app.attachments.enumerated() {
+            let ext = attachment.isPDF ? "pdf" : "jpg"
+            let url = folder.appendingPathComponent("\(baseName)-\(index + 1)-\(attachment.slot.rawValue).\(ext)")
+            if (try? attachment.data.write(to: url)) != nil { urls[attachment.id] = url }
+        }
+        return urls
+    }
+
     @MainActor
     private static func renderSummary(_ app: PlateApplication, locale: Locale, to url: URL) -> Bool {
         var box = CGRect(origin: .zero, size: pageSize)

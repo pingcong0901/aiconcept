@@ -165,7 +165,7 @@ struct TransactionDetailView: View {
         }
         .bottomBar {
             Button("Done") { dismiss() }
-                .buttonStyle(.capsulePrimary)
+                .buttonStyle(.capsule(.accent))
         }
         .task(id: tx.id) {
             receiptURL = ReceiptRenderer.pdf(for: tx, locale: locale)

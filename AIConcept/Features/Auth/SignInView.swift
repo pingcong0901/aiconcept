@@ -275,7 +275,7 @@ struct ForgotPasswordView: View {
                     .multilineTextAlignment(.center)
                 Spacer(minLength: 0)
                 Button("Done") { dismiss() }
-                    .buttonStyle(.capsulePrimary)
+                    .buttonStyle(.capsule(.accent))
             } else {
                 Text("Enter the email address of your account and we'll send you a reset link.")
                     .font(.subheadline)

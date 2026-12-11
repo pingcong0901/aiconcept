@@ -322,6 +322,9 @@ struct PlateApplication: Identifiable, Hashable {
     var orderNumber: String = ""
     /// Set on the buy order created for an auction winner.
     var auctionID: UUID? = nil
+    /// INV-yyyy-NNNN, given when the order is completed.
+    var invoiceNumber: String? = nil
+    var completedAt: Date? = nil
 }
 
 // MARK: - Attachments (photos & documents)

@@ -216,7 +216,7 @@ struct MarketFilterSheet: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
-                        .buttonStyle(.capsule(fullWidth: false, compact: true))
+                        .buttonStyle(.capsule(.accent, fullWidth: false, compact: true))
                 }
             }
         }

@@ -107,7 +107,7 @@ struct ResultNoticeView: View {
             Spacer(minLength: 0)
 
             Button("Done", action: onDone)
-                .buttonStyle(.capsulePrimary)
+                .buttonStyle(.capsule(.accent))
         }
         .padding(24)
         .presentationDetents([.height(notice.isWin ? 540 : 430)])

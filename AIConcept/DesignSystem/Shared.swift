@@ -53,9 +53,9 @@ struct OrderPlacedSheet: View {
         VStack(spacing: 22) {
             Image(systemName: "checkmark")
                 .font(.system(size: 26, weight: .bold))
-                .foregroundStyle(Color(.systemBackground))
+                .foregroundStyle(.white)
                 .frame(width: 64, height: 64)
-                .background(Color.primary, in: Circle())
+                .background(Color.green, in: Circle())
                 .padding(.top, 8)
 
             VStack(spacing: 8) {
@@ -75,7 +75,7 @@ struct OrderPlacedSheet: View {
             Spacer(minLength: 0)
 
             Button("Done", action: onDone)
-                .buttonStyle(.capsulePrimary)
+                .buttonStyle(.capsule(.accent))
         }
         .padding(24)
         .presentationDetents([.height(470)])

@@ -7,6 +7,8 @@ struct ApplicationDetailView: View {
     @Environment(\.openURL) private var openURL
     @State private var createdAgent: AppUser?
     @State private var exportFiles: [URL] = []
+    @State private var attachmentURLs: [UUID: URL] = [:]
+    @State private var invoiceURL: URL?
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -39,7 +41,7 @@ struct ApplicationDetailView: View {
 
                 if isAdmin || store.role == .agent {
                     HStack(spacing: 20) {
-                        contactButton("message.fill", "WhatsApp", AppConfig.whatsappURL(phone: app.phone))
+                        contactButton("message.fill", "WhatsApp", store.staffWhatsAppURL(to: app.phone, orderNumber: app.orderNumber.isEmpty ? nil : app.orderNumber))
                         contactButton("phone.fill", "Call", AppConfig.phoneURL(app.phone))
                         contactButton("envelope.fill", "Email", app.email.isEmpty ? nil : AppConfig.mailURL(app.email))
                         exportButton
@@ -102,6 +104,16 @@ struct ApplicationDetailView: View {
         }
         .screenBackground()
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if app.status == .completed, let invoiceURL {
+                ToolbarItem(placement: .topBarTrailing) {
+                    ShareLink(item: invoiceURL) {
+                        Image(systemName: "doc.text")
+                    }
+                    .accessibilityLabel(Text("Export Receipt"))
+                }
+            }
+        }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if isAdmin {
                 adminActions(app)
@@ -113,6 +125,8 @@ struct ApplicationDetailView: View {
         }
         .task(id: app) {
             exportFiles = OrderExporter.files(for: app, locale: locale)
+            attachmentURLs = OrderExporter.attachmentFiles(for: app)
+            invoiceURL = app.status == .completed ? InvoiceRenderer.pdf(for: app) : nil
         }
         .alert("Agent Account Created", isPresented: Binding(get: { createdAgent != nil }, set: { if !$0 { createdAgent = nil } })) {
             Button("OK") {}
@@ -133,8 +147,9 @@ struct ApplicationDetailView: View {
             } else {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 14) {
                     ForEach(app.attachments) { attachment in
-                        if attachment.isPDF {
-                            ShareLink(item: attachment.data, preview: SharePreview(attachment.fileName)) {
+                        // Tap a photo or file to export it.
+                        if let url = attachmentURLs[attachment.id] {
+                            ShareLink(item: url) {
                                 AttachmentTile(slot: attachment.slot, attachment: attachment) {}
                                     .allowsHitTesting(false)
                             }

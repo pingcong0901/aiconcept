@@ -135,7 +135,7 @@ struct AuctionDetailView: View {
                         }
                         Spacer()
                         Button {
-                            if let url = AppConfig.whatsappURL(phone: user.phone, message: "Congratulations! You won \(auction.plateNumber) at \(auction.currentPrice.ringgit).") {
+                            if let url = store.staffWhatsAppURL(to: user.fullPhone, orderNumber: store.winningOrder(for: auction)?.orderNumber) {
                                 openURL(url)
                             }
                         } label: { Image(systemName: "message.fill") }

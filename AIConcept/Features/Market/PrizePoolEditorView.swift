@@ -5,6 +5,7 @@ import SwiftUI
 struct PrizePoolEditorView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
 
     @State private var plate = ""
     @State private var capacity = ""
@@ -81,6 +82,14 @@ struct PrizePoolEditorView: View {
                     LabeledContent("Winning Code") { Text(verbatim: winner.code).monospaced() }
                     if let user = store.user(winner.userID) {
                         LabeledContent("Winner") { Text(verbatim: user.name) }
+                        if let order = drawn.winnerOrderNumber {
+                            LabeledContent("Order Number") { Text(verbatim: order).monospaced() }
+                        }
+                        Button {
+                            if let url = store.staffWhatsAppURL(to: user.fullPhone, orderNumber: drawn.winnerOrderNumber) { openURL(url) }
+                        } label: {
+                            Label("WhatsApp", systemImage: "message.fill")
+                        }
                     }
                 } header: {
                     Text("Last Draw · \(drawn.plateNumber)")

@@ -240,9 +240,9 @@ private struct SubmittedView: View {
             Spacer()
             Image(systemName: "checkmark")
                 .font(.system(size: 40, weight: .bold))
-                .foregroundStyle(Color(.systemBackground))
+                .foregroundStyle(.white)
                 .frame(width: 104, height: 104)
-                .background(Color.primary, in: Circle())
+                .background(Color.green, in: Circle())
                 .scaleEffect(appeared ? 1 : 0.4)
                 .opacity(appeared ? 1 : 0)
             VStack(spacing: 8) {
@@ -254,7 +254,7 @@ private struct SubmittedView: View {
             }
             Spacer()
             Button("Done", action: onDone)
-                .buttonStyle(.capsulePrimary)
+                .buttonStyle(.capsule(.accent))
         }
         .padding(24)
         .screenBackground()

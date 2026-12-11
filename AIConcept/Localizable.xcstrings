@@ -2801,6 +2801,22 @@
         }
       }
     },
+    "Hello, I am the %@ of AI Concept Auto Sdn Bhd. You can call me %@. I am here to help you complete your transaction *%@*.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai, saya %1$@ dari AI Concept Auto Sdn Bhd. Anda boleh panggil saya %2$@. Saya di sini untuk membantu anda melengkapkan transaksi *%3$@*."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您好，我是AI Concept Auto Sdn Bhd的%1$@，您可以称呼我%2$@，我是来帮助您完成您的交易*%3$@*。"
+          }
+        }
+      }
+    },
     "Highest Value First": {
       "localizations": {
         "ms": {

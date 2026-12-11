@@ -224,8 +224,14 @@ struct ApplicationFormView: View {
             attachments: kind.acceptsPhotos ? photos.map { Attachment(slot: .photo, data: $0) } : [],
             userID: nil,
             createdAt: .now)
-        store.submit(application)
-        withAnimation(.snappy) { isSubmitted = true }
+        Task {
+            do {
+                try await store.submit(application)
+                withAnimation(.snappy) { isSubmitted = true }
+            } catch {
+                store.backendError = (error as? SupabaseError)?.message ?? error.localizedDescription
+            }
+        }
     }
 }
 

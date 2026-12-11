@@ -1,10 +1,18 @@
 import SwiftUI
 import Observation
 
-/// Single source of truth for the app. Backed by in-memory sample data for now;
-/// swap the bodies of these methods for API calls when the backend is ready.
+/// Single source of truth for the app. Live mode reads and writes Supabase (see AppStore+Backend);
+/// demo mode (screenshots, `-demoUser`) runs on in-memory sample data.
 @Observable
 final class AppStore {
+    /// True when backed by Supabase; false for the sample-data demo.
+    let isLive: Bool
+    /// Last server error, shown as an alert.
+    var backendError: String?
+    var walletRequests: [WalletRequest] = []
+    /// Avatar files by storage path.
+    var avatarCache: [String: Data] = [:]
+
     var users: [AppUser]
     var plates: [Plate]
     var auctions: [Auction]
@@ -29,7 +37,11 @@ final class AppStore {
     var formRequest: FormRequest?
     var isShowingSignIn = false
 
-    init(data: SampleData = .make()) {
+    /// `nil` data = live mode, starting empty until the server answers.
+    init(data: SampleData? = .make()) {
+        isLive = data == nil
+        let data = data ?? SampleData(users: [], plates: [], auctions: [], applications: [], commissions: [],
+                                      prizePool: nil, transactions: [], notifications: [], holds: [])
         users = data.users
         plates = data.plates
         auctions = data.auctions
@@ -67,9 +79,14 @@ final class AppStore {
         return true
     }
 
-    /// Sign in with email (or username) and password.
-    @discardableResult
-    func signIn(email: String, password: String) -> Bool {
+    /// Sign in with email and password (demo: email or username).
+    @MainActor
+    func signIn(email: String, password: String) async -> Bool {
+        if isLive {
+            let ok = await liveSignIn(email: email, password: password)
+            if ok { withAnimation(.snappy) { selectedTab = .home } }
+            return ok
+        }
         let login = email.trimmingCharacters(in: .whitespaces).lowercased()
         guard let user = users.first(where: {
             ($0.email.lowercased() == login || $0.username.lowercased() == login) && $0.password == password && $0.isActive
@@ -83,7 +100,7 @@ final class AppStore {
 
     enum RegisterError: Error {
         case invalidUsername, usernameTaken, invalidPhone, invalidEmail, emailTaken
-        case passwordTooShort, passwordMismatch, invalidInviteCode
+        case passwordTooShort, passwordMismatch, invalidInviteCode, failed
     }
 
     static func isValidUsername(_ name: String) -> Bool {
@@ -95,8 +112,9 @@ final class AppStore {
         return parts.count == 2 && !parts[0].isEmpty && parts[1].contains(".") && !email.contains(" ")
     }
 
+    @MainActor
     func register(username: String, country: PhoneCountry, phone: String, email: String,
-                  password: String, confirm: String, inviteCode: String) throws {
+                  password: String, confirm: String, inviteCode: String) async throws {
         let username = username.trimmingCharacters(in: .whitespaces)
         let email = email.trimmingCharacters(in: .whitespaces).lowercased()
         let code = inviteCode.trimmingCharacters(in: .whitespaces).uppercased()
@@ -107,6 +125,11 @@ final class AppStore {
         guard !users.contains(where: { $0.email.lowercased() == email }) else { throw RegisterError.emailTaken }
         guard password.count >= 6 else { throw RegisterError.passwordTooShort }
         guard password == confirm else { throw RegisterError.passwordMismatch }
+        if isLive {
+            try await liveRegister(username: username, country: country, phone: phone, email: email,
+                                   password: password, inviteCode: code)
+            return
+        }
         // Agent codes and the admin's customer code make a customer; the admin's agent code makes an agent.
         let joinsAsAgent: Bool
         if users.contains(where: { $0.agentCode?.uppercased() == code || $0.customerInviteCode?.uppercased() == code }) {
@@ -131,7 +154,22 @@ final class AppStore {
         return !code.isEmpty && users.contains { $0.agentInviteCode?.uppercased() == code }
     }
 
+    /// Whether an invite code makes the new account an agent (needs the agent rules).
+    func checkAgentInviteCode(_ code: String) async -> Bool {
+        isLive ? await liveIsAgentInviteCode(code) : isAgentInviteCode(code)
+    }
+
     func signOut() {
+        if isLive {
+            api.signOut()
+            users = []
+            applications = []
+            holds = []
+            transactions = []
+            notifications = []
+            commissions = []
+            walletRequests = []
+        }
         withAnimation(.snappy) {
             currentUser = nil
             selectedTab = .home
@@ -174,9 +212,11 @@ final class AppStore {
     }
 
     /// Joins the current pool, paying the entry fee from the wallet. Returns the existing entry if already joined.
-    func joinPrizePool(at now: Date = .now) throws -> PrizeEntry? {
+    @MainActor
+    func joinPrizePool(at now: Date = .now) async throws -> PrizeEntry? {
         guard let user = currentUser, var pool = prizePool else { return nil }
         if let existing = pool.entries.first(where: { $0.userID == user.id }) { return existing }
+        if isLive { return try await liveJoinPrizePool() }
         guard !pool.isDrawn(at: now), !pool.isClosed(at: now) else { throw PrizePoolError.closed }
         guard !pool.isFull else { throw PrizePoolError.full }
         guard availableBalance >= pool.entryFee else { throw PrizePoolError.insufficientBalance(fee: pool.entryFee) }
@@ -192,6 +232,11 @@ final class AppStore {
 
     /// Admin: create or update the prize pool. A drawn pool is replaced by a new one.
     func savePrizePool(plateNumber: String, capacity: Int, value: Int, drawAt: Date, lastJoinAt: Date, entryFee: Int) {
+        if isLive {
+            let openID = prizePool.flatMap { $0.drawnAt == nil ? $0.id : nil }
+            liveSavePool(id: openID, plateNumber: plateNumber, capacity: capacity, value: value,
+                         drawAt: drawAt, lastJoinAt: lastJoinAt, entryFee: entryFee)
+        }
         if var pool = prizePool, pool.drawnAt == nil {
             pool.plateNumber = plateNumber
             pool.capacity = capacity
@@ -208,8 +253,10 @@ final class AppStore {
     }
 
     /// Admin: pick a random participant as the winner.
+    @MainActor
     @discardableResult
-    func drawPrizePool() -> PrizeEntry? {
+    func drawPrizePool() async -> PrizeEntry? {
+        if isLive { return await liveDrawPrizePool() }
         guard var pool = prizePool, pool.drawnAt == nil, let winner = pool.entries.randomElement() else { return nil }
         pool.winnerEntryID = winner.id
         pool.drawnAt = .now
@@ -239,6 +286,7 @@ final class AppStore {
         for doc in groups.flatMap(\.documents) { log[Self.consentKey(doc)] = .now }
         consentLog[name] = log
         UserDefaults.standard.set(consentLog, forKey: "consentLog")
+        if isLive { liveSaveConsents(groups.flatMap(\.documents)) }
     }
 
     /// The account consents the signed-in user still has to give.
@@ -275,6 +323,7 @@ final class AppStore {
     }
 
     func save(_ plate: Plate) {
+        if isLive { liveSavePlate(plate) }
         if let index = plates.firstIndex(where: { $0.id == plate.id }) {
             plates[index] = plate
         } else {
@@ -285,10 +334,12 @@ final class AppStore {
     func setStatus(_ status: PlateStatus, for plateID: UUID) {
         guard let index = plates.firstIndex(where: { $0.id == plateID }) else { return }
         plates[index].status = status
+        remote { try await self.api.update("plates", ["status": status.rawValue], filter: ["id": "eq.\(plateID)"]) }
     }
 
     func deletePlate(_ plateID: UUID) {
         plates.removeAll { $0.id == plateID }
+        remote { try await self.api.delete("plates", filter: ["id": "eq.\(plateID)"]) }
     }
 
     // MARK: Auctions
@@ -304,8 +355,10 @@ final class AppStore {
         }
     }
 
-    func placeBid(on auctionID: UUID, amount: Int) throws {
+    @MainActor
+    func placeBid(on auctionID: UUID, amount: Int) async throws {
         guard let user = currentUser else { throw BidError.signedOut }
+        if isLive { return try await livePlaceBid(on: auctionID, amount: amount) }
         guard user.role != .admin else { throw BidError.notAllowed }
         guard let index = auctions.firstIndex(where: { $0.id == auctionID }) else { throw BidError.notLive }
         let auction = auctions[index]
@@ -322,6 +375,7 @@ final class AppStore {
     }
 
     func save(_ auction: Auction) {
+        if isLive { liveSaveAuction(auction) }
         if let index = auctions.firstIndex(where: { $0.id == auction.id }) {
             auctions[index] = auction
         } else {
@@ -333,6 +387,10 @@ final class AppStore {
         guard let index = auctions.firstIndex(where: { $0.id == auctionID }) else { return }
         auctions[index].closedManually = true
         auctions[index].endsAt = min(auctions[index].endsAt, .now)
+        if isLive {
+            remote { try await self.api.rpc("close_auction", ["p_auction": auctionID.uuidString]) }
+            return
+        }
         createWinningOrders()
     }
 
@@ -368,6 +426,7 @@ final class AppStore {
 
     /// Ended auctions with a winner get a BY buy order (once).
     func createWinningOrders(at now: Date = .now) {
+        guard !isLive else { return } // the server's finalize_auctions does this
         for auction in auctions where auction.status(at: now) == .ended && winningOrder(for: auction) == nil {
             guard let leader = auction.leader, let userID = leader.userID, let winner = user(userID) else { continue }
             let endedAt = min(auction.endsAt, now)
@@ -402,8 +461,9 @@ final class AppStore {
 
     func application(_ id: UUID) -> PlateApplication? { applications.first { $0.id == id } }
 
+    @MainActor
     @discardableResult
-    func submit(_ application: PlateApplication) -> PlateApplication {
+    func submit(_ application: PlateApplication) async throws -> PlateApplication {
         var application = application
         application.userID = currentUser?.id
         if let user = currentUser {
@@ -411,6 +471,7 @@ final class AppStore {
             if application.phone.isEmpty { application.phone = user.fullPhone }
             if application.email.isEmpty { application.email = user.email }
         }
+        if isLive { return try await liveSubmit(application) }
         application.orderNumber = nextOrderNumber(for: application.kind, on: application.createdAt)
         if application.referrerCode.isEmpty, let user = currentUser {
             // Agents get credit for what they submit; customers for who referred them.
@@ -442,6 +503,7 @@ final class AppStore {
     func setStatus(_ status: ApplicationStatus, for applicationID: UUID) {
         guard let index = applications.firstIndex(where: { $0.id == applicationID }) else { return }
         applications[index].status = status
+        if isLive { return liveSetApplicationStatus(status, for: applicationID) }
         if status == .completed { issueInvoice(at: index) }
     }
 
@@ -462,13 +524,19 @@ final class AppStore {
         save(Plate(id: UUID(), number: app.plateNumber.uppercased(), price: app.amount ?? 0, status: .available,
                    isFeatured: false, listedAt: .now, views: 0, note: ""))
         applications[index].status = .completed
+        if isLive { return liveSetApplicationStatus(.completed, for: applicationID) }
         issueInvoice(at: index)
     }
 
     /// Approved agent application → agent account with a fresh agent code.
+    @MainActor
     @discardableResult
-    func createAgent(from applicationID: UUID) -> AppUser? {
+    func createAgent(from applicationID: UUID) async -> AppUser? {
         guard let index = applications.firstIndex(where: { $0.id == applicationID }) else { return nil }
+        if isLive {
+            guard await livePromoteAgent(applicationID) != nil else { return nil }
+            return applications.first { $0.id == applicationID }?.userID.flatMap { self.user($0) }
+        }
         let app = applications[index]
         let user = AppUser(id: UUID(), name: app.name, username: nextAgentCode().lowercased(), password: "agent",
                            phone: app.phone, email: app.email, role: .agent, agentCode: nextAgentCode(),
@@ -514,6 +582,10 @@ final class AppStore {
     func setRole(_ role: UserRole, for userID: UUID) {
         guard let index = users.firstIndex(where: { $0.id == userID }) else { return }
         users[index].role = role
+        if isLive {
+            remote { try await self.api.rpc("admin_set_role", ["p_user": userID.uuidString, "p_role": role.rawValue]) }
+            return
+        }
         if role == .agent, users[index].agentCode == nil {
             users[index].agentCode = nextAgentCode()
         }
@@ -522,6 +594,8 @@ final class AppStore {
     func toggleActive(_ userID: UUID) {
         guard let index = users.firstIndex(where: { $0.id == userID }) else { return }
         users[index].isActive.toggle()
+        let active = users[index].isActive
+        remote { try await self.api.update("profiles", ["is_active": active], filter: ["id": "eq.\(userID)"]) }
     }
 
     // MARK: Profile
@@ -534,6 +608,10 @@ final class AppStore {
     }
 
     func updateProfile(avatar: Data?, phoneCountry: PhoneCountry, phone: String, email: String) {
+        if isLive {
+            liveUpdateProfile(avatar: avatar, avatarChanged: avatar != currentUser?.avatarData,
+                              phoneCountry: phoneCountry, phone: phone, email: email)
+        }
         updateCurrentUser {
             $0.avatarData = avatar
             $0.phoneCountry = phoneCountry
@@ -544,11 +622,13 @@ final class AppStore {
 
     enum PasswordError: Error { case wrongCurrent, tooShort, mismatch }
 
-    func changePassword(current: String, new: String, confirm: String) throws {
+    @MainActor
+    func changePassword(current: String, new: String, confirm: String) async throws {
         guard let user = currentUser else { return }
-        guard user.password == current else { throw PasswordError.wrongCurrent }
         guard new.count >= 6 else { throw PasswordError.tooShort }
         guard new == confirm else { throw PasswordError.mismatch }
+        if isLive { return try await liveChangePassword(current: current, new: new) }
+        guard user.password == current else { throw PasswordError.wrongCurrent }
         updateCurrentUser { $0.password = new }
     }
 
@@ -600,9 +680,11 @@ final class AppStore {
     func markRead(_ id: UUID) {
         guard let index = notifications.firstIndex(where: { $0.id == id }) else { return }
         notifications[index].isRead = true
+        remote { try await self.api.update("notifications", ["is_read": true], filter: ["id": "eq.\(id)"]) }
     }
 
     func markAllRead() {
         for index in notifications.indices { notifications[index].isRead = true }
+        remote { try await self.api.update("notifications", ["is_read": true], filter: ["is_read": "eq.false"]) }
     }
 }

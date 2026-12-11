@@ -23,6 +23,8 @@ struct WalletView: View {
                            onRefund: { store.withConsent([.refund], request: &consent) { amountSheet = .refund } },
                            onTopUp: { store.withConsent([.wallet], request: &consent) { amountSheet = .topUp } })
 
+                PendingWalletRequests()
+
                 if !store.myActiveHolds.isEmpty {
                     VStack(alignment: .leading, spacing: 4) {
                         HStack(alignment: .firstTextBaseline) {
@@ -79,6 +81,7 @@ struct WalletView: View {
             AmountSheet(mode: mode)
         }
         .onAppear { store.createWinningOrders() }
+        .refreshable { await store.refresh() }
     }
 }
 
@@ -298,6 +301,7 @@ struct AmountSheet: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var amount = ""
+    @State private var isWorking = false
     @FocusState private var focused: Bool
 
     private let presets = [100, 500, 1_000, 5_000]
@@ -334,7 +338,9 @@ struct AmountSheet: View {
             }
 
             Text(mode == .topUp
-                 ? LocalizedStringKey("Paid by FPX online banking.")
+                 ? (store.isLive
+                    ? LocalizedStringKey("Transfer to the company account, then submit. Your balance is credited once our team confirms the payment.")
+                    : LocalizedStringKey("Paid by FPX online banking."))
                  : LocalizedStringKey("Available \(store.availableBalance.ringgitCents). Refunds reach your bank account in 1–3 working days."))
                 .font(.footnote)
                 .foregroundStyle(value > store.availableBalance && mode == .refund ? Color.red : Color.secondary)
@@ -342,11 +348,19 @@ struct AmountSheet: View {
             Spacer(minLength: 0)
 
             Button(mode == .topUp ? LocalizedStringKey("Confirm Top Up") : LocalizedStringKey("Confirm Refund")) {
-                if mode == .topUp { store.topUp(value) } else { store.refund(value) }
-                dismiss()
+                guard store.isLive else {
+                    if mode == .topUp { store.topUp(value) } else { store.refund(value) }
+                    return dismiss()
+                }
+                isWorking = true
+                Task {
+                    let ok = await store.liveRequestWallet(mode == .topUp ? .topUp : .refund, amount: value)
+                    isWorking = false
+                    if ok { dismiss() }
+                }
             }
             .buttonStyle(.capsulePrimary)
-            .disabled(!isValid)
+            .disabled(!isValid || isWorking)
         }
         .padding(22)
         .presentationDetents([.height(400)])

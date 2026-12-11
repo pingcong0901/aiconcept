@@ -241,11 +241,17 @@ private struct PlateBuyAlert: ViewModifier {
     }
 
     private func placeOrder(_ plate: Plate) {
-        let application = store.submit(PlateApplication(
-            id: UUID(), kind: .buy, status: .pending, plateNumber: plate.number.uppercased(),
-            name: "", phone: "", email: "", amount: plate.price, remark: "", state: "", social: "",
-            referrerCode: "", attachments: [], userID: nil, createdAt: .now))
-        order = OrderID(id: application.orderNumber)
+        Task {
+            do {
+                let application = try await store.submit(PlateApplication(
+                    id: UUID(), kind: .buy, status: .pending, plateNumber: plate.number.uppercased(),
+                    name: "", phone: "", email: "", amount: plate.price, remark: "", state: "", social: "",
+                    referrerCode: "", attachments: [], userID: nil, createdAt: .now))
+                order = OrderID(id: application.orderNumber)
+            } catch {
+                store.backendError = (error as? SupabaseError)?.message ?? error.localizedDescription
+            }
+        }
     }
 }
 

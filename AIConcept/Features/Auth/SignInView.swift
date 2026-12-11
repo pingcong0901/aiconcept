@@ -10,6 +10,7 @@ struct SignInView: View {
     @State private var failed = false
     @State private var isRegistering = false
     @State private var isResetting = false
+    @State private var isWorking = false
 
     var body: some View {
         NavigationStack {
@@ -33,9 +34,11 @@ struct SignInView: View {
                     }
 
                     VStack(spacing: 14) {
-                        Button("Sign In", action: signIn)
+                        Button(action: signIn) {
+                            if isWorking { ProgressView() } else { Text("Sign In") }
+                        }
                             .buttonStyle(.capsulePrimary)
-                            .disabled(email.isEmpty || password.isEmpty)
+                            .disabled(email.isEmpty || password.isEmpty || isWorking)
 
                         HStack {
                             Spacer()
@@ -57,7 +60,7 @@ struct SignInView: View {
                     }
                     .buttonStyle(.plain)
 
-                    demoAccounts
+                    if !store.isLive { demoAccounts }
                 }
                 .padding(24)
             }
@@ -120,11 +123,17 @@ struct SignInView: View {
     }
 
     private func signIn() {
-        if store.signIn(email: email, password: password) {
-            failed = false
-            dismiss()
-        } else {
-            withAnimation { failed = true }
+        guard !isWorking else { return }
+        isWorking = true
+        Task {
+            let ok = await store.signIn(email: email, password: password)
+            isWorking = false
+            if ok {
+                failed = false
+                dismiss()
+            } else {
+                withAnimation { failed = true }
+            }
         }
     }
 }
@@ -143,10 +152,12 @@ struct RegisterView: View {
     @State private var inviteCode = ""
     @State private var error: LocalizedStringKey?
     @State private var ticked: Set<String> = []
+    @State private var isAgentCode = false
+    @State private var isWorking = false
 
     /// Agent invite codes also need the agent rules.
     private var consentGroups: [ConsentGroup] {
-        ConsentGroup.account(for: store.isAgentInviteCode(inviteCode) ? .agent : .customer)
+        ConsentGroup.account(for: isAgentCode ? .agent : .customer)
     }
 
     private var isComplete: Bool {
@@ -196,10 +207,12 @@ struct RegisterView: View {
                         .padding(.horizontal, 20)
                 }
 
-                Button("Register", action: register)
+                Button(action: register) {
+                    if isWorking { ProgressView() } else { Text("Register") }
+                }
                     .buttonStyle(.capsulePrimary)
                     .padding(.top, 12)
-                    .disabled(!isComplete)
+                    .disabled(!isComplete || isWorking)
             }
             .padding(24)
         }
@@ -211,6 +224,12 @@ struct RegisterView: View {
             // English letters, numbers and underscore only.
             let filtered = String(value.filter { ($0.isASCII && ($0.isLetter || $0.isNumber)) || $0 == "_" }.prefix(20))
             if filtered != value { username = filtered }
+        }
+        .task(id: inviteCode) {
+            try? await Task.sleep(for: .milliseconds(400))
+            guard !Task.isCancelled else { return }
+            let isAgent = await store.checkAgentInviteCode(inviteCode)
+            if isAgent != isAgentCode { withAnimation { isAgentCode = isAgent } }
         }
         .onChange(of: phone) { _, value in
             let filtered = String(value.filter { $0.isNumber || $0 == " " || $0 == "-" }.prefix(14))
@@ -245,9 +264,18 @@ struct RegisterView: View {
     }
 
     private func register() {
+        guard !isWorking else { return }
+        isWorking = true
+        Task {
+            await performRegister()
+            isWorking = false
+        }
+    }
+
+    private func performRegister() async {
         do {
-            try store.register(username: username, country: country, phone: phone, email: email,
-                               password: password, confirm: confirm, inviteCode: inviteCode)
+            try await store.register(username: username, country: country, phone: phone, email: email,
+                                     password: password, confirm: confirm, inviteCode: inviteCode)
             onDone()
         } catch let failure as AppStore.RegisterError {
             withAnimation {
@@ -260,6 +288,7 @@ struct RegisterView: View {
                 case .passwordTooShort: "Password must be at least 6 characters."
                 case .passwordMismatch: "Passwords do not match."
                 case .invalidInviteCode: "Invite code not found. Please check with your agent."
+                case .failed: "Something went wrong. Please try again."
                 }
             }
         } catch {}
@@ -269,6 +298,7 @@ struct RegisterView: View {
 /// 忘记密码: email → reset link.
 struct ForgotPasswordView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppStore.self) private var store
     @State var email: String
     @State private var sent = false
 
@@ -301,7 +331,11 @@ struct ForgotPasswordView: View {
                 CapsuleField(title: "Email Address", text: $email, symbol: "envelope")
                     .keyboardType(.emailAddress)
                 Spacer(minLength: 0)
-                Button("Send Reset Link") { withAnimation { sent = true } }
+                Button("Send Reset Link") {
+                    let address = email.trimmingCharacters(in: .whitespaces).lowercased()
+                    if store.isLive { Task { try? await store.api.sendPasswordReset(email: address) } }
+                    withAnimation { sent = true }
+                }
                     .buttonStyle(.capsulePrimary)
                     .disabled(!AppStore.isValidEmail(email.trimmingCharacters(in: .whitespaces)))
             }

@@ -9,8 +9,10 @@ struct AIConceptApp: App {
 
     init() {
         // Launch arguments for demos & screenshots, e.g. `-demoUser admin -demoTab market`.
-        let store = AppStore()
         let defaults = UserDefaults.standard
+        // Any demo argument (screenshots) runs on sample data; otherwise the app is live on Supabase.
+        let isDemo = ["demoUser", "demoTab", "demoPage", "demoForm", "demoRoute"].contains { defaults.string(forKey: $0) != nil }
+        let store = AppStore(data: isDemo ? .make() : nil)
         if let user = defaults.string(forKey: "demoUser") {
             store.signIn(username: user, password: user)
         }
@@ -41,6 +43,7 @@ struct AIConceptApp: App {
                         .zIndex(1)
                 }
             }
+            .liveSync()
             .environment(store)
             .appLanguage(language)
             .id(language)

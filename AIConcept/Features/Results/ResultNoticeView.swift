@@ -31,6 +31,8 @@ extension AppStore {
             let key = "auction-\(auction.id.uuidString)-\(user.id.uuidString)"
             guard !seenResults.contains(key) else { continue }
             if let leader = auction.leader, leader.userID == user.id {
+                // Live: wait until the server has created the winning order.
+                if isLive, winningOrder(for: auction) == nil { continue }
                 let order = winningOrder(for: auction)?.orderNumber ?? ""
                 return ResultNotice(id: key, plateNumber: auction.plateNumber,
                                     kind: .auctionWon(amount: leader.amount, orderNumber: order))

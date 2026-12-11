@@ -215,15 +215,17 @@ struct PrizePoolView: View {
     }
 
     private func join(at now: Date) {
-        do {
-            let entry = try store.joinPrizePool(at: now)
-            withAnimation(.snappy) { joinedEntry = entry }
-        } catch PrizePoolError.insufficientBalance(let fee) {
-            joinError = "You need at least \(fee.ringgit) in your wallet to join. Please top up first."
-        } catch PrizePoolError.full {
-            joinError = "This prize pool is full."
-        } catch {
-            joinError = "Joining has closed."
+        Task {
+            do {
+                let entry = try await store.joinPrizePool(at: now)
+                withAnimation(.snappy) { joinedEntry = entry }
+            } catch PrizePoolError.insufficientBalance(let fee) {
+                joinError = "You need at least \(fee.ringgit) in your wallet to join. Please top up first."
+            } catch PrizePoolError.full {
+                joinError = "This prize pool is full."
+            } catch {
+                joinError = "Joining has closed."
+            }
         }
     }
 }

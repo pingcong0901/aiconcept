@@ -231,15 +231,19 @@ struct ResetPasswordView: View {
     }
 
     private func reset() {
-        do {
-            try store.changePassword(current: current, new: new, confirm: confirm)
-            dismiss()
-        } catch AppStore.PasswordError.wrongCurrent {
-            error = "Current password is incorrect."
-        } catch AppStore.PasswordError.tooShort {
-            error = "New password must be at least 6 characters."
-        } catch {
-            self.error = "Passwords do not match."
+        Task {
+            do {
+                try await store.changePassword(current: current, new: new, confirm: confirm)
+                dismiss()
+            } catch AppStore.PasswordError.wrongCurrent {
+                error = "Current password is incorrect."
+            } catch AppStore.PasswordError.tooShort {
+                error = "New password must be at least 6 characters."
+            } catch AppStore.PasswordError.mismatch {
+                self.error = "Passwords do not match."
+            } catch {
+                self.error = "Something went wrong. Please try again."
+            }
         }
     }
 }

@@ -126,7 +126,10 @@ struct PrizePoolEditorView: View {
         .navigationDestination(isPresented: $isShowingParticipants) { PrizeParticipantsView() }
         .confirmationDialog("Draw a winner now?", isPresented: $isConfirmingDraw, titleVisibility: .visible) {
             Button("Draw") {
-                withAnimation { winner = store.drawPrizePool() }
+                Task {
+                    let entry = await store.drawPrizePool()
+                    withAnimation { winner = entry }
+                }
             }
         } message: {
             Text("A winner is picked at random from the in-app entries. This cannot be undone.")

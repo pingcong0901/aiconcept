@@ -366,13 +366,17 @@ struct Attachment: Identifiable, Hashable {
     var data: Data
     var isPDF: Bool
     var fileName: String
+    /// Storage path in the "attachments" bucket (live mode); `data` is downloaded on demand.
+    var path: String? = nil
 
-    init(slot: DocumentSlot, data: Data, isPDF: Bool = false, fileName: String = "photo.jpg") {
-        id = UUID()
+    init(id: UUID = UUID(), slot: DocumentSlot, data: Data, isPDF: Bool = false, fileName: String = "photo.jpg",
+         path: String? = nil) {
+        self.id = id
         self.slot = slot
         self.data = data
         self.isPDF = isPDF
         self.fileName = fileName
+        self.path = path
     }
 }
 

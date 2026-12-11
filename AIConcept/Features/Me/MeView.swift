@@ -193,6 +193,13 @@ struct MeView: View {
             NavigationLink { UserManagementView() } label: {
                 Label("Users & Agents", systemImage: "person.3")
             }
+            NavigationLink { WalletRequestsView() } label: {
+                LabeledContent {
+                    Text(verbatim: "\(store.pendingWalletRequests.count)")
+                } label: {
+                    Label("Wallet Requests", systemImage: "wallet.pass")
+                }
+            }
             Button { isAddingPlate = true } label: { Label("Add Plate", systemImage: "plus.rectangle") }
             Button { isCreatingAuction = true } label: { Label("New Auction", systemImage: "hammer") }
             Button { store.selectedTab = .records } label: {

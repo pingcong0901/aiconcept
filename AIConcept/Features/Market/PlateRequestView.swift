@@ -12,6 +12,7 @@ struct PlateRequestView: View {
     @State private var attachments: [DocumentSlot: Attachment] = [:]
     @State private var pickingSlot: DocumentSlot?
     @State private var placedOrder: String?
+    @State private var isSubmitting = false
     @FocusState private var focus: Field?
 
     private enum Field { case plate, price }
@@ -149,12 +150,21 @@ struct PlateRequestView: View {
         focus = nil
         // The order is tied to the account's WhatsApp number, so an account is needed.
         guard store.requireSignIn() else { return }
-        let order = store.submit(PlateApplication(
+        guard !isSubmitting else { return }
+        isSubmitting = true
+        let application = PlateApplication(
             id: UUID(), kind: kind, status: .pending, plateNumber: trimmedPlate,
             name: "", phone: "", email: "",
             amount: amount, remark: "", state: "", social: "", referrerCode: "",
             attachments: slots.compactMap { attachments[$0] },
-            userID: nil, createdAt: .now))
-        placedOrder = order.orderNumber
+            userID: nil, createdAt: .now)
+        Task {
+            do {
+                placedOrder = try await store.submit(application).orderNumber
+            } catch {
+                store.backendError = (error as? SupabaseError)?.message ?? error.localizedDescription
+            }
+            isSubmitting = false
+        }
     }
 }

@@ -90,14 +90,14 @@ struct PlaceBidSheet: View {
     }
 
     private func submit(_ auction: Auction) {
-        do {
-            try withAnimation(.snappy) {
-                try store.placeBid(on: auction.id, amount: amount)
-            }
-            didBid = true
-            dismiss()
-        } catch let bidError as BidError {
-            error = bidError
-        } catch {}
+        Task {
+            do {
+                try await store.placeBid(on: auction.id, amount: amount)
+                didBid = true
+                dismiss()
+            } catch let bidError as BidError {
+                withAnimation(.snappy) { error = bidError }
+            } catch {}
+        }
     }
 }

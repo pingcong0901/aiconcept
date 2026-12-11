@@ -123,6 +123,7 @@ struct ApplicationDetailView: View {
                     .background(.bar)
             }
         }
+        .task(id: app.id) { await store.loadAttachments(app.id) }
         .task(id: app) {
             exportFiles = OrderExporter.files(for: app, locale: locale)
             attachmentURLs = OrderExporter.attachmentFiles(for: app)
@@ -132,7 +133,11 @@ struct ApplicationDetailView: View {
             Button("OK") {}
         } message: {
             if let agent = createdAgent {
-                Text("Agent ID \(agent.agentCode ?? ""). Username \(agent.username), password \(agent.password).")
+                if store.isLive {
+                    Text("Agent ID \(agent.agentCode ?? ""). \(agent.username) can now sign in with their own password.")
+                } else {
+                    Text("Agent ID \(agent.agentCode ?? ""). Username \(agent.username), password \(agent.password).")
+                }
             }
         }
     }
@@ -219,7 +224,7 @@ struct ApplicationDetailView: View {
                 Button("Publish to Market") { withAnimation { store.publishToMarket(app.id) } }
                     .buttonStyle(.capsulePrimary)
             case .agent:
-                Button("Create Agent Account") { createdAgent = store.createAgent(from: app.id) }
+                Button("Create Agent Account") { Task { createdAgent = await store.createAgent(from: app.id) } }
                     .buttonStyle(.capsulePrimary)
             case .keep, .buy:
                 Button("Mark Completed") { withAnimation { store.setStatus(.completed, for: app.id) } }

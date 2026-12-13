@@ -170,7 +170,11 @@ struct PrizePoolView: View {
 
     @ViewBuilder
     private func bottomButton(_ pool: PrizePool, now: Date) -> some View {
-        if pool.isDrawn(at: now) {
+        if pool.refundedAt != nil {
+            Button("Cancelled · Entry Fees Refunded") {}
+                .buttonStyle(.capsuleSecondary)
+                .disabled(true)
+        } else if pool.isDrawn(at: now) {
             Button("Draw Ended") {}
                 .buttonStyle(.capsuleSecondary)
                 .disabled(true)

@@ -136,6 +136,7 @@ private struct DBPool: Decodable {
     var winnerCode: String?
     var winnerOrderNumber: String?
     var drawnAt: Date?
+    var refundedAt: Date?
 }
 
 private struct PoolWrite: Encodable {
@@ -757,6 +758,7 @@ extension AppStore {
         pool.winnerEntryID = row.winnerEntryId
         pool.drawnAt = row.drawnAt
         pool.winnerOrderNumber = row.winnerOrderNumber
+        pool.refundedAt = row.refundedAt
         return pool
     }
 
@@ -777,6 +779,11 @@ extension AppStore {
         case "prizePool": kind = .prizePool(plate: plate)
         case "walletTopUp": kind = .walletTopUp(amount: row.amount ?? 0)
         case "newListing": kind = .newListing(plate: plate)
+        case "topUpRejected": kind = .topUpRejected(amount: row.amount ?? 0)
+        case "refundApproved": kind = .refundApproved(amount: row.amount ?? 0)
+        case "refundRejected": kind = .refundRejected(amount: row.amount ?? 0)
+        case "prizeRefund": kind = .prizeRefund(plate: plate, amount: row.amount ?? 0)
+        case "depositForfeited": kind = .depositForfeited(plate: plate, amount: row.amount ?? 0)
         default: return nil
         }
         return AppNotification(id: row.id, kind: kind, date: row.createdAt, isRead: row.isRead)

@@ -60,13 +60,18 @@ struct PlaceBidSheet: View {
                         if store.hold(on: auction.id) != nil {
                             Text("Deposit of \(auction.deposit.ringgit) already frozen for this auction.")
                         } else {
-                            Text("Bidding freezes a deposit of \(auction.deposit.ringgit) (available \(store.availableBalance.ringgit)). It is released if you don't win.")
+                            Text("Bidding freezes a deposit of \(auction.deposit.ringgit) (available \(store.availableBalance.ringgit)). It is released if you don't win, and forfeited if you win but the order is cancelled.")
                         }
                     }
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                 }
+
+                Text("A bid in the last 2 minutes extends the auction by 2 minutes.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
 
                 Button("Confirm Bid") { submit(auction) }
                     .buttonStyle(.capsulePrimary)

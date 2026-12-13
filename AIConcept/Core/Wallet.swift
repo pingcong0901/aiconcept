@@ -119,6 +119,11 @@ struct AppNotification: Identifiable, Hashable {
         case prizePool(plate: String)
         case walletTopUp(amount: Int)
         case newListing(plate: String)
+        case topUpRejected(amount: Int)
+        case refundApproved(amount: Int)
+        case refundRejected(amount: Int)
+        case prizeRefund(plate: String, amount: Int)
+        case depositForfeited(plate: String, amount: Int)
     }
 
     let id: UUID
@@ -134,6 +139,10 @@ struct AppNotification: Identifiable, Hashable {
         case .prizePool: "gift.fill"
         case .walletTopUp: "wallet.pass.fill"
         case .newListing: "sparkles"
+        case .topUpRejected, .refundRejected: "xmark.circle.fill"
+        case .refundApproved: "arrow.uturn.left.circle.fill"
+        case .prizeRefund: "arrow.uturn.left.circle.fill"
+        case .depositForfeited: "exclamationmark.triangle.fill"
         }
     }
 
@@ -145,6 +154,11 @@ struct AppNotification: Identifiable, Hashable {
         case .prizePool: Text("Prize Pool Draw")
         case .walletTopUp: Text("Top Up Successful")
         case .newListing: Text("New Plate Listed")
+        case .topUpRejected: Text("Top Up Not Approved")
+        case .refundApproved: Text("Refund Approved")
+        case .refundRejected: Text("Refund Not Approved")
+        case .prizeRefund: Text("Prize Pool Cancelled")
+        case .depositForfeited: Text("Deposit Forfeited")
         }
     }
 
@@ -152,10 +166,15 @@ struct AppNotification: Identifiable, Hashable {
         switch kind {
         case .auctionEnding(let plate): Text("The auction for \(plate) ends in less than an hour.")
         case .outbid(let plate): Text("Someone placed a higher bid on \(plate).")
-        case .orderUpdate(let order): Text("Customer service has contacted you about order \(order).")
-        case .prizePool(let plate): Text("The \(plate) prize pool draws soon. Good luck!")
+        case .orderUpdate(let order): Text("Your order \(order) has been updated. Open it to see the latest status.")
+        case .prizePool(let plate): Text("The \(plate) prize pool has been drawn. Open the app to see the result.")
         case .walletTopUp(let amount): Text("\(amount.ringgitCents) has been added to your wallet.")
         case .newListing(let plate): Text("\(plate) is now available in the Market.")
+        case .topUpRejected(let amount): Text("Your top up request of \(amount.ringgitCents) was not approved. Contact us if you have questions.")
+        case .refundApproved(let amount): Text("Your refund of \(amount.ringgitCents) was approved and will be transferred to your bank account.")
+        case .refundRejected(let amount): Text("Your refund request of \(amount.ringgitCents) was not approved. Contact us if you have questions.")
+        case .prizeRefund(let plate, let amount): Text("The \(plate) prize pool was not drawn. Your entry fee of \(amount.ringgitCents) has been refunded to your wallet.")
+        case .depositForfeited(let plate, let amount): Text("Your winning order for \(plate) was cancelled, so your deposit of \(amount.ringgitCents) was forfeited.")
         }
     }
 }

@@ -406,6 +406,8 @@ struct PrizePool: Identifiable, Hashable {
     var drawnAt: Date? = nil
     /// DP-yyyyMMdd-NNNN, given to the winner when the pool is drawn.
     var winnerOrderNumber: String? = nil
+    /// Set when the pool was not drawn in time and every entry fee was refunded.
+    var refundedAt: Date? = nil
 
     var participants: Int { min(capacity, baseParticipants + entries.count) }
     var isFull: Bool { participants >= capacity }

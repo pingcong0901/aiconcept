@@ -225,6 +225,22 @@
         }
       }
     },
+    "A bid in the last 2 minutes extends the auction by 2 minutes.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bidaan dalam 2 minit terakhir akan melanjutkan bidaan selama 2 minit."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在最后 2 分钟内出价，竞标将延长 2 分钟。"
+          }
+        }
+      }
+    },
     "A winner is picked at random from the in-app entries. This cannot be undone.": {
       "localizations": {
         "ms": {
@@ -1153,6 +1169,22 @@
         }
       }
     },
+    "Bidding freezes a deposit of %@ (available %@). It is released if you don't win, and forfeited if you win but the order is cancelled.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membida akan membekukan deposit %@ (tersedia %@). Ia dilepaskan jika anda tidak menang, dan dilucuthak jika anda menang tetapi pesanan dibatalkan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出价将冻结保证金 %@（可用余额 %@）。未中标会在竞标结束后解冻；中标后订单被取消，保证金将被没收。"
+          }
+        }
+      }
+    },
     "Bidding freezes a deposit of %@ (available %@). It is released if you don't win.": {
       "localizations": {
         "ms": {
@@ -1325,6 +1357,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "取消"
+          }
+        }
+      }
+    },
+    "Cancelled · Entry Fees Refunded": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibatalkan · Yuran Dikembalikan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已取消 · 参与费已退回"
           }
         }
       }
@@ -2253,6 +2301,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "保证金"
+          }
+        }
+      }
+    },
+    "Deposit Forfeited": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deposit Dilucuthak"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保证金已没收"
           }
         }
       }
@@ -6129,6 +6193,22 @@
         }
       }
     },
+    "Prize Pool Cancelled": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabutan Bertuah Dibatalkan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "奖盘已取消"
+          }
+        }
+      }
+    },
     "Prize Pool Draw": {
       "localizations": {
         "ms": {
@@ -6477,6 +6557,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "退款"
+          }
+        }
+      }
+    },
+    "Refund Approved": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bayaran Balik Diluluskan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退款已批准"
+          }
+        }
+      }
+    },
+    "Refund Not Approved": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bayaran Balik Tidak Diluluskan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退款未通过"
           }
         }
       }
@@ -7713,6 +7825,38 @@
         }
       }
     },
+    "The %@ prize pool has been drawn. Open the app to see the result.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabutan %@ telah diadakan. Buka aplikasi untuk melihat keputusan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 奖盘已开奖，打开 App 查看结果。"
+          }
+        }
+      }
+    },
+    "The %@ prize pool was not drawn. Your entry fee of %@ has been refunded to your wallet.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabutan %@ tidak diadakan. Yuran penyertaan %@ anda telah dikembalikan ke dompet."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 奖盘未开奖已取消，您的参与费 %@ 已退回钱包。"
+          }
+        }
+      }
+    },
     "The applicant has no account. Ask them to register with the agent invite code.": {
       "localizations": {
         "ms": {
@@ -7965,6 +8109,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "充值"
+          }
+        }
+      }
+    },
+    "Top Up Not Approved": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambah Nilai Tidak Diluluskan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "充值未通过"
           }
         }
       }
@@ -8993,6 +9153,22 @@
         }
       }
     },
+    "Your order %@ has been updated. Open it to see the latest status.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesanan anda %@ telah dikemas kini. Buka untuk melihat status terkini."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您的订单 %@ 状态已更新，请打开查看。"
+          }
+        }
+      }
+    },
     "Your prize order number": {
       "localizations": {
         "ms": {
@@ -9005,6 +9181,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "您的中奖订单号"
+          }
+        }
+      }
+    },
+    "Your refund of %@ was approved and will be transferred to your bank account.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bayaran balik %@ anda telah diluluskan dan akan dipindahkan ke akaun bank anda."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您 %@ 的退款已批准，将转入您的银行帐户。"
+          }
+        }
+      }
+    },
+    "Your refund request of %@ was not approved. Contact us if you have questions.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permohonan bayaran balik %@ anda tidak diluluskan. Hubungi kami jika ada pertanyaan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您 %@ 的退款申请未通过，如有疑问请联系我们。"
+          }
+        }
+      }
+    },
+    "Your top up request of %@ was not approved. Contact us if you have questions.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permohonan tambah nilai %@ anda tidak diluluskan. Hubungi kami jika ada pertanyaan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您 %@ 的充值申请未通过，如有疑问请联系我们。"
+          }
+        }
+      }
+    },
+    "Your winning order for %@ was cancelled, so your deposit of %@ was forfeited.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesanan bidaan %@ anda telah dibatalkan, maka deposit %@ anda dilucuthak."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您 %@ 的中标订单已取消，保证金 %@ 已被没收。"
           }
         }
       }

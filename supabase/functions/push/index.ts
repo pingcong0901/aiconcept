@@ -52,7 +52,8 @@ const rest = (path: string, init: RequestInit = {}) =>
     ...init,
     headers: {
       apikey: SERVICE_KEY,
-      Authorization: `Bearer ${SERVICE_KEY}`,
+      // New-style secret keys (sb_secret_…) go in apikey only; legacy JWT keys also as Bearer.
+      ...(SERVICE_KEY.startsWith("eyJ") ? { Authorization: `Bearer ${SERVICE_KEY}` } : {}),
       "Content-Type": "application/json",
       ...(init.headers ?? {}),
     },
@@ -84,7 +85,11 @@ const ringgit = (n: number) => "RM " + n.toLocaleString("en-MY", { minimumFracti
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("ok");
-  if (!APNS_KEY || !APNS_KEY_ID) return Response.json({ skipped: "APNs not configured" });
+  if (!APNS_KEY || !APNS_KEY_ID) {
+    // Only names, never values.
+    const names = Object.keys(Deno.env.toObject()).filter((k) => k.toUpperCase().includes("APNS"));
+    return Response.json({ skipped: "APNs not configured", hasKey: !!APNS_KEY, hasKeyID: !!APNS_KEY_ID, names });
+  }
   const { id } = await req.json().catch(() => ({ id: null }));
   if (typeof id !== "string") return Response.json({ error: "id" }, { status: 400 });
 
@@ -94,11 +99,16 @@ Deno.serve(async (req) => {
     headers: { Prefer: "return=representation" },
     body: JSON.stringify({ pushed_at: new Date().toISOString() }),
   });
-  const [n] = await claim.json();
+  const claimed = await claim.json().catch(() => null);
+  if (!claim.ok || !Array.isArray(claimed)) {
+    console.log("claim failed", claim.status, JSON.stringify(claimed));
+    return Response.json({ error: "database", status: claim.status, detail: claimed }, { status: 500 });
+  }
+  const n = claimed[0];
   if (!n) return Response.json({ skipped: "already sent" });
 
-  const tokens: { token: string; language: string }[] =
-    await (await rest(`device_tokens?user_id=eq.${n.user_id}&select=token,language`)).json();
+  const tokenRows = await (await rest(`device_tokens?user_id=eq.${n.user_id}&select=token,language`)).json().catch(() => []);
+  const tokens: { token: string; language: string }[] = Array.isArray(tokenRows) ? tokenRows : [];
   const unread = await rest(`notifications?user_id=eq.${n.user_id}&is_read=eq.false&select=id`, {
     method: "HEAD",
     headers: { Prefer: "count=exact" },

@@ -630,7 +630,7 @@ extension AppStore {
     func liveUpdateProfile(avatar: Data?, avatarChanged: Bool, phoneCountry: PhoneCountry, phone: String, email: String) {
         guard let userID = api.session?.userID else { return }
         remote("Saved") {
-            var fields: [String: String] = ["phone_country": phoneCountry.rawValue, "phone": phone, "email": email]
+            var fields: [String: String] = ["phone_country": phoneCountry.rawValue, "phone": phone]
             if avatarChanged {
                 let path = "\(userID.uuidString.lowercased()).jpg"
                 if let avatar {
@@ -667,7 +667,7 @@ extension AppStore {
 
     // MARK: Delete account
 
-    enum DeleteAccountError: Error { case adminAccount, hasBalance, pendingRequests, openOrders, failed }
+    enum DeleteAccountError: Error { case adminAccount, hasBalance, pendingRequests, openOrders, pendingCommissions, failed }
 
     /// Permanently deletes the signed-in account (App Store rule 5.1.1(v)).
     @MainActor
@@ -689,6 +689,7 @@ extension AppStore {
             case "hasBalance": throw DeleteAccountError.hasBalance
             case "pendingRequests": throw DeleteAccountError.pendingRequests
             case "openOrders": throw DeleteAccountError.openOrders
+            case "pendingCommissions": throw DeleteAccountError.pendingCommissions
             default: throw DeleteAccountError.failed
             }
         }

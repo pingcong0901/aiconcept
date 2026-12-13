@@ -97,15 +97,29 @@ struct ProfileView: View {
                         .keyboardType(.phonePad)
                         .textContentType(.telephoneNumber)
                 }
-                TextField("Email", text: $email)
-                    .keyboardType(.emailAddress)
-                    .textContentType(.emailAddress)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
+                if store.isLive {
+                    // The login email lives in Supabase Auth; changing only the profile copy would break sign-in.
+                    HStack {
+                        Text("Email")
+                        Spacer()
+                        Text(verbatim: email).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+                    }
+                } else {
+                    TextField("Email", text: $email)
+                        .keyboardType(.emailAddress)
+                        .textContentType(.emailAddress)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                }
             } header: {
                 Text("Contact")
             } footer: {
-                Text("We contact you about orders on WhatsApp at this number. Malaysia and Singapore numbers are supported.")
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("We contact you about orders on WhatsApp at this number. Malaysia and Singapore numbers are supported.")
+                    if store.isLive {
+                        Text("Your email is used to sign in and can't be changed here. Contact us if you need to change it.")
+                    }
+                }
             }
             .premiumRows()
 
@@ -219,6 +233,7 @@ struct ProfileView: View {
                 case .hasBalance: "Please refund your wallet balance first. Frozen deposits must also be released."
                 case .pendingRequests: "Please wait until your wallet requests are processed."
                 case .openOrders: "Please wait until all your orders are completed or rejected."
+                case .pendingCommissions: "Please wait until your pending commissions are paid."
                 case .failed: "Something went wrong. Please try again."
                 }
             } catch {

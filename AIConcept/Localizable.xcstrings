@@ -5937,6 +5937,22 @@
         }
       }
     },
+    "Please wait until your pending commissions are paid.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sila tunggu sehingga komisen tertunggak anda dibayar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请等待您的待付佣金结清后再删除。"
+          }
+        }
+      }
+    },
     "Please wait until your wallet requests are processed.": {
       "localizations": {
         "ms": {
@@ -8957,6 +8973,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "您的资料仅供我们的团队及您的代理处理您的需求，绝不会在 App 内公开显示。"
+          }
+        }
+      }
+    },
+    "Your email is used to sign in and can't be changed here. Contact us if you need to change it.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mel anda digunakan untuk log masuk dan tidak boleh ditukar di sini. Hubungi kami jika perlu menukarnya."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "邮箱是您的登录帐号，不能在这里修改。如需更改请联系我们。"
           }
         }
       }

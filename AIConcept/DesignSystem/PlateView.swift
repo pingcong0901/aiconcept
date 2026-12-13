@@ -118,7 +118,7 @@ struct AuctionCard: View {
                         Text(verbatim: Countdown.string(from: now, to: auction.startsAt))
                             .font(.subheadline.weight(.semibold)).monospacedDigit()
                     case .ended:
-                        Text("\(auction.bids.count) bids").font(.subheadline.weight(.semibold))
+                        Text("\(auction.bidTotal) bids").font(.subheadline.weight(.semibold))
                     }
                 }
             }

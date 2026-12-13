@@ -10,6 +10,13 @@ struct AuctionDetailView: View {
     @State private var consent: ConsentRequest?
 
     var body: some View {
+        Group { detail }
+            .liveAuctionUpdates()
+            .task { await store.loadBids(for: auctionID) }
+    }
+
+    @ViewBuilder
+    private var detail: some View {
         if let auction = store.auction(auctionID) {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 content(auction, now: context.date)
@@ -88,7 +95,7 @@ struct AuctionDetailView: View {
                     Divider()
                     InfoRow(title: "Deposit", value: auction.deposit.ringgit)
                     Divider()
-                    InfoRow(title: "Total Bids", value: "\(auction.bids.count)")
+                    InfoRow(title: "Total Bids", value: "\(auction.bidTotal)")
                     Divider()
                     DateInfoRow(title: "Ends", date: auction.endsAt)
                 }

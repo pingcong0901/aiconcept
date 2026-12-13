@@ -163,6 +163,10 @@ struct Auction: Identifiable, Hashable {
     var closedManually = false
     /// Wallet deposit (RM) frozen when a user first bids.
     var deposit: Int = 0
+    /// Total number of bids on the server (live mode loads only the top bids).
+    var bidCount = 0
+
+    var bidTotal: Int { max(bidCount, bids.count) }
 
     func status(at now: Date = .now) -> AuctionStatus {
         if closedManually || now >= endsAt { return .ended }

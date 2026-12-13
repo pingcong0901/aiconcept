@@ -47,6 +47,7 @@ struct CustomerHomeView: View {
         .navigationTitle(Text(verbatim: AppConfig.brandName))
         .navigationBarTitleDisplayMode(.inline)
         .notificationBell()
+        .liveAuctionUpdates()
     }
 }
 

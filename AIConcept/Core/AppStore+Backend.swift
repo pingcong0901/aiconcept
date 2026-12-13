@@ -32,6 +32,7 @@ private struct DBPlate: Codable {
 
 private struct DBBid: Decodable {
     var id: UUID
+    var auctionId: UUID?
     var userId: UUID?
     var bidderName: String
     var amount: Int
@@ -48,6 +49,7 @@ private struct DBAuction: Decodable {
     var closedManually: Bool
     var deposit: Int
     var bids: [DBBid]?
+    var bidCount: Int?
 }
 
 private struct AuctionWrite: Encodable {
@@ -219,6 +221,50 @@ private struct DBWalletRequest: Decodable {
     var createdAt: Date
 }
 
+// MARK: - Snapshot (app_snapshot: one request per refresh; unchanged halves come back as null)
+
+private struct DBSnapshot: Decodable {
+    struct Public: Decodable {
+        var plates: [DBPlate]
+        var auctions: [DBAuction]
+        var pool: DBPool?
+    }
+    struct Private: Decodable {
+        var profiles: [DBProfile]
+        var applications: [DBApplication]
+        var holds: [DBHold]
+        var transactions: [DBTransaction]
+        var notifications: [DBNotification]
+        var commissions: [DBCommission]
+        var consents: [DBConsent]
+        var invites: [DBInvite]
+        var walletRequests: [DBWalletRequest]
+        var poolEntries: [DBEntry]
+        var myBids: [DBBid]
+    }
+    var signedIn: Bool
+    var publicHash: String
+    var privateHash: String?
+    var `public`: Public?
+    var `private`: Private?
+}
+
+/// What the last snapshot returned, so the next one can skip unchanged data.
+private final class SnapshotCache {
+    static let shared = SnapshotCache()
+    var publicHash: String?
+    var privateHash: String?
+    var pool: DBPool?
+    var entries: [DBEntry] = []
+    var myBids: [DBBid] = []
+
+    func reset() {
+        privateHash = nil
+        entries = []
+        myBids = []
+    }
+}
+
 // MARK: - Wallet requests (top up / refund, credited by admin)
 
 struct WalletRequest: Identifiable, Hashable {
@@ -265,27 +311,41 @@ extension AppStore {
         isRestoringSession = false
     }
 
-    /// Reloads from the server. Public data always; the rest when signed in.
+    /// Reloads from the server in one request (app_snapshot). Public data always; the rest when signed in.
+    /// Halves that have not changed since the last refresh are not downloaded again.
     @MainActor
     func refresh() async {
         guard isLive else { return }
-        if api.isSignedIn { _ = try? await api.rpc("finalize_auctions") }
+        let cache = SnapshotCache.shared
         do {
-            async let plateRows = api.select("plates", DBPlate.self, query: ["order": "listed_at.desc"])
-            async let auctionRows = api.select("auctions", DBAuction.self, query: ["select": "*,bids(*)", "order": "starts_at.desc"])
-            async let poolRows = api.select("prize_pools", DBPool.self, query: ["order": "created_at.desc", "limit": "1"])
-            let (newPlates, newAuctions, pools) = try await (plateRows, auctionRows, poolRows)
-            plates = newPlates.map(Self.plate)
-            auctions = newAuctions.map(Self.auction)
-            if let userID = api.session?.userID {
-                try await loadPrivate(userID: userID, pool: pools.first)
-            } else {
-                prizePool = pools.first.map { Self.pool($0, entries: []) }
-                clearPrivate()
+            var params: [String: Any] = [:]
+            if let hash = cache.publicHash { params["p_public_hash"] = hash }
+            if let hash = cache.privateHash { params["p_private_hash"] = hash }
+            let snapshot = try await api.rpc("app_snapshot", params, as: DBSnapshot.self)
+            if let pub = snapshot.`public` {
+                plates = pub.plates.map(Self.plate)
+                auctions = pub.auctions.map { row in
+                    Self.auction(row, keeping: auctions.first { $0.id == row.id }?.bids ?? [])
+                }
+                cache.pool = pub.pool
+                cache.publicHash = snapshot.publicHash
             }
+            guard snapshot.signedIn, let userID = api.session?.userID else {
+                cache.reset()
+                prizePool = cache.pool.map { Self.pool($0, entries: []) }
+                clearPrivate()
+                return
+            }
+            if let priv = snapshot.`private` {
+                guard applyPrivate(priv, userID: userID) else { return }
+                cache.privateHash = snapshot.privateHash
+            }
+            prizePool = cache.pool.map { Self.pool($0, entries: cache.entries) }
+            mergeMyBids()
         } catch let error as SupabaseError where error.status == 401 {
             // Session no longer valid.
             api.signOut()
+            cache.reset()
             clearPrivate()
             currentUser = nil
         } catch {
@@ -293,25 +353,21 @@ extension AppStore {
         }
     }
 
-    @MainActor
-    private func loadPrivate(userID: UUID, pool: DBPool?) async throws {
-        async let profileRows = api.select("profiles", DBProfile.self, query: ["order": "joined_at.desc"])
-        async let applicationRows = api.select("applications", DBApplication.self,
-                                               query: ["select": "*,attachments(*)", "order": "created_at.desc"])
-        async let holdRows = api.select("deposit_holds", DBHold.self)
-        async let transactionRows = api.select("wallet_transactions", DBTransaction.self, query: ["order": "created_at.desc"])
-        async let notificationRows = api.select("notifications", DBNotification.self, query: ["order": "created_at.desc", "limit": "100"])
-        async let commissionRows = api.select("commissions", DBCommission.self, query: ["order": "created_at.desc"])
-        async let consentRows = api.select("consents", DBConsent.self, query: ["user_id": "eq.\(userID)"])
-        async let inviteRows = api.select("invite_codes", DBInvite.self)
-        async let requestRows = api.select("wallet_requests", DBWalletRequest.self, query: ["order": "created_at.desc"])
+    /// Forget what the server sent for the previous user (call when signing out).
+    func resetSnapshot() {
+        SnapshotCache.shared.reset()
+    }
 
-        let profiles = try await profileRows
+    /// Returns false when the account is no longer usable (signed out).
+    @MainActor
+    private func applyPrivate(_ data: DBSnapshot.Private, userID: UUID) -> Bool {
+        let cache = SnapshotCache.shared
+        let profiles = data.profiles
         guard let me = profiles.first(where: { $0.id == userID }), me.isActive else {
             signOut()
-            return
+            return false
         }
-        let invites = try await inviteRows
+        let invites = data.invites
         users = profiles.map { row in
             var user = Self.user(row)
             user.avatarData = avatarCache[row.avatarUrl ?? ""]
@@ -322,30 +378,92 @@ extension AppStore {
             return user
         }
         let previousAttachments = Dictionary(applications.flatMap(\.attachments).map { ($0.id, $0.data) }, uniquingKeysWith: { a, _ in a })
-        applications = try await applicationRows.map { Self.application($0, cached: previousAttachments) }
-        holds = try await holdRows.map { DepositHold(id: $0.id, userID: $0.userId, auctionID: $0.auctionId, amount: $0.amount, frozenAt: $0.frozenAt) }
-        var entries: [DBEntry] = []
-        if let pool {
-            entries = try await api.select("prize_entries", DBEntry.self, query: ["pool_id": "eq.\(pool.id)", "order": "joined_at.desc"])
-        }
-        prizePool = pool.map { Self.pool($0, entries: entries) }
-        transactions = try await transactionRows.map(Self.transaction)
-        notifications = try await notificationRows.compactMap(Self.notification)
-        commissions = try await commissionRows.map {
+        applications = data.applications.map { Self.application($0, cached: previousAttachments) }
+        holds = data.holds.map { DepositHold(id: $0.id, userID: $0.userId, auctionID: $0.auctionId, amount: $0.amount, frozenAt: $0.frozenAt) }
+        cache.entries = data.poolEntries
+        cache.myBids = data.myBids
+        transactions = data.transactions.map(Self.transaction)
+        notifications = data.notifications.compactMap(Self.notification)
+        commissions = data.commissions.map {
             Commission(id: $0.id, agentID: $0.agentId, plateNumber: $0.plateNumber, amount: $0.amount,
                        status: CommissionStatus(rawValue: $0.status) ?? .pending, date: $0.createdAt)
         }
-        walletRequests = try await requestRows.map {
+        walletRequests = data.walletRequests.map {
             WalletRequest(id: $0.id, userID: $0.userId, kind: .init(rawValue: $0.kind) ?? .topUp, amount: $0.amount,
                           status: .init(rawValue: $0.status) ?? .pending, note: $0.note, createdAt: $0.createdAt)
         }
         var log: [String: Date] = [:]
-        for row in try await consentRows { log["\(row.doc)@\(row.version)"] = row.acceptedAt ?? .now }
+        for row in data.consents { log["\(row.doc)@\(row.version)"] = row.acceptedAt ?? .now }
         let me2 = users.first { $0.id == userID }
         if let me2 { consentLog[me2.username.lowercased(), default: [:]].merge(log) { local, _ in local } }
         if currentUser?.id != me2?.id { selectedTab = .home }
         currentUser = me2
         loadAvatars(profiles)
+        return true
+    }
+
+    // MARK: Bids (the snapshot carries the top 10 per auction; screens load more on demand)
+
+    /// The user's own bids, so "my bids" and results work for auctions with long histories.
+    @MainActor
+    private func mergeMyBids() {
+        let grouped = Dictionary(grouping: SnapshotCache.shared.myBids) { $0.auctionId }
+        for (auctionID, rows) in grouped {
+            guard let auctionID else { continue }
+            merge(rows, into: auctionID)
+        }
+    }
+
+    @MainActor
+    private func merge(_ rows: [DBBid], into auctionID: UUID) {
+        guard let index = auctions.firstIndex(where: { $0.id == auctionID }) else { return }
+        var byID = Dictionary(auctions[index].bids.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        for row in rows {
+            byID[row.id] = Bid(id: row.id, userID: row.userId, bidderName: row.bidderName, amount: row.amount, placedAt: row.placedAt)
+        }
+        let bids = byID.values.sorted { ($0.amount, $0.placedAt) > ($1.amount, $1.placedAt) }
+        if bids != auctions[index].bids { auctions[index].bids = bids }
+    }
+
+    /// Full bid history of one auction (opened on its detail screen).
+    @MainActor
+    func loadBids(for auctionID: UUID) async {
+        guard isLive else { return }
+        let rows = (try? await api.select("bids", DBBid.self,
+                                          query: ["auction_id": "eq.\(auctionID)", "order": "amount.desc", "limit": "200"])) ?? []
+        merge(rows, into: auctionID)
+    }
+
+    /// Latest bids across all auctions (admin bid history).
+    @MainActor
+    func loadRecentBids() async {
+        guard isLive else { return }
+        let rows = (try? await api.select("bids", DBBid.self, query: ["order": "placed_at.desc", "limit": "500"])) ?? []
+        for (auctionID, group) in Dictionary(grouping: rows, by: \.auctionId) {
+            if let auctionID { merge(group, into: auctionID) }
+        }
+    }
+
+    /// A Realtime broadcast from the database (see AuctionRealtime).
+    @MainActor
+    func applyRealtime(event: String, _ payload: AuctionRealtime.Payload) {
+        guard let index = auctions.firstIndex(where: { $0.id == payload.auctionId }) else {
+            // A new auction: load it.
+            if event == "auction" || event == "bid" { Task { await refresh() } }
+            return
+        }
+        if event == "auction", payload.op == "DELETE" {
+            auctions.remove(at: index)
+            return
+        }
+        if let endsAt = payload.endsAt, auctions[index].endsAt != endsAt { auctions[index].endsAt = endsAt }
+        if let closed = payload.closedManually, auctions[index].closedManually != closed { auctions[index].closedManually = closed }
+        if let count = payload.bidCount { auctions[index].bidCount = count }
+        if event == "bid", let bid = payload.bid {
+            let row = DBBid(id: bid.id, auctionId: payload.auctionId, userId: bid.userId, bidderName: bid.bidderName,
+                            amount: bid.amount, placedAt: bid.placedAt)
+            merge([row], into: payload.auctionId)
+        }
     }
 
     @MainActor
@@ -717,14 +835,18 @@ extension AppStore {
               isFeatured: row.isFeatured, listedAt: row.listedAt, views: row.views, note: row.note)
     }
 
-    private static func auction(_ row: DBAuction) -> Auction {
-        let bids = (row.bids ?? [])
-            .sorted { ($0.amount, $0.placedAt) > ($1.amount, $1.placedAt) }
-            .map { Bid(id: $0.id, userID: $0.userId, bidderName: $0.bidderName, amount: $0.amount, placedAt: $0.placedAt) }
+    /// `keeping`: bids already loaded for this auction (history beyond the snapshot's top 10).
+    private static func auction(_ row: DBAuction, keeping existing: [Bid] = []) -> Auction {
+        var byID = Dictionary(existing.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        for bid in row.bids ?? [] {
+            byID[bid.id] = Bid(id: bid.id, userID: bid.userId, bidderName: bid.bidderName, amount: bid.amount, placedAt: bid.placedAt)
+        }
+        let bids = byID.values.sorted { ($0.amount, $0.placedAt) > ($1.amount, $1.placedAt) }
         var auction = Auction(id: row.id, plateNumber: row.plateNumber, startingPrice: row.startingPrice,
                               increment: row.increment, startsAt: row.startsAt, endsAt: row.endsAt, bids: bids)
         auction.closedManually = row.closedManually
         auction.deposit = row.deposit
+        auction.bidCount = row.bidCount ?? bids.count
         return auction
     }
 
@@ -791,7 +913,8 @@ extension AppStore {
 }
 
 extension View {
-    /// Live mode: load on launch, refresh every 15 s and when returning to the app; show server errors.
+    /// Live mode: load on launch, refresh every 60 s and when returning to the app; show server errors.
+    /// Auction prices between refreshes come from Realtime (see AuctionRealtime).
     func liveSync() -> some View { modifier(LiveSyncModifier()) }
 }
 
@@ -805,7 +928,7 @@ private struct LiveSyncModifier: ViewModifier {
                 guard store.isLive else { return }
                 await store.startLive()
                 while !Task.isCancelled {
-                    try? await Task.sleep(for: .seconds(15))
+                    try? await Task.sleep(for: .seconds(60))
                     await store.refresh()
                 }
             }

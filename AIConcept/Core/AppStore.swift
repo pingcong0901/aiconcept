@@ -170,6 +170,7 @@ final class AppStore {
             if let token = PushManager.shared.deviceToken { api.rpcDetached("unregister_device", ["p_token": token]) }
             PushManager.shared.setBadge(0)
             api.signOut()
+            resetSnapshot()
             users = []
             applications = []
             holds = []

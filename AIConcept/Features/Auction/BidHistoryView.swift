@@ -59,6 +59,7 @@ struct BidHistoryView: View {
         .screenBackground()
         .navigationTitle("Bid Records")
         .navigationBarTitleDisplayMode(.inline)
+        .task { if store.role == .admin { await store.loadRecentBids() } }
     }
 }
 

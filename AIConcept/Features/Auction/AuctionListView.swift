@@ -51,6 +51,7 @@ struct AuctionListView: View {
             }
         }
         .sheet(isPresented: $isCreating) { AuctionEditorView() }
+        .liveAuctionUpdates()
     }
 
     private var emptyTitle: LocalizedStringKey {

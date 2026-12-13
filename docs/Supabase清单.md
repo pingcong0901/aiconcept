@@ -2,7 +2,7 @@
 
 > 项目：AI Concept Auto Carplate（项目 ID `iindfuevwdfgnowsjose`，区域 新加坡 ap-southeast-1，免费版）
 > 整理日期：2026-12-13
-> 所有建表/设置都保存在仓库 `supabase/migrations/0001~0008`，推送函数在 `supabase/functions/push/`，可在新项目一键重建。
+> 所有建表/设置都保存在仓库 `supabase/migrations/0001~0009`，推送函数在 `supabase/functions/push/`，可在新项目一键重建。
 
 ---
 

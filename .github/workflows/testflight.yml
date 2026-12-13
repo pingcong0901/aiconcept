@@ -59,7 +59,7 @@ jobs:
           printf '%s\n' "$ASC_KEY" > "$KEY"
           python3 scripts/enable_push_capability.py "$KEY" "$ASC_KEY_ID" "$ASC_ISSUER_ID" com.aiconcept.app
 
-      - name: 归档（Release，临时签名以带上推送权限）
+      - name: 归档（Release，写入推送权限）
         run: |
           set -o pipefail
           BUILD=$(( ${{ github.run_number }} + 1 ))
@@ -76,13 +76,12 @@ jobs:
               "$@" \
               | tee archive.log | xcbeautify --renderer github-actions
           }
-          # 临时签名（ad-hoc）把 entitlements（推送）写进归档；导出时再换成正式签名。
-          if ! archive CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO \
-                       CODE_SIGNING_ALLOWED=YES PROVISIONING_PROFILE_SPECIFIER=; then
-            echo "::warning title=归档::临时签名失败，改用不签名归档（这个构建不会有推送权限）"
-            rm -rf "$RUNNER_TEMP/AIConcept.xcarchive"
-            archive CODE_SIGNING_ALLOWED=NO
-          fi
+          archive CODE_SIGNING_ALLOWED=NO
+          # Xcode 26 不允许构建时临时签名，这里归档后手动用 codesign 写入 entitlements（推送），
+          # 导出时会换成正式签名并保留这些权限。
+          codesign --force --sign - --entitlements AIConcept.entitlements \
+            "$RUNNER_TEMP/AIConcept.xcarchive/Products/Applications/AIConcept.app" \
+            || echo "::warning title=归档::写入推送权限失败"
           APP="$RUNNER_TEMP/AIConcept.xcarchive/Products/Applications/AIConcept.app"
           if codesign -d --entitlements - "$APP" 2>/dev/null | grep -q aps-environment; then
             echo "::notice title=推送权限::归档已包含 aps-environment"

@@ -14,6 +14,8 @@ final class AppStore {
     var avatarCache: [String: Data] = [:]
     /// Live mode: a saved session is being restored at launch (show a loader, not the sign-in page).
     var isRestoringSession = false
+    /// Confirmation toast after a save.
+    var toast: Toast?
 
     var users: [AppUser]
     var plates: [Plate]
@@ -235,11 +237,9 @@ final class AppStore {
 
     /// Admin: create or update the prize pool. A drawn pool is replaced by a new one.
     func savePrizePool(plateNumber: String, capacity: Int, value: Int, drawAt: Date, lastJoinAt: Date, entryFee: Int) {
-        if isLive {
-            let openID = prizePool.flatMap { $0.drawnAt == nil ? $0.id : nil }
-            liveSavePool(id: openID, plateNumber: plateNumber, capacity: capacity, value: value,
-                         drawAt: drawAt, lastJoinAt: lastJoinAt, entryFee: entryFee)
-        }
+        let openID = prizePool.flatMap { $0.drawnAt == nil ? $0.id : nil }
+        liveSavePool(id: openID, plateNumber: plateNumber, capacity: capacity, value: value,
+                     drawAt: drawAt, lastJoinAt: lastJoinAt, entryFee: entryFee)
         if var pool = prizePool, pool.drawnAt == nil {
             pool.plateNumber = plateNumber
             pool.capacity = capacity
@@ -326,7 +326,7 @@ final class AppStore {
     }
 
     func save(_ plate: Plate) {
-        if isLive { liveSavePlate(plate) }
+        liveSavePlate(plate)
         if let index = plates.firstIndex(where: { $0.id == plate.id }) {
             plates[index] = plate
         } else {
@@ -337,12 +337,12 @@ final class AppStore {
     func setStatus(_ status: PlateStatus, for plateID: UUID) {
         guard let index = plates.firstIndex(where: { $0.id == plateID }) else { return }
         plates[index].status = status
-        remote { try await self.api.update("plates", ["status": status.rawValue], filter: ["id": "eq.\(plateID)"]) }
+        remote("Updated") { try await self.api.update("plates", ["status": status.rawValue], filter: ["id": "eq.\(plateID)"]) }
     }
 
     func deletePlate(_ plateID: UUID) {
         plates.removeAll { $0.id == plateID }
-        remote { try await self.api.delete("plates", filter: ["id": "eq.\(plateID)"]) }
+        remote("Deleted") { try await self.api.delete("plates", filter: ["id": "eq.\(plateID)"]) }
     }
 
     // MARK: Auctions
@@ -378,7 +378,7 @@ final class AppStore {
     }
 
     func save(_ auction: Auction) {
-        if isLive { liveSaveAuction(auction) }
+        liveSaveAuction(auction)
         if let index = auctions.firstIndex(where: { $0.id == auction.id }) {
             auctions[index] = auction
         } else {
@@ -391,7 +391,7 @@ final class AppStore {
         auctions[index].closedManually = true
         auctions[index].endsAt = min(auctions[index].endsAt, .now)
         if isLive {
-            remote { try await self.api.rpc("close_auction", ["p_auction": auctionID.uuidString]) }
+            remote("Updated") { try await self.api.rpc("close_auction", ["p_auction": auctionID.uuidString]) }
             return
         }
         createWinningOrders()
@@ -586,7 +586,7 @@ final class AppStore {
         guard let index = users.firstIndex(where: { $0.id == userID }) else { return }
         users[index].role = role
         if isLive {
-            remote { try await self.api.rpc("admin_set_role", ["p_user": userID.uuidString, "p_role": role.rawValue]) }
+            remote("Updated") { try await self.api.rpc("admin_set_role", ["p_user": userID.uuidString, "p_role": role.rawValue]) }
             return
         }
         if role == .agent, users[index].agentCode == nil {
@@ -598,7 +598,7 @@ final class AppStore {
         guard let index = users.firstIndex(where: { $0.id == userID }) else { return }
         users[index].isActive.toggle()
         let active = users[index].isActive
-        remote { try await self.api.update("profiles", ["is_active": active], filter: ["id": "eq.\(userID)"]) }
+        remote("Updated") { try await self.api.update("profiles", ["is_active": active], filter: ["id": "eq.\(userID)"]) }
     }
 
     // MARK: Profile

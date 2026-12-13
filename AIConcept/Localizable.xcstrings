@@ -1041,6 +1041,22 @@
         }
       }
     },
+    "Bid placed": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bidaan dihantar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出价成功"
+          }
+        }
+      }
+    },
     "Bidders need this deposit available in their wallet. It is frozen until the auction ends; the winner's stays frozen until the order is completed.": {
       "localizations": {
         "ms": {
@@ -2045,6 +2061,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "删除这个车牌？"
+          }
+        }
+      }
+    },
+    "Deleted": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dipadam"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除"
           }
         }
       }
@@ -5073,6 +5105,22 @@
         }
       }
     },
+    "Password updated": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kata laluan dikemas kini"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "密码已更新"
+          }
+        }
+      }
+    },
     "Passwords do not match.": {
       "localizations": {
         "ms": {
@@ -6317,6 +6365,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新打开"
+          }
+        }
+      }
+    },
+    "Request submitted": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permohonan dihantar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "申请已提交"
           }
         }
       }
@@ -7805,6 +7869,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "即将开始"
+          }
+        }
+      }
+    },
+    "Updated": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikemas kini"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已更新"
           }
         }
       }

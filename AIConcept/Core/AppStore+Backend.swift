@@ -367,16 +367,26 @@ extension AppStore {
     }
 
     /// Runs a server change in the background, then reloads. Failures show an alert.
-    func remote(_ work: @escaping () async throws -> Void) {
-        guard isLive else { return }
+    /// `success` (a string key) pops up as a toast once the server confirms.
+    func remote(_ success: String? = nil, _ work: @escaping () async throws -> Void) {
+        guard isLive else {
+            if let success { showToast(success) }
+            return
+        }
         Task { @MainActor in
             do {
                 try await work()
+                if let success { showToast(success) }
             } catch {
                 backendError = (error as? SupabaseError)?.message ?? error.localizedDescription
             }
             await refresh()
         }
+    }
+
+    /// Short confirmation at the top of the screen ("Saved", "Updated"…).
+    func showToast(_ key: String) {
+        withAnimation(.snappy) { toast = Toast(key: key) }
     }
 
     // MARK: Auth
@@ -440,20 +450,20 @@ extension AppStore {
     func liveSavePlate(_ plate: Plate) {
         let row = DBPlate(id: plate.id, number: plate.number, price: plate.price, status: plate.status.rawValue,
                            isFeatured: plate.isFeatured, listedAt: plate.listedAt, views: plate.views, note: plate.note)
-        remote { try await self.api.upsert("plates", row) }
+        remote("Saved") { try await self.api.upsert("plates", row) }
     }
 
     func liveSaveAuction(_ auction: Auction) {
         let row = AuctionWrite(id: auction.id, plateNumber: auction.plateNumber, startingPrice: auction.startingPrice,
                                increment: auction.increment, startsAt: auction.startsAt, endsAt: auction.endsAt,
                                deposit: auction.deposit)
-        remote { try await self.api.upsert("auctions", row) }
+        remote("Saved") { try await self.api.upsert("auctions", row) }
     }
 
     func liveSavePool(id: UUID?, plateNumber: String, capacity: Int, value: Int, drawAt: Date, lastJoinAt: Date, entryFee: Int) {
         let row = PoolWrite(plateNumber: plateNumber, capacity: capacity, value: value, drawAt: drawAt,
                             lastJoinAt: lastJoinAt, entryFee: entryFee)
-        remote {
+        remote("Saved") {
             if let id {
                 try await self.api.update("prize_pools", row, filter: ["id": "eq.\(id)"])
             } else {
@@ -504,13 +514,14 @@ extension AppStore {
     }
 
     func liveSetApplicationStatus(_ status: ApplicationStatus, for id: UUID) {
-        remote { try await self.api.update("applications", ["status": status.rawValue], filter: ["id": "eq.\(id)"]) }
+        remote("Updated") { try await self.api.update("applications", ["status": status.rawValue], filter: ["id": "eq.\(id)"]) }
     }
 
     @MainActor
     func livePlaceBid(on auctionID: UUID, amount: Int) async throws {
         do {
             try await api.rpc("place_bid", ["p_auction": auctionID.uuidString, "p_amount": amount])
+            showToast("Bid placed")
         } catch let error as SupabaseError {
             let raised = error.raised
             switch raised.name {
@@ -573,6 +584,7 @@ extension AppStore {
     func liveRequestWallet(_ kind: WalletRequest.Kind, amount: Int) async -> Bool {
         do {
             try await api.rpc("request_wallet", ["p_kind": kind.rawValue, "p_amount": amount, "p_note": ""])
+            showToast("Request submitted")
             await refresh()
             return true
         } catch {
@@ -585,7 +597,7 @@ extension AppStore {
         if let index = walletRequests.firstIndex(where: { $0.id == id }) {
             walletRequests[index].status = approve ? .approved : .rejected
         }
-        remote { try await self.api.rpc("process_wallet_request", ["p_request": id.uuidString, "p_approve": approve]) }
+        remote("Updated") { try await self.api.rpc("process_wallet_request", ["p_request": id.uuidString, "p_approve": approve]) }
     }
 
     var pendingWalletRequests: [WalletRequest] { walletRequests.filter { $0.status == .pending } }
@@ -604,11 +616,12 @@ extension AppStore {
             throw PasswordError.wrongCurrent
         }
         try await api.updatePassword(new)
+        showToast("Password updated")
     }
 
     func liveUpdateProfile(avatar: Data?, avatarChanged: Bool, phoneCountry: PhoneCountry, phone: String, email: String) {
         guard let userID = api.session?.userID else { return }
-        remote {
+        remote("Saved") {
             var fields: [String: String] = ["phone_country": phoneCountry.rawValue, "phone": phone, "email": email]
             if avatarChanged {
                 let path = "\(userID.uuidString.lowercased()).jpg"
@@ -730,11 +743,47 @@ private struct LiveSyncModifier: ViewModifier {
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active, store.isLive { Task { await store.refresh() } }
             }
+            .overlay(alignment: .top) {
+                if let toast = store.toast {
+                    ToastView(key: toast.key)
+                        .padding(.top, 8)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                        .task(id: toast.id) {
+                            try? await Task.sleep(for: .seconds(2))
+                            withAnimation(.snappy) { if store.toast?.id == toast.id { store.toast = nil } }
+                        }
+                }
+            }
+            .sensoryFeedback(.success, trigger: store.toast?.id) { _, new in new != nil }
             .alert(Text("Something went wrong"), isPresented: Binding(get: { store.backendError != nil },
                                                                      set: { if !$0 { store.backendError = nil } })) {
                 Button("OK", role: .cancel) {}
             } message: {
                 Text(verbatim: store.backendError ?? "")
             }
+    }
+}
+
+struct Toast: Equatable {
+    let id = UUID()
+    var key: String
+}
+
+private struct ToastView: View {
+    let key: String
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "checkmark")
+                .font(.system(size: 11, weight: .heavy))
+                .foregroundStyle(.white)
+                .frame(width: 20, height: 20)
+                .background(Color.green, in: Circle())
+            Text(LocalizedStringKey(key)).font(.subheadline.weight(.semibold))
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .background(.regularMaterial, in: Capsule())
+        .shadow(color: .black.opacity(0.12), radius: 12, y: 4)
     }
 }

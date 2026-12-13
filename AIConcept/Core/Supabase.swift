@@ -129,6 +129,18 @@ final class SupabaseClient: @unchecked Sendable {
         _ = try await send("auth/v1/recover", method: "POST", body: body, authorized: false)
     }
 
+    /// Fire-and-forget RPC with the current token (used right before signing out).
+    func rpcDetached(_ name: String, _ params: [String: Any]) {
+        guard let token = session?.accessToken, let body = try? JSONSerialization.data(withJSONObject: params) else { return }
+        var request = URLRequest(url: base.appendingPathComponent("rest/v1/rpc/\(name)"))
+        request.httpMethod = "POST"
+        request.httpBody = body
+        request.setValue(key, forHTTPHeaderField: "apikey")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        urlSession.dataTask(with: request).resume()
+    }
+
     func signOut() {
         if let token = session?.accessToken {
             var request = URLRequest(url: base.appendingPathComponent("auth/v1/logout"))
@@ -234,6 +246,11 @@ final class SupabaseClient: @unchecked Sendable {
     func upload(bucket: String, path: String, data: Data, contentType: String) async throws {
         _ = try await send("storage/v1/object/\(bucket)/\(path)", method: "POST", body: data,
                            headers: ["Content-Type": contentType, "x-upsert": "true"])
+    }
+
+    func remove(bucket: String, paths: [String]) async throws {
+        let body = try JSONSerialization.data(withJSONObject: ["prefixes": paths])
+        _ = try await send("storage/v1/object/\(bucket)", method: "DELETE", body: body)
     }
 
     func download(bucket: String, path: String) async throws -> Data {

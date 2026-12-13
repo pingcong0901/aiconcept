@@ -17,6 +17,9 @@ struct ProfileView: View {
     @State private var isResettingPassword = false
     @State private var loaded = false
     @State private var saved = false
+    @State private var isConfirmingDelete = false
+    @State private var isDeleting = false
+    @State private var deleteError: LocalizedStringKey?
 
     private var original: AppUser? { store.currentUser }
 
@@ -113,6 +116,22 @@ struct ProfileView: View {
                 .foregroundStyle(.primary)
             }
             .premiumRows()
+
+            if user.role != .admin {
+                Section {
+                    Button(role: .destructive) { isConfirmingDelete = true } label: {
+                        HStack {
+                            Label("Delete Account", systemImage: "trash")
+                            Spacer()
+                            if isDeleting { ProgressView() }
+                        }
+                    }
+                    .disabled(isDeleting)
+                } footer: {
+                    Text("Your account and personal data are deleted permanently. Your wallet must be empty and all orders finished first. Completed orders are kept as business records as required by law.")
+                }
+                .premiumRows()
+            }
         }
         .premiumList()
         .scrollDismissesKeyboard(.interactively)
@@ -162,6 +181,17 @@ struct ProfileView: View {
             .ignoresSafeArea()
         }
         .sheet(isPresented: $isResettingPassword) { ResetPasswordView() }
+        .alert("Delete your account?", isPresented: $isConfirmingDelete) {
+            Button("Cancel", role: .cancel) {}
+            Button("Delete", role: .destructive) { deleteAccount() }
+        } message: {
+            Text("This cannot be undone.")
+        }
+        .alert(Text("Cannot Delete Account"), isPresented: Binding(get: { deleteError != nil }, set: { if !$0 { deleteError = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            if let deleteError { Text(deleteError) }
+        }
     }
 
     @ViewBuilder
@@ -174,6 +204,27 @@ struct ProfileView: View {
                 .clipShape(Circle())
         } else {
             AvatarView(name: user.name, size: 96)
+        }
+    }
+
+    private func deleteAccount() {
+        isDeleting = true
+        Task {
+            do {
+                try await store.deleteAccount()
+                dismiss()
+            } catch let error as AppStore.DeleteAccountError {
+                deleteError = switch error {
+                case .adminAccount: "Admin accounts cannot be deleted."
+                case .hasBalance: "Please refund your wallet balance first. Frozen deposits must also be released."
+                case .pendingRequests: "Please wait until your wallet requests are processed."
+                case .openOrders: "Please wait until all your orders are completed or rejected."
+                case .failed: "Something went wrong. Please try again."
+                }
+            } catch {
+                deleteError = "Something went wrong. Please try again."
+            }
+            isDeleting = false
         }
     }
 

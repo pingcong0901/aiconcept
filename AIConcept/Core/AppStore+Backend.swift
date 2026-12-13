@@ -187,6 +187,14 @@ private struct DBCommission: Decodable {
     var createdAt: Date
 }
 
+private struct CommissionWrite: Encodable {
+    var id: UUID
+    var agentId: UUID
+    var plateNumber: String
+    var amount: Int
+    var status: String
+}
+
 private struct DBConsent: Codable {
     var userId: UUID
     var doc: String
@@ -637,6 +645,59 @@ extension AppStore {
         }
     }
 
+    // MARK: Commissions (admin)
+
+    func addCommission(agentID: UUID, plateNumber: String, amount: Int, status: CommissionStatus) {
+        let item = Commission(id: UUID(), agentID: agentID, plateNumber: plateNumber, amount: amount, status: status, date: .now)
+        commissions.insert(item, at: 0)
+        let row = CommissionWrite(id: item.id, agentId: agentID, plateNumber: plateNumber, amount: amount, status: status.rawValue)
+        remote("Saved") { try await self.api.insert("commissions", row) }
+    }
+
+    func setCommissionStatus(_ status: CommissionStatus, for id: UUID) {
+        guard let index = commissions.firstIndex(where: { $0.id == id }) else { return }
+        commissions[index].status = status
+        remote("Updated") { try await self.api.update("commissions", ["status": status.rawValue], filter: ["id": "eq.\(id)"]) }
+    }
+
+    func deleteCommission(_ id: UUID) {
+        commissions.removeAll { $0.id == id }
+        remote("Deleted") { try await self.api.delete("commissions", filter: ["id": "eq.\(id)"]) }
+    }
+
+    // MARK: Delete account
+
+    enum DeleteAccountError: Error { case adminAccount, hasBalance, pendingRequests, openOrders, failed }
+
+    /// Permanently deletes the signed-in account (App Store rule 5.1.1(v)).
+    @MainActor
+    func deleteAccount() async throws {
+        guard let user = currentUser else { return }
+        guard user.role != .admin else { throw DeleteAccountError.adminAccount }
+        guard isLive else {
+            users.removeAll { $0.id == user.id }
+            signOut()
+            return
+        }
+        if let token = PushManager.shared.deviceToken { _ = try? await api.rpc("unregister_device", ["p_token": token]) }
+        _ = try? await api.remove(bucket: "avatars", paths: ["\(user.id.uuidString.lowercased()).jpg"])
+        do {
+            try await api.rpc("delete_my_account")
+        } catch let error as SupabaseError {
+            switch error.raised.name {
+            case "adminAccount": throw DeleteAccountError.adminAccount
+            case "hasBalance": throw DeleteAccountError.hasBalance
+            case "pendingRequests": throw DeleteAccountError.pendingRequests
+            case "openOrders": throw DeleteAccountError.openOrders
+            default: throw DeleteAccountError.failed
+            }
+        }
+        consentLog[user.username.lowercased()] = nil
+        UserDefaults.standard.set(consentLog, forKey: "consentLog")
+        signOut()
+        showToast("Account deleted")
+    }
+
     // MARK: Mapping
 
     static func user(_ row: DBProfile) -> AppUser {
@@ -739,6 +800,10 @@ private struct LiveSyncModifier: ViewModifier {
                     try? await Task.sleep(for: .seconds(15))
                     await store.refresh()
                 }
+            }
+            .task(id: store.currentUser?.id) { store.setUpPush() }
+            .onChange(of: store.unreadNotifications) { _, count in
+                if store.isLive { PushManager.shared.setBadge(count) }
             }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active, store.isLive { Task { await store.refresh() } }

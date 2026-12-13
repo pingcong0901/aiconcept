@@ -273,6 +273,38 @@
         }
       }
     },
+    "Account deleted": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akaun dipadam"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帐号已删除"
+          }
+        }
+      }
+    },
+    "Add Commission": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambah Komisen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加佣金"
+          }
+        }
+      }
+    },
     "Add Photos": {
       "localizations": {
         "ms": {
@@ -317,6 +349,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "管理员"
+          }
+        }
+      }
+    },
+    "Admin accounts cannot be deleted.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akaun admin tidak boleh dipadam."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理员帐号不能删除。"
           }
         }
       }
@@ -621,6 +669,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "交易金额"
+          }
+        }
+      }
+    },
+    "Amount (RM)": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah (RM)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "金额 (RM)"
           }
         }
       }
@@ -1265,6 +1329,22 @@
         }
       }
     },
+    "Cannot Delete Account": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akaun Tidak Dapat Dipadam"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂时无法删除帐号"
+          }
+        }
+      }
+    },
     "Cash now, redeem later": {
       "localizations": {
         "ms": {
@@ -1469,6 +1549,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "已发佣金"
+          }
+        }
+      }
+    },
+    "Commissions": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengurusan Komisen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "佣金管理"
           }
         }
       }
@@ -2049,6 +2145,38 @@
         }
       }
     },
+    "Delete Account": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Padam Akaun"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除帐号"
+          }
+        }
+      }
+    },
+    "Delete this commission?": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Padam komisen ini?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除这笔佣金？"
+          }
+        }
+      }
+    },
     "Delete this plate?": {
       "localizations": {
         "ms": {
@@ -2061,6 +2189,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "删除这个车牌？"
+          }
+        }
+      }
+    },
+    "Delete your account?": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Padam akaun anda?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确定删除帐号？"
           }
         }
       }
@@ -3985,6 +4129,38 @@
         }
       }
     },
+    "Mark Paid": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandakan Dibayar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标记已支付"
+          }
+        }
+      }
+    },
+    "Mark Pending": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandakan Belum Selesai"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "改为待处理"
+          }
+        }
+      }
+    },
     "Market": {
       "localizations": {
         "ms": {
@@ -4493,6 +4669,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "暂无流水"
+          }
+        }
+      }
+    },
+    "No agents yet.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada ejen."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前还没有代理。"
           }
         }
       }
@@ -5697,6 +5889,22 @@
         }
       }
     },
+    "Please refund your wallet balance first. Frozen deposits must also be released.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sila tuntut bayaran balik baki dompet dahulu. Deposit yang dibekukan juga mesti dilepaskan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先申请退回钱包余额，冻结的保证金也须先解冻。"
+          }
+        }
+      }
+    },
     "Please sign in to place a bid.": {
       "localizations": {
         "ms": {
@@ -5709,6 +5917,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "请先登录再出价。"
+          }
+        }
+      }
+    },
+    "Please wait until all your orders are completed or rejected.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sila tunggu sehingga semua pesanan anda selesai atau ditolak."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请等待您的所有订单完成或被拒绝后再删除。"
+          }
+        }
+      }
+    },
+    "Please wait until your wallet requests are processed.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sila tunggu sehingga permohonan dompet anda diproses."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请等待您的钱包申请处理完毕。"
           }
         }
       }
@@ -6689,6 +6929,22 @@
         }
       }
     },
+    "Select": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择"
+          }
+        }
+      }
+    },
     "Sell": {
       "localizations": {
         "ms": {
@@ -7297,6 +7553,22 @@
         }
       }
     },
+    "Tap + to record a commission for an agent.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ketik + untuk merekod komisen ejen."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点右上角 + 为代理录入佣金。"
+          }
+        }
+      }
+    },
     "Tap Buy to get an order number. We will contact you within 24 hours.": {
       "localizations": {
         "ms": {
@@ -7501,6 +7773,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "此竞标目前未在进行中。"
+          }
+        }
+      }
+    },
+    "This cannot be undone.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tindakan ini tidak boleh dibatalkan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此操作无法撤销。"
           }
         }
       }
@@ -8621,6 +8909,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的参与码"
+          }
+        }
+      }
+    },
+    "Your account and personal data are deleted permanently. Your wallet must be empty and all orders finished first. Completed orders are kept as business records as required by law.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akaun dan data peribadi anda akan dipadam secara kekal. Dompet mesti kosong dan semua pesanan selesai dahulu. Pesanan yang selesai disimpan sebagai rekod perniagaan seperti yang dikehendaki undang-undang."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帐号与个人资料将被永久删除。删除前钱包余额须为零，且所有订单已完成。已完成的订单会依法作为业务记录保留。"
           }
         }
       }

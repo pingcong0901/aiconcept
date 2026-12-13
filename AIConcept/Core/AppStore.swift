@@ -166,6 +166,9 @@ final class AppStore {
 
     func signOut() {
         if isLive {
+            // Stop pushes for this account on this device, then end the session.
+            if let token = PushManager.shared.deviceToken { api.rpcDetached("unregister_device", ["p_token": token]) }
+            PushManager.shared.setBadge(0)
             api.signOut()
             users = []
             applications = []

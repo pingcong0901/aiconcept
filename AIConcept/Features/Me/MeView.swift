@@ -193,6 +193,9 @@ struct MeView: View {
             NavigationLink { UserManagementView() } label: {
                 Label("Users & Agents", systemImage: "person.3")
             }
+            NavigationLink { CommissionAdminView() } label: {
+                Label("Commissions", systemImage: "banknote")
+            }
             NavigationLink { WalletRequestsView() } label: {
                 LabeledContent {
                     Text(verbatim: "\(store.pendingWalletRequests.count)")

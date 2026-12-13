@@ -34,8 +34,17 @@ struct AIConceptApp: App {
             ZStack {
                 if let demoPage {
                     demoPage.view(store: store)
-                } else {
+                } else if !store.isLive || store.isSignedIn {
                     MainTabView()
+                } else if store.isRestoringSession {
+                    // Saved login being checked with the server.
+                    ProgressView().controlSize(.large)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Color(.systemBackground))
+                } else {
+                    // Splash → sign in / register → home: an account is required.
+                    SignInView(isRoot: true)
+                        .transition(.opacity)
                 }
                 if isShowingSplash {
                     SplashView { isShowingSplash = false }

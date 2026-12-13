@@ -12,6 +12,8 @@ final class AppStore {
     var walletRequests: [WalletRequest] = []
     /// Avatar files by storage path.
     var avatarCache: [String: Data] = [:]
+    /// Live mode: a saved session is being restored at launch (show a loader, not the sign-in page).
+    var isRestoringSession = false
 
     var users: [AppUser]
     var plates: [Plate]
@@ -40,6 +42,7 @@ final class AppStore {
     /// `nil` data = live mode, starting empty until the server answers.
     init(data: SampleData? = .make()) {
         isLive = data == nil
+        isRestoringSession = data == nil && SupabaseClient.shared.isSignedIn
         let data = data ?? SampleData(users: [], plates: [], auctions: [], applications: [], commissions: [],
                                       prizePool: nil, transactions: [], notifications: [], holds: [])
         users = data.users

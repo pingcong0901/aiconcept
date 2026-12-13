@@ -4,6 +4,8 @@ import SwiftUI
 struct SignInView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
+    /// Shown as the app's first page (no close button) instead of a sheet.
+    var isRoot = false
 
     @State private var email = ""
     @State private var password = ""
@@ -67,9 +69,11 @@ struct SignInView: View {
             .scrollDismissesKeyboard(.interactively)
             .screenBackground()
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { dismiss() } label: { Image(systemName: "xmark") }
-                        .accessibilityLabel(Text("Close"))
+                if !isRoot {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { dismiss() } label: { Image(systemName: "xmark") }
+                            .accessibilityLabel(Text("Close"))
+                    }
                 }
             }
             .sensoryFeedback(.error, trigger: failed) { _, new in new }

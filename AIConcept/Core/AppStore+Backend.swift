@@ -253,6 +253,7 @@ extension AppStore {
     func startLive() async {
         guard isLive else { return }
         await refresh()
+        isRestoringSession = false
     }
 
     /// Reloads from the server. Public data always; the rest when signed in.

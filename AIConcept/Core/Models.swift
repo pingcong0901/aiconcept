@@ -412,12 +412,41 @@ struct PrizePool: Identifiable, Hashable {
     var winnerOrderNumber: String? = nil
     /// Set when the pool was not drawn in time and every entry fee was refunded.
     var refundedAt: Date? = nil
+    /// Server count of in-app entries (live updates adjust `baseParticipants` by its change).
+    var entriesCount = 0
 
     var participants: Int { min(capacity, baseParticipants + entries.count) }
     var isFull: Bool { participants >= capacity }
     var winner: PrizeEntry? { entries.first { $0.id == winnerEntryID } }
     func isDrawn(at now: Date = .now) -> Bool { drawnAt != nil || now >= drawAt }
     func isClosed(at now: Date = .now) -> Bool { now >= lastJoinAt }
+
+    func status(at now: Date = .now) -> PrizePoolStatus {
+        if drawnAt != nil || refundedAt != nil { return .ended }
+        return isClosed(at: now) ? .awaitingDraw : .open
+    }
+}
+
+enum PrizePoolStatus: String, CaseIterable, Identifiable {
+    case open, awaitingDraw, ended
+
+    var id: String { rawValue }
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .open: "Open"
+        case .awaitingDraw: "Awaiting Draw"
+        case .ended: "Ended"
+        }
+    }
+
+    var tint: Color {
+        switch self {
+        case .open: .red
+        case .awaitingDraw: .orange
+        case .ended: .secondary
+        }
+    }
 }
 
 enum PrizePoolError: Error { case closed, full, insufficientBalance(fee: Int) }

@@ -22,7 +22,7 @@ final class AppStore {
     var auctions: [Auction]
     var applications: [PlateApplication]
     var commissions: [Commission]
-    var prizePool: PrizePool?
+    var prizePools: [PrizePool]
     var transactions: [WalletTransaction]
     var notifications: [AppNotification]
     var holds: [DepositHold]
@@ -46,13 +46,13 @@ final class AppStore {
         isLive = data == nil
         isRestoringSession = data == nil && SupabaseClient.shared.isSignedIn
         let data = data ?? SampleData(users: [], plates: [], auctions: [], applications: [], commissions: [],
-                                      prizePool: nil, transactions: [], notifications: [], holds: [])
+                                      prizePools: [], transactions: [], notifications: [], holds: [])
         users = data.users
         plates = data.plates
         auctions = data.auctions
         applications = data.applications
         commissions = data.commissions
-        prizePool = data.prizePool
+        prizePools = data.prizePools
         transactions = data.transactions
         notifications = data.notifications
         holds = data.holds
@@ -215,18 +215,31 @@ final class AppStore {
 
     // MARK: Prize pool
 
-    var myPrizeEntry: PrizeEntry? {
-        guard let user = currentUser else { return nil }
-        return prizePool?.entries.first { $0.userID == user.id }
+    func prizePool(_ id: UUID) -> PrizePool? { prizePools.first { $0.id == id } }
+
+    /// Pools in one tab, soonest first (ended: latest first).
+    func prizePools(_ status: PrizePoolStatus, at now: Date = .now) -> [PrizePool] {
+        let list = prizePools.filter { $0.status(at: now) == status }
+        switch status {
+        case .open: return list.sorted { $0.lastJoinAt < $1.lastJoinAt }
+        case .awaitingDraw: return list.sorted { $0.drawAt < $1.drawAt }
+        case .ended: return list.sorted { ($0.drawnAt ?? $0.refundedAt ?? $0.drawAt) > ($1.drawnAt ?? $1.refundedAt ?? $1.drawAt) }
+        }
     }
 
-    /// Joins the current pool, paying the entry fee from the wallet. Returns the existing entry if already joined.
+    func myPrizeEntry(in pool: PrizePool) -> PrizeEntry? {
+        guard let user = currentUser else { return nil }
+        return pool.entries.first { $0.userID == user.id }
+    }
+
+    /// Joins a pool, paying the entry fee from the wallet. Returns the existing entry if already joined.
     @MainActor
-    func joinPrizePool(at now: Date = .now) async throws -> PrizeEntry? {
-        guard let user = currentUser, var pool = prizePool else { return nil }
+    func joinPrizePool(_ poolID: UUID, at now: Date = .now) async throws -> PrizeEntry? {
+        guard let user = currentUser, let index = prizePools.firstIndex(where: { $0.id == poolID }) else { return nil }
+        var pool = prizePools[index]
         if let existing = pool.entries.first(where: { $0.userID == user.id }) { return existing }
-        if isLive { return try await liveJoinPrizePool() }
-        guard !pool.isDrawn(at: now), !pool.isClosed(at: now) else { throw PrizePoolError.closed }
+        if isLive { return try await liveJoinPrizePool(pool) }
+        guard !pool.isDrawn(at: now), !pool.isClosed(at: now), pool.refundedAt == nil else { throw PrizePoolError.closed }
         guard !pool.isFull else { throw PrizePoolError.full }
         guard availableBalance >= pool.entryFee else { throw PrizePoolError.insufficientBalance(fee: pool.entryFee) }
         if pool.entryFee > 0 {
@@ -235,40 +248,40 @@ final class AppStore {
         }
         let entry = PrizeEntry(id: UUID(), userID: user.id, code: Self.makeParticipationCode(), joinedAt: now)
         pool.entries.append(entry)
-        prizePool = pool
+        prizePools[index] = pool
         return entry
     }
 
-    /// Admin: create or update the prize pool. A drawn pool is replaced by a new one.
-    func savePrizePool(plateNumber: String, capacity: Int, value: Int, drawAt: Date, lastJoinAt: Date, entryFee: Int) {
-        let openID = prizePool.flatMap { $0.drawnAt == nil ? $0.id : nil }
-        liveSavePool(id: openID, plateNumber: plateNumber, capacity: capacity, value: value,
+    /// Admin: update a pool that has not been drawn (`id`), or create a new one (`id` nil).
+    func savePrizePool(id: UUID?, plateNumber: String, capacity: Int, value: Int, drawAt: Date, lastJoinAt: Date, entryFee: Int) {
+        liveSavePool(id: id, plateNumber: plateNumber, capacity: capacity, value: value,
                      drawAt: drawAt, lastJoinAt: lastJoinAt, entryFee: entryFee)
-        if var pool = prizePool, pool.drawnAt == nil {
-            pool.plateNumber = plateNumber
-            pool.capacity = capacity
-            pool.value = value
-            pool.drawAt = drawAt
-            pool.lastJoinAt = lastJoinAt
-            pool.entryFee = entryFee
-            prizePool = pool
-        } else {
-            prizePool = PrizePool(id: UUID(), plateNumber: plateNumber, value: value, capacity: capacity,
-                                  baseParticipants: 0, entries: [], drawAt: drawAt,
-                                  lastJoinAt: lastJoinAt, entryFee: entryFee)
+        if let id, let index = prizePools.firstIndex(where: { $0.id == id }) {
+            prizePools[index].plateNumber = plateNumber
+            prizePools[index].capacity = capacity
+            prizePools[index].value = value
+            prizePools[index].drawAt = drawAt
+            prizePools[index].lastJoinAt = lastJoinAt
+            prizePools[index].entryFee = entryFee
+        } else if !isLive {
+            prizePools.append(PrizePool(id: UUID(), plateNumber: plateNumber, value: value, capacity: capacity,
+                                        baseParticipants: 0, entries: [], drawAt: drawAt,
+                                        lastJoinAt: lastJoinAt, entryFee: entryFee))
         }
     }
 
-    /// Admin: pick a random participant as the winner.
+    /// Admin: pick a random participant of a pool as the winner.
     @MainActor
     @discardableResult
-    func drawPrizePool() async -> PrizeEntry? {
-        if isLive { return await liveDrawPrizePool() }
-        guard var pool = prizePool, pool.drawnAt == nil, let winner = pool.entries.randomElement() else { return nil }
+    func drawPrizePool(_ poolID: UUID) async -> PrizeEntry? {
+        guard let index = prizePools.firstIndex(where: { $0.id == poolID }) else { return nil }
+        if isLive { return await liveDrawPrizePool(prizePools[index]) }
+        var pool = prizePools[index]
+        guard pool.drawnAt == nil, let winner = pool.entries.randomElement() else { return nil }
         pool.winnerEntryID = winner.id
         pool.drawnAt = .now
         pool.winnerOrderNumber = "DP-\(Self.orderDateFormatter.string(from: .now))-0001"
-        prizePool = pool
+        prizePools[index] = pool
         return winner
     }
 
@@ -500,7 +513,7 @@ final class AppStore {
         return prefix + String(format: "%04d", used + 1)
     }
 
-    private static let orderDateFormatter: DateFormatter = {
+    static let orderDateFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyyMMdd"

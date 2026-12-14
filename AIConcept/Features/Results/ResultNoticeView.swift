@@ -39,15 +39,14 @@ extension AppStore {
             }
             return ResultNotice(id: key, plateNumber: auction.plateNumber, kind: .auctionLost)
         }
-        if let pool = prizePool, pool.drawnAt != nil, pool.entries.contains(where: { $0.userID == user.id }) {
+        for pool in prizePools where pool.drawnAt != nil && pool.entries.contains(where: { $0.userID == user.id }) {
             let key = "prize-\(pool.id.uuidString)-\(user.id.uuidString)"
-            if !seenResults.contains(key) {
-                if pool.winner?.userID == user.id {
-                    return ResultNotice(id: key, plateNumber: pool.plateNumber,
-                                        kind: .prizeWon(orderNumber: pool.winnerOrderNumber ?? ""))
-                }
-                return ResultNotice(id: key, plateNumber: pool.plateNumber, kind: .prizeLost)
+            guard !seenResults.contains(key) else { continue }
+            if pool.winner?.userID == user.id {
+                return ResultNotice(id: key, plateNumber: pool.plateNumber,
+                                    kind: .prizeWon(orderNumber: pool.winnerOrderNumber ?? ""))
             }
+            return ResultNotice(id: key, plateNumber: pool.plateNumber, kind: .prizeLost)
         }
         return nil
     }

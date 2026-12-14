@@ -4,6 +4,7 @@ import SwiftUI
 /// The database broadcasts on the public channel "auctions":
 ///   • "bid"     – { auction_id, ends_at, bid_count, bid: { id, user_id, bidder_name, amount, placed_at } }
 ///   • "auction" – { auction_id, op: INSERT/UPDATE/DELETE, ends_at, closed_manually }
+///   • "pool"    – { pool_id, op, entries_count, drawn_at, refunded_at }
 /// The socket is open only while an auction screen is on screen and the app is active.
 @MainActor
 final class AuctionRealtime {
@@ -113,7 +114,11 @@ final class AuctionRealtime {
             var amount: Int
             var placedAt: Date
         }
-        var auctionId: UUID
+        var auctionId: UUID?
+        var poolId: UUID?
+        var entriesCount: Int?
+        var drawnAt: Date?
+        var refundedAt: Date?
         var op: String?
         var endsAt: Date?
         var closedManually: Bool?

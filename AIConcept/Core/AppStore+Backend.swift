@@ -227,7 +227,7 @@ private struct DBSnapshot: Decodable {
     struct Public: Decodable {
         var plates: [DBPlate]
         var auctions: [DBAuction]
-        var pool: DBPool?
+        var pools: [DBPool]
     }
     struct Private: Decodable {
         var profiles: [DBProfile]
@@ -239,7 +239,7 @@ private struct DBSnapshot: Decodable {
         var consents: [DBConsent]
         var invites: [DBInvite]
         var walletRequests: [DBWalletRequest]
-        var poolEntries: [DBEntry]
+        var prizeEntries: [DBEntry]
         var myBids: [DBBid]
     }
     var signedIn: Bool
@@ -254,7 +254,7 @@ private final class SnapshotCache {
     static let shared = SnapshotCache()
     var publicHash: String?
     var privateHash: String?
-    var pool: DBPool?
+    var pools: [DBPool] = []
     var entries: [DBEntry] = []
     var myBids: [DBBid] = []
 
@@ -327,12 +327,12 @@ extension AppStore {
                 auctions = pub.auctions.map { row in
                     Self.auction(row, keeping: auctions.first { $0.id == row.id }?.bids ?? [])
                 }
-                cache.pool = pub.pool
+                cache.pools = pub.pools
                 cache.publicHash = snapshot.publicHash
             }
             guard snapshot.signedIn, let userID = api.session?.userID else {
                 cache.reset()
-                prizePool = cache.pool.map { Self.pool($0, entries: []) }
+                prizePools = cache.pools.map { Self.pool($0, entries: []) }
                 clearPrivate()
                 return
             }
@@ -340,7 +340,8 @@ extension AppStore {
                 guard applyPrivate(priv, userID: userID) else { return }
                 cache.privateHash = snapshot.privateHash
             }
-            prizePool = cache.pool.map { Self.pool($0, entries: cache.entries) }
+            let entries = Dictionary(grouping: cache.entries, by: \.poolId)
+            prizePools = cache.pools.map { Self.pool($0, entries: entries[$0.id] ?? []) }
             mergeMyBids()
         } catch let error as SupabaseError where error.status == 401 {
             // Session no longer valid.
@@ -380,7 +381,7 @@ extension AppStore {
         let previousAttachments = Dictionary(applications.flatMap(\.attachments).map { ($0.id, $0.data) }, uniquingKeysWith: { a, _ in a })
         applications = data.applications.map { Self.application($0, cached: previousAttachments) }
         holds = data.holds.map { DepositHold(id: $0.id, userID: $0.userId, auctionID: $0.auctionId, amount: $0.amount, frozenAt: $0.frozenAt) }
-        cache.entries = data.poolEntries
+        cache.entries = data.prizeEntries
         cache.myBids = data.myBids
         transactions = data.transactions.map(Self.transaction)
         notifications = data.notifications.compactMap(Self.notification)
@@ -447,7 +448,12 @@ extension AppStore {
     /// A Realtime broadcast from the database (see AuctionRealtime).
     @MainActor
     func applyRealtime(event: String, _ payload: AuctionRealtime.Payload) {
-        guard let index = auctions.firstIndex(where: { $0.id == payload.auctionId }) else {
+        if event == "pool" {
+            applyPoolRealtime(payload)
+            return
+        }
+        guard let auctionID = payload.auctionId else { return }
+        guard let index = auctions.firstIndex(where: { $0.id == auctionID }) else {
             // A new auction: load it.
             if event == "auction" || event == "bid" { Task { await refresh() } }
             return
@@ -460,9 +466,33 @@ extension AppStore {
         if let closed = payload.closedManually, auctions[index].closedManually != closed { auctions[index].closedManually = closed }
         if let count = payload.bidCount { auctions[index].bidCount = count }
         if event == "bid", let bid = payload.bid {
-            let row = DBBid(id: bid.id, auctionId: payload.auctionId, userId: bid.userId, bidderName: bid.bidderName,
+            let row = DBBid(id: bid.id, auctionId: auctionID, userId: bid.userId, bidderName: bid.bidderName,
                             amount: bid.amount, placedAt: bid.placedAt)
-            merge([row], into: payload.auctionId)
+            merge([row], into: auctionID)
+        }
+    }
+
+    /// Someone joined a pool: only the count changes. New, drawn, refunded or deleted pools reload.
+    @MainActor
+    private func applyPoolRealtime(_ payload: AuctionRealtime.Payload) {
+        guard let poolID = payload.poolId else { return }
+        guard let index = prizePools.firstIndex(where: { $0.id == poolID }) else {
+            if payload.op != "DELETE" { Task { await refresh() } }
+            return
+        }
+        let pool = prizePools[index]
+        if payload.op == "DELETE" {
+            prizePools.remove(at: index)
+            return
+        }
+        if (payload.drawnAt != nil) != (pool.drawnAt != nil) || (payload.refundedAt != nil) != (pool.refundedAt != nil) {
+            Task { await refresh() }
+            return
+        }
+        if let count = payload.entriesCount, count != pool.entriesCount {
+            // Our own entries arrive with the next refresh; until then count the others as joined elsewhere.
+            prizePools[index].baseParticipants = max(0, pool.baseParticipants + count - pool.entriesCount)
+            prizePools[index].entriesCount = count
         }
     }
 
@@ -663,8 +693,7 @@ extension AppStore {
     }
 
     @MainActor
-    func liveJoinPrizePool() async throws -> PrizeEntry? {
-        guard let pool = prizePool else { return nil }
+    func liveJoinPrizePool(_ pool: PrizePool) async throws -> PrizeEntry? {
         do {
             let row = try await api.rpc("join_prize_pool", ["p_pool": pool.id.uuidString], as: DBEntry.self)
             await refresh()
@@ -680,8 +709,7 @@ extension AppStore {
     }
 
     @MainActor
-    func liveDrawPrizePool() async -> PrizeEntry? {
-        guard let pool = prizePool else { return nil }
+    func liveDrawPrizePool(_ pool: PrizePool) async -> PrizeEntry? {
         do {
             let row = try await api.rpc("draw_prize_pool", ["p_pool": pool.id.uuidString], as: DBEntry.self)
             await refresh()
@@ -881,6 +909,7 @@ extension AppStore {
         pool.drawnAt = row.drawnAt
         pool.winnerOrderNumber = row.winnerOrderNumber
         pool.refundedAt = row.refundedAt
+        pool.entriesCount = row.entriesCount
         return pool
     }
 

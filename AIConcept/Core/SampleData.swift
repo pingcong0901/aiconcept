@@ -8,7 +8,7 @@ struct SampleData {
     var auctions: [Auction]
     var applications: [PlateApplication]
     var commissions: [Commission]
-    var prizePool: PrizePool?
+    var prizePools: [PrizePool]
     var transactions: [WalletTransaction]
     var notifications: [AppNotification]
     var holds: [DepositHold]
@@ -157,6 +157,22 @@ struct SampleData {
         let prizePool = PrizePool(id: UUID(), plateNumber: "WXY 8", value: 88_000, capacity: 500,
                                   baseParticipants: 324, entries: entries, drawAt: draw,
                                   lastJoinAt: draw.addingTimeInterval(-2 * 3_600), entryFee: 50)
+        let draw2 = ahead(days: 5, hours: 2)
+        let secondPool = PrizePool(id: UUID(), plateNumber: "VIP 33", value: 36_000, capacity: 300,
+                                   baseParticipants: 118, entries: [PrizeEntry(id: UUID(), userID: customer3.id, code: "AI-T8QW3M",
+                                                                              joinedAt: ago(hours: 9))],
+                                   drawAt: draw2, lastJoinAt: draw2.addingTimeInterval(-3 * 3_600), entryFee: 30)
+        let closedDraw = ahead(hours: 3)
+        let closedPool = PrizePool(id: UUID(), plateNumber: "JHR 8", value: 22_000, capacity: 200,
+                                   baseParticipants: 200, entries: [], drawAt: closedDraw,
+                                   lastJoinAt: ago(hours: 1), entryFee: 20)
+        let drawnEntry = PrizeEntry(id: UUID(), userID: customer2.id, code: "AI-H2LX9P", joinedAt: ago(days: 9))
+        var drawnPool = PrizePool(id: UUID(), plateNumber: "PKR 6", value: 18_000, capacity: 200,
+                                  baseParticipants: 199, entries: [drawnEntry], drawAt: ago(days: 3),
+                                  lastJoinAt: ago(days: 3, hours: 2), entryFee: 20)
+        drawnPool.winnerEntryID = drawnEntry.id
+        drawnPool.drawnAt = ago(days: 3)
+        drawnPool.winnerOrderNumber = "DP-\(AppStore.orderDateFormatter.string(from: ago(days: 3)))-0001"
 
         // Wallet history for every account (newest generated last; the store sorts).
         let history: [(Int, TransactionPurpose, Double, String)] = [
@@ -213,7 +229,7 @@ struct SampleData {
 
         return SampleData(users: users,
                           plates: plates, auctions: auctions, applications: applications, commissions: commissions,
-                          prizePool: prizePool, transactions: transactions, notifications: notifications,
+                          prizePools: [prizePool, secondPool, closedPool, drawnPool], transactions: transactions, notifications: notifications,
                           holds: holds)
     }
 

@@ -1,11 +1,11 @@
 import SwiftUI
 
 /// Admin 设置奖盘: plate, participant limit, plate value, draw time, last join time, entry amount;
-/// bottom: View Participants and Draw.
+/// bottom: View Participants and Draw. `poolID` nil creates a new pool (several can run at once).
 struct PrizePoolEditorView: View {
+    let poolID: UUID?
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.openURL) private var openURL
 
     @State private var plate = ""
     @State private var capacity = ""
@@ -19,9 +19,9 @@ struct PrizePoolEditorView: View {
     @State private var isShowingParticipants = false
     @State private var consent: ConsentRequest?
 
-    /// Editing the live pool, or starting a new one when there is none or it has been drawn.
+    /// The pool being edited; nil when creating one.
     private var editing: PrizePool? {
-        guard let pool = store.prizePool, pool.drawnAt == nil else { return nil }
+        guard let poolID, let pool = store.prizePool(poolID), pool.drawnAt == nil, pool.refundedAt == nil else { return nil }
         return pool
     }
 
@@ -78,32 +78,12 @@ struct PrizePoolEditorView: View {
                     }
                 }
                 .premiumRows()
-            } else if let drawn = store.prizePool, let winner = drawn.winner {
-                Section {
-                    LabeledContent("Winning Code") { Text(verbatim: winner.code).monospaced() }
-                    if let user = store.user(winner.userID) {
-                        LabeledContent("Winner") { Text(verbatim: user.name) }
-                        if let order = drawn.winnerOrderNumber {
-                            LabeledContent("Order Number") { Text(verbatim: order).monospaced() }
-                        }
-                        Button {
-                            if let url = store.staffWhatsAppURL(to: user.fullPhone, orderNumber: drawn.winnerOrderNumber) { openURL(url) }
-                        } label: {
-                            Label("WhatsApp", systemImage: "message.fill")
-                        }
-                    }
-                } header: {
-                    Text("Last Draw · \(drawn.plateNumber)")
-                } footer: {
-                    Text("Saving creates a new prize pool.")
-                }
-                .premiumRows()
             }
         }
         .premiumList()
         .scrollDismissesKeyboard(.interactively)
         .consentSheet($consent)
-        .navigationTitle("Set Up Prize Pool")
+        .navigationTitle(editing == nil ? LocalizedStringKey("New Prize Pool") : LocalizedStringKey("Set Up Prize Pool"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -113,21 +93,25 @@ struct PrizePoolEditorView: View {
             }
         }
         .bottomBar {
-            HStack(spacing: 12) {
-                Button("View Participants") { isShowingParticipants = true }
-                .buttonStyle(.capsuleSecondary)
-                .disabled(store.prizePool == nil)
+            if editing != nil {
+                HStack(spacing: 12) {
+                    Button("View Participants") { isShowingParticipants = true }
+                    .buttonStyle(.capsuleSecondary)
 
-                Button("Draw") { isConfirmingDraw = true }
-                .buttonStyle(.capsulePrimary)
-                .disabled(!canDraw)
+                    Button("Draw") { isConfirmingDraw = true }
+                    .buttonStyle(.capsulePrimary)
+                    .disabled(!canDraw)
+                }
             }
         }
-        .navigationDestination(isPresented: $isShowingParticipants) { PrizeParticipantsView() }
+        .navigationDestination(isPresented: $isShowingParticipants) {
+            if let poolID { PrizeParticipantsView(poolID: poolID) }
+        }
         .confirmationDialog("Draw a winner now?", isPresented: $isConfirmingDraw, titleVisibility: .visible) {
             Button("Draw") {
                 Task {
-                    let entry = await store.drawPrizePool()
+                    guard let pool = editing else { return }
+                    let entry = await store.drawPrizePool(pool.id)
                     withAnimation { winner = entry }
                 }
             }
@@ -187,7 +171,7 @@ struct PrizePoolEditorView: View {
     }
 
     private func save() {
-        store.savePrizePool(plateNumber: plate.trimmingCharacters(in: .whitespaces).uppercased(),
+        store.savePrizePool(id: editing?.id, plateNumber: plate.trimmingCharacters(in: .whitespaces).uppercased(),
                             capacity: Int(capacity) ?? 0, value: Int(value) ?? 0,
                             drawAt: drawAt, lastJoinAt: lastJoinAt, entryFee: Int(entryFee) ?? 0)
         dismiss()
@@ -196,11 +180,12 @@ struct PrizePoolEditorView: View {
 
 /// Everyone who joined in the app, newest first.
 struct PrizeParticipantsView: View {
+    let poolID: UUID
     @Environment(AppStore.self) private var store
     @State private var query = ""
 
     var body: some View {
-        let pool = store.prizePool
+        let pool = store.prizePool(poolID)
         let entries = (pool?.entries ?? [])
             .sorted { $0.joinedAt > $1.joinedAt }
             .filter { entry in

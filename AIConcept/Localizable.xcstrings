@@ -81,6 +81,22 @@
         }
       }
     },
+    "%lld prize pools open": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld cabutan dibuka"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个奖盘进行中"
+          }
+        }
+      }
+    },
     "1 Day": {
       "localizations": {
         "ms": {
@@ -1009,6 +1025,22 @@
         }
       }
     },
+    "Awaiting Draw": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menunggu Cabutan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待开奖"
+          }
+        }
+      }
+    },
     "Awaiting Review": {
       "localizations": {
         "ms": {
@@ -1565,6 +1597,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "成交单数"
+          }
+        }
+      }
+    },
+    "Closes In": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ditutup Dalam"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "截止参加"
           }
         }
       }
@@ -2433,6 +2481,22 @@
         }
       }
     },
+    "Draw In": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabutan Dalam"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "距离开奖"
+          }
+        }
+      }
+    },
     "Draw Time": {
       "localizations": {
         "ms": {
@@ -2477,6 +2541,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "距离开奖 %@"
+          }
+        }
+      }
+    },
+    "Drawn": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telah Dicabut"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开奖"
           }
         }
       }
@@ -2701,6 +2781,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "输入您帐号的邮箱地址，我们会发送重置密码的链接。"
+          }
+        }
+      }
+    },
+    "Entry %@": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yuran %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参与费 %@"
           }
         }
       }
@@ -3565,6 +3661,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "参与即有机会赢取"
+          }
+        }
+      }
+    },
+    "Joined": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telah Sertai"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已参加"
           }
         }
       }
@@ -4481,6 +4593,22 @@
         }
       }
     },
+    "New Prize Pool": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabutan Baharu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新增奖盘"
+          }
+        }
+      }
+    },
     "New here?": {
       "localizations": {
         "ms": {
@@ -4801,6 +4929,22 @@
         }
       }
     },
+    "No ended prize pools": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiada cabutan yang tamat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无已结束的奖盘"
+          }
+        }
+      }
+    },
     "No leads yet. Share your referral code to get started.": {
       "localizations": {
         "ms": {
@@ -4833,6 +4977,22 @@
         }
       }
     },
+    "No open prize pools": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiada cabutan dibuka"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无进行中的奖盘"
+          }
+        }
+      }
+    },
     "No orders match this filter.": {
       "localizations": {
         "ms": {
@@ -4861,6 +5021,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "客户未上传照片或文件。"
+          }
+        }
+      }
+    },
+    "No prize pools awaiting draw": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiada cabutan menunggu keputusan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无待开奖的奖盘"
           }
         }
       }
@@ -5101,6 +5277,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "已勾选"
+          }
+        }
+      }
+    },
+    "Open": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibuka"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进行中"
           }
         }
       }
@@ -6589,6 +6781,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "退款未通过"
+          }
+        }
+      }
+    },
+    "Refunded": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikembalikan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已退费"
           }
         }
       }

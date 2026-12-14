@@ -100,8 +100,8 @@ private enum DemoPage: String {
             if let tx = store.myTransactions.first { TransactionDetailView(transactionID: tx.id) }
         case .notifications: NotificationsView()
         case .bids: BidHistoryView()
-        case .prizeEditor: PrizePoolEditorView()
-        case .participants: PrizeParticipantsView()
+        case .prizeEditor: PrizePoolEditorView(poolID: store.prizePools.first?.id)
+        case .participants: if let pool = store.prizePools.first { PrizeParticipantsView(poolID: pool.id) }
         case .orders: OrderListView(kind: .sell)
         case .inviteCodes: if let admin = store.currentUser { InviteCodesView(admin: admin) }
         case .keepOrder:

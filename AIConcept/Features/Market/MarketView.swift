@@ -29,7 +29,7 @@ struct MarketView: View {
         ScrollView {
             VStack(spacing: 12) {
                 NavigationLink(value: MarketRoute.prizePool) {
-                    PrizePoolBanner(pool: store.prizePool)
+                    PrizePoolBanner(pools: store.prizePools(.open))
                 }
                 .buttonStyle(PressableStyle())
 
@@ -76,7 +76,7 @@ struct MarketView: View {
             case .consign: PlateRequestView(kind: .consign)
             case .keep: PlateRequestView(kind: .keep)
             case .buy: BuyPlatesView()
-            case .prizePool: PrizePoolView()
+            case .prizePool: PrizePoolListView()
             }
         }
     }
@@ -113,9 +113,10 @@ private struct EntryTile: View {
     }
 }
 
-/// Full-width banner for 车牌奖盘.
+/// Full-width banner for 车牌奖盘: the open pool closing first, and how many are open.
 private struct PrizePoolBanner: View {
-    let pool: PrizePool?
+    let pools: [PrizePool]
+    private var pool: PrizePool? { pools.first }
 
     var body: some View {
         HStack(spacing: 16) {
@@ -126,7 +127,11 @@ private struct PrizePoolBanner: View {
                 .background(Color(.systemBackground), in: Circle())
             VStack(alignment: .leading, spacing: 4) {
                 Text("Plate Prize Pool").font(.headline)
-                if let pool {
+                if pools.count > 1 {
+                    Text("\(pools.count) prize pools open")
+                        .font(.caption)
+                        .opacity(0.7)
+                } else if let pool {
                     Text("\(pool.participants) / \(pool.capacity) joined")
                         .font(.caption)
                         .opacity(0.7)

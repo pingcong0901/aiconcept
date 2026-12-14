@@ -1,13 +1,141 @@
 import SwiftUI
 
-/// 车牌奖盘: current plate, participants vs limit, plate value, join → participation code → draw countdown.
+/// 车牌奖盘 list: several pools can run at once, grouped like the bidding page.
+struct PrizePoolListView: View {
+    @Environment(AppStore.self) private var store
+    @State private var segment: PrizePoolStatus = .open
+    @State private var isCreating = false
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            let pools = store.prizePools(segment, at: context.date)
+            ScrollView {
+                VStack(spacing: 16) {
+                    Picker("Status", selection: $segment.animation(.snappy)) {
+                        ForEach(PrizePoolStatus.allCases) { Text($0.title).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+
+                    if pools.isEmpty {
+                        ContentUnavailableView(emptyTitle, systemImage: "gift")
+                            .padding(.top, 60)
+                    } else {
+                        LazyVStack(spacing: 12) {
+                            ForEach(pools) { pool in
+                                NavigationLink {
+                                    PrizePoolView(poolID: pool.id)
+                                } label: {
+                                    PrizePoolCard(pool: pool, joined: store.myPrizeEntry(in: pool) != nil, now: context.date)
+                                }
+                                .buttonStyle(PressableStyle())
+                            }
+                        }
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 24)
+            }
+        }
+        .screenBackground()
+        .navigationTitle("Plate Prize Pool")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if store.role == .admin {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { isCreating = true } label: { Image(systemName: "plus") }
+                        .accessibilityLabel(Text("New Prize Pool"))
+                }
+            }
+        }
+        .navigationDestination(isPresented: $isCreating) { PrizePoolEditorView(poolID: nil) }
+        .liveAuctionUpdates()
+        .onAppear {
+            // Open the tab that has something in it.
+            if store.prizePools(segment).isEmpty,
+               let first = PrizePoolStatus.allCases.first(where: { !store.prizePools($0).isEmpty }) {
+                segment = first
+            }
+        }
+    }
+
+    private var emptyTitle: LocalizedStringKey {
+        switch segment {
+        case .open: "No open prize pools"
+        case .awaitingDraw: "No prize pools awaiting draw"
+        case .ended: "No ended prize pools"
+        }
+    }
+}
+
+/// One pool in the list: plate, status, value, participants and the next deadline.
+struct PrizePoolCard: View {
+    let pool: PrizePool
+    let joined: Bool
+    let now: Date
+
+    var body: some View {
+        let status = pool.status(at: now)
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .center, spacing: 8) {
+                PlateView(number: pool.plateNumber, size: .medium)
+                Spacer()
+                if joined { StatusPill(title: "Joined", tint: .green) }
+                StatusPill(title: status.title, tint: status.tint)
+            }
+            HStack(alignment: .bottom) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Plate Value").font(.caption).foregroundStyle(.secondary)
+                    Text(verbatim: pool.value.ringgit)
+                        .font(.title3.weight(.bold))
+                        .monospacedDigit()
+                }
+                Spacer()
+                VStack(alignment: .trailing, spacing: 2) {
+                    switch status {
+                    case .open:
+                        Text("Closes In").font(.caption).foregroundStyle(.secondary)
+                        Text(verbatim: Countdown.string(from: now, to: pool.lastJoinAt))
+                            .font(.subheadline.weight(.semibold)).monospacedDigit()
+                    case .awaitingDraw:
+                        Text("Draw In").font(.caption).foregroundStyle(.secondary)
+                        Text(verbatim: Countdown.string(from: now, to: pool.drawAt))
+                            .font(.subheadline.weight(.semibold)).monospacedDigit()
+                    case .ended:
+                        Text(pool.refundedAt != nil ? LocalizedStringKey("Refunded") : LocalizedStringKey("Drawn"))
+                            .font(.caption).foregroundStyle(.secondary)
+                        Text(pool.drawnAt ?? pool.refundedAt ?? pool.drawAt, format: .dateTime.day().month().hour().minute())
+                            .font(.subheadline.weight(.semibold))
+                    }
+                }
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Text("\(pool.participants) / \(pool.capacity) joined")
+                        .monospacedDigit()
+                        .contentTransition(.numericText(value: Double(pool.participants)))
+                    Spacer()
+                    Text("Entry \(pool.entryFee.ringgit)")
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                ProgressView(value: Double(pool.participants), total: Double(max(pool.capacity, 1)))
+                    .tint(.primary)
+            }
+        }
+        .card(padding: 18)
+    }
+}
+
+/// One prize pool: plate, participants vs limit, plate value, join → participation code → draw countdown.
 struct PrizePoolView: View {
+    let poolID: UUID
     @Environment(AppStore.self) private var store
     @Environment(\.openURL) private var openURL
     @State private var joinedEntry: PrizeEntry?
     @State private var copied = false
     @State private var joinError: LocalizedStringKey?
     @State private var isEditing = false
+    @State private var isShowingParticipants = false
     @State private var consent: ConsentRequest?
 
     var body: some View {
@@ -15,15 +143,21 @@ struct PrizePoolView: View {
             poolContent
         }
         .toolbar {
-            if store.role == .admin {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { isEditing = true } label: { Image(systemName: "plus") }
-                        .accessibilityLabel(Text("Set Up Prize Pool"))
+            if store.role == .admin, let pool = store.prizePool(poolID) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button { isShowingParticipants = true } label: { Image(systemName: "person.3") }
+                        .accessibilityLabel(Text("View Participants"))
+                    if pool.status() != .ended {
+                        Button { isEditing = true } label: { Image(systemName: "slider.horizontal.3") }
+                            .accessibilityLabel(Text("Set Up Prize Pool"))
+                    }
                 }
             }
         }
-        .navigationDestination(isPresented: $isEditing) { PrizePoolEditorView() }
+        .navigationDestination(isPresented: $isEditing) { PrizePoolEditorView(poolID: poolID) }
+        .navigationDestination(isPresented: $isShowingParticipants) { PrizeParticipantsView(poolID: poolID) }
         .consentSheet($consent)
+        .liveAuctionUpdates()
         .alert(Text("Unable to Join"), isPresented: Binding(get: { joinError != nil }, set: { if !$0 { joinError = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -33,7 +167,7 @@ struct PrizePoolView: View {
 
     @ViewBuilder
     private var poolContent: some View {
-        if let pool = store.prizePool {
+        if let pool = store.prizePool(poolID) {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 content(pool, now: context.date)
             }
@@ -53,7 +187,7 @@ struct PrizePoolView: View {
         ScrollView {
             VStack(spacing: 14) {
                 VStack(spacing: 20) {
-                    Text("Current Prize Pool")
+                    Text("Prize Pool Plate")
                         .font(.caption.weight(.semibold))
                         .textCase(.uppercase)
                         .tracking(1.2)
@@ -93,7 +227,7 @@ struct PrizePoolView: View {
                 }
                 .card(padding: 20)
 
-                if let entry = store.myPrizeEntry {
+                if let entry = store.myPrizeEntry(in: pool) {
                     HStack {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("My Participation Code").font(.subheadline).foregroundStyle(.secondary)
@@ -178,7 +312,7 @@ struct PrizePoolView: View {
             Button("Draw Ended") {}
                 .buttonStyle(.capsuleSecondary)
                 .disabled(true)
-        } else if store.myPrizeEntry != nil {
+        } else if store.myPrizeEntry(in: pool) != nil {
             // Joined: the button becomes the draw countdown.
             HStack(spacing: 8) {
                 Image(systemName: "timer")
@@ -210,7 +344,7 @@ struct PrizePoolView: View {
         } else {
             Button {
                 guard store.requireSignIn() else { return }
-                store.withConsent([.prize], request: &consent) { join(at: now) }
+                store.withConsent([.prize], request: &consent) { join(pool, at: now) }
             } label: {
                 Text("Join Now · \(pool.entryFee.ringgit)")
             }
@@ -218,10 +352,10 @@ struct PrizePoolView: View {
         }
     }
 
-    private func join(at now: Date) {
+    private func join(_ pool: PrizePool, at now: Date) {
         Task {
             do {
-                let entry = try await store.joinPrizePool(at: now)
+                let entry = try await store.joinPrizePool(pool.id, at: now)
                 withAnimation(.snappy) { joinedEntry = entry }
             } catch PrizePoolError.insufficientBalance(let fee) {
                 joinError = "You need at least \(fee.ringgit) in your wallet to join. Please top up first."
